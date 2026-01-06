@@ -1,0 +1,138 @@
+{
+  "project_meta": {
+    "title": "Bouncy Ball",
+    "version": "1.0",
+    "target_fps": 30,
+    "total_duration_sec": 5,
+    "canvas_resolution": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "assets": {
+    "sprites": [
+      {
+        "id": "asset_ball_base",
+        "filename": "ball_red.png",
+        "type": "image"
+      },
+      {
+        "id": "asset_bg_grid",
+        "filename": "background_grid.png",
+        "type": "image"
+      }
+    ],
+    "audio": [
+      {
+        "id": "sfx_bounce_hit",
+        "filename": "boing_elastic.wav",
+        "duration": 0.5
+      }
+    ]
+  },
+  "script_library": [
+    {
+      "id": "lib_physics_gravity",
+      "description": "Applies downward force over time",
+      "parameters": {
+        "gravity": 9.8,
+        "drag": 0.1
+      },
+      "code_snippet": "velocity.y -= gravity * delta_time"
+    },
+    {
+      "id": "lib_physics_decay",
+      "description": "Reduces energy on collision",
+      "parameters": {
+        "restitution": 0.7
+      },
+      "code_snippet": "velocity.y *= -restitution"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "name": "Main Bounce Sequence",
+      "camera": {
+        "initial_position": { "x": 0, "y": 0, "z": -10 },
+        "zoom": 1.0,
+        "mode": "orthographic"
+      },
+      "objects": [
+        {
+          "id": "obj_background",
+          "asset_ref": "asset_bg_grid",
+          "layer": 0,
+          "position": { "x": 0, "y": 0 },
+          "locked": true
+        },
+        {
+          "id": "obj_ball",
+          "type": "sprite",
+          "layer": 5,
+          "initial_transform": {
+            "x": 0,
+            "y": 500,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "rotation": 0
+          },
+          "costumes": [
+            { "name": "normal", "asset_ref": "asset_ball_base" },
+            {
+              "name": "squashed",
+              "asset_ref": "asset_ball_base",
+              "transform_modifier": { "scale_y": 0.8, "scale_x": 1.2 }
+            }
+          ],
+          "speech_bubbles": [{ "text": "Here I go!", "style": "cloud", "offset_y": 50 }],
+          "attached_scripts": ["lib_physics_gravity", "lib_physics_decay"]
+        }
+      ],
+      "visual_effects": {
+        "motion_blur": {
+          "enabled": true,
+          "intensity": 0.5
+        }
+      },
+      "timeline": {
+        "script_description": "Ball drops from top, bounces 3 times with decaying height.",
+        "tracks": [
+          {
+            "target_id": "obj_ball",
+            "type": "animation_path",
+            "interpolation": "bezier",
+            "keyframes": [
+              { "time": 0.0, "property": "y", "value": 500, "easing": "ease-in" },
+              { "time": 0.5, "property": "y", "value": 0, "easing": "ease-out" },
+              { "time": 1.0, "property": "y", "value": 300, "easing": "ease-in-out" },
+              { "time": 1.5, "property": "y", "value": 0, "easing": "ease-out" },
+              { "time": 1.9, "property": "y", "value": 150, "easing": "ease-in-out" },
+              { "time": 2.3, "property": "y", "value": 0, "easing": "ease-out" },
+              { "time": 2.6, "property": "y", "value": 50, "easing": "ease-in-out" },
+              { "time": 2.8, "property": "y", "value": 0, "easing": "linear" }
+            ]
+          },
+          {
+            "target_id": "obj_ball",
+            "type": "costume_change",
+            "events": [
+              { "time": 0.45, "value": "squashed", "duration": 0.1 },
+              { "time": 1.45, "value": "squashed", "duration": 0.1 },
+              { "time": 2.25, "value": "squashed", "duration": 0.1 }
+            ]
+          },
+          {
+            "target_id": "global_audio",
+            "type": "audio_trigger",
+            "events": [
+              { "time": 0.5, "asset_ref": "sfx_bounce_hit", "volume": 1.0 },
+              { "time": 1.5, "asset_ref": "sfx_bounce_hit", "volume": 0.8 },
+              { "time": 2.3, "asset_ref": "sfx_bounce_hit", "volume": 0.6 }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

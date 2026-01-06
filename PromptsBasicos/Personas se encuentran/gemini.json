@@ -1,0 +1,204 @@
+{
+  "project_meta": {
+    "title": "Meeting",
+    "version": "1.0",
+    "frame_rate": 24,
+    "total_duration_sec": 10.0,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "asset_library": {
+    "sprites": [
+      {
+        "id": "spr_person_A",
+        "type": "character",
+        "default_costume": "casual_blue",
+        "costumes": [
+          { "name": "casual_blue", "src": "path/to/charA_blue.png" },
+          { "name": "formal_suit", "src": "path/to/charA_suit.png" }
+        ],
+        "pivot": { "x": 0.5, "y": 0.0 }
+      },
+      {
+        "id": "spr_person_B",
+        "type": "character",
+        "default_costume": "casual_red",
+        "costumes": [{ "name": "casual_red", "src": "path/to/charB_red.png" }],
+        "pivot": { "x": 0.5, "y": 0.0 }
+      },
+      {
+        "id": "spr_bg_park",
+        "type": "environment",
+        "costumes": [{ "name": "noon", "src": "path/to/park_noon.png" }]
+      }
+    ],
+    "audio": [
+      { "id": "sfx_footsteps", "src": "path/to/footsteps.wav" },
+      { "id": "sfx_handshake", "src": "path/to/cloth_rustle.wav" },
+      { "id": "vox_hello_A", "src": "path/to/greeting_A.mp3" },
+      { "id": "vox_hello_B", "src": "path/to/greeting_B.mp3" }
+    ],
+    "effects": [{ "id": "vfx_impact", "type": "particle_system", "src": "path/to/sparkle.json" }]
+  },
+  "script_library": {
+    "description": "Prepackaged logic blocks that can be merged or instanced.",
+    "modules": [
+      {
+        "id": "script_move_linear",
+        "parameters": ["target_x", "target_y", "duration"],
+        "logic": "TWEEN(position, {x: target_x, y: target_y}, duration, EASE_IN_OUT)"
+      },
+      {
+        "id": "script_shake_hands",
+        "parameters": ["target_actor_id"],
+        "logic": ["PLAY_ANIM('reach_out')", "WAIT(0.5)", "PLAY_ANIM('shake_loop')", "WAIT(1.0)", "PLAY_ANIM('retract')"]
+      },
+      {
+        "id": "script_dialogue_bubble",
+        "parameters": ["text", "duration"],
+        "logic": "UI_RENDER(speech_bubble, text, parent_actor, duration)"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "name": "The Meeting",
+      "camera": {
+        "id": "main_cam",
+        "position": { "x": 960, "y": 540 },
+        "zoom": 1.0,
+        "easing": "linear"
+      },
+      "layers": [
+        {
+          "id": "layer_background",
+          "z_index": 0,
+          "objects": [
+            {
+              "instance_id": "obj_bg",
+              "asset_ref": "spr_bg_park",
+              "position": { "x": 960, "y": 540 }
+            }
+          ]
+        },
+        {
+          "id": "layer_actors",
+          "z_index": 1,
+          "objects": [
+            {
+              "instance_id": "actor_1",
+              "asset_ref": "spr_person_A",
+              "position": { "x": -200, "y": 900 },
+              "scale": { "x": 1, "y": 1 },
+              "disguise_active": "casual_blue"
+            },
+            {
+              "instance_id": "actor_2",
+              "asset_ref": "spr_person_B",
+              "position": { "x": 2120, "y": 900 },
+              "scale": { "x": -1, "y": 1 },
+              "disguise_active": "casual_red"
+            }
+          ]
+        },
+        {
+          "id": "layer_ui",
+          "z_index": 10,
+          "objects": []
+        }
+      ]
+    }
+  ],
+  "timeline": {
+    "tracks": [
+      {
+        "target": "actor_1",
+        "type": "movement",
+        "keyframes": [
+          {
+            "time": 0.0,
+            "action": "script_move_linear",
+            "args": { "target_x": 860, "target_y": 900, "duration": 3.0 }
+          }
+        ]
+      },
+      {
+        "target": "actor_2",
+        "type": "movement",
+        "keyframes": [
+          {
+            "time": 0.0,
+            "action": "script_move_linear",
+            "args": { "target_x": 1060, "target_y": 900, "duration": 3.0 }
+          }
+        ]
+      },
+      {
+        "target": "global_audio",
+        "type": "audio",
+        "keyframes": [{ "time": 0.0, "asset_ref": "sfx_footsteps", "volume": 0.8, "loop": true, "duration": 3.0 }]
+      },
+      {
+        "target": "actor_1",
+        "type": "animation",
+        "keyframes": [{ "time": 3.0, "action": "script_shake_hands", "args": { "target_actor_id": "actor_2" } }]
+      },
+      {
+        "target": "actor_2",
+        "type": "animation",
+        "keyframes": [{ "time": 3.0, "action": "script_shake_hands", "args": { "target_actor_id": "actor_1" } }]
+      },
+      {
+        "target": "main_cam",
+        "type": "transform",
+        "keyframes": [
+          {
+            "time": 3.0,
+            "properties": { "zoom": 1.2, "position": { "x": 960, "y": 700 } },
+            "duration": 1.5,
+            "easing": "ease_in_cubic"
+          }
+        ]
+      },
+      {
+        "target": "scene_01",
+        "type": "effects",
+        "keyframes": [
+          {
+            "time": 3.5,
+            "asset_ref": "vfx_impact",
+            "position": { "x": 960, "y": 800 },
+            "duration": 0.5
+          }
+        ]
+      },
+      {
+        "target": "actor_1",
+        "type": "dialogue",
+        "keyframes": [
+          {
+            "time": 4.5,
+            "action": "script_dialogue_bubble",
+            "args": { "text": "Hello!", "duration": 2.0 },
+            "audio_ref": "vox_hello_A"
+          }
+        ]
+      },
+      {
+        "target": "actor_2",
+        "type": "dialogue",
+        "keyframes": [
+          {
+            "time": 6.5,
+            "action": "script_dialogue_bubble",
+            "args": { "text": "Nice to meet you.", "duration": 2.0 },
+            "audio_ref": "vox_hello_B"
+          }
+        ]
+      }
+    ]
+  }
+}

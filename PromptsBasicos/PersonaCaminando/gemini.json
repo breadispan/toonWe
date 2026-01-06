@@ -1,0 +1,101 @@
+{
+  "title": "Walking",
+  "duration_sec": 5.0,
+  "description": "One person walks across the screen from left to right with a white background.",
+  "metadata": {
+    "coordinate_system": "CENTERED",
+    "x_range": [-100, 100],
+    "y_range": [-100, 100],
+    "version": "1.0"
+  },
+  "assets": {
+    "images": [
+      { "id": "SPRITE_PERSON_WALK_1", "filename": "person_walk_frame_1.png" },
+      { "id": "SPRITE_PERSON_WALK_2", "filename": "person_walk_frame_2.png" },
+      { "id": "SCENE_WHITE", "filename": "bg_white.png" }
+    ],
+    "audio": [{ "id": "SFX_WALK_LOOP", "filename": "sfx_footsteps_fast.wav" }]
+  },
+  "scenes": [
+    {
+      "id": "SCENE_1",
+      "start_time": 0.0,
+      "end_time": 5.0,
+      "background_asset_id": "SCENE_WHITE",
+      "camera": {
+        "position": "FOLLOW_SPRITE",
+        "target_sprite_id": "PERSON_1",
+        "offset_x": 0,
+        "offset_y": 0,
+        "zoom": 1.0
+      }
+    }
+  ],
+  "prepackaged_scripts": [
+    {
+      "id": "SCRIPT_WALK_CYCLE",
+      "description": "A 0.2 second walking animation loop.",
+      "script_data": [
+        { "time_offset": 0.0, "type": "DISGUISE", "parameters": { "disguise_asset_id": "SPRITE_PERSON_WALK_1" } },
+        { "time_offset": 0.1, "type": "DISGUISE", "parameters": { "disguise_asset_id": "SPRITE_PERSON_WALK_2" } }
+      ]
+    }
+  ],
+  "timeline": {
+    "initial_states": [
+      {
+        "sprite_id": "PERSON_1",
+        "layer": "FRONT",
+        "initial_x": -100,
+        "initial_y": -50,
+        "initial_rotation": 0,
+        "disguise_asset_id": "SPRITE_PERSON_WALK_1"
+      }
+    ],
+    "actions": [
+      {
+        "time": 0.0,
+        "sprite_id": "GLOBAL",
+        "type": "AUDIO_PLAY",
+        "parameters": { "sfx_asset_id": "SFX_WALK_LOOP", "loop": true }
+      },
+      {
+        "time": 0.0,
+        "sprite_id": "PERSON_1",
+        "type": "MOVEMENT",
+        "parameters": { "target_x": 300, "target_y": -50, "duration_sec": 5.0, "style": "LINEAR" }
+      },
+
+      {
+        "time": 0.0,
+        "sprite_id": "PERSON_1",
+        "type": "MERGE_SCRIPT_LOOP",
+        "parameters": {
+          "script_id": "SCRIPT_WALK_CYCLE",
+          "interval_sec": 0.2,
+          "duration_sec": 5.0
+        }
+      },
+
+      {
+        "time": 0.0,
+        "sprite_id": "PERSON_1",
+        "type": "EFFECT",
+        "parameters": { "effect_type": "BLUR", "amount": 0, "duration_sec": 0.0 }
+      },
+      {
+        "time": 4.0,
+        "sprite_id": "PERSON_1",
+        "type": "EFFECT",
+        "parameters": { "effect_type": "BLUR", "amount": 20, "duration_sec": 1.0 }
+      },
+
+      {
+        "time": 5.0,
+        "sprite_id": "GLOBAL",
+        "type": "AUDIO_STOP",
+        "parameters": { "sfx_asset_id": "SFX_WALK_LOOP" }
+      }
+    ]
+  }
+}
