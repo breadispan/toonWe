@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ch28u6pi7n114"
-path="res://.godot/imported/person_walk.png-4fd9cc106babe4da41aa6a79c90dda10.ctex"
+uid="uid://867iijmtayaf"
+path="res://.godot/imported/ball.png-58337f8c7bfe6e7fb66c95d1d9d3dd47.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/person_walk.png"
-dest_files=["res://.godot/imported/person_walk.png-4fd9cc106babe4da41aa6a79c90dda10.ctex"]
+source_file="res://assets/images/ball.png"
+dest_files=["res://.godot/imported/ball.png-58337f8c7bfe6e7fb66c95d1d9d3dd47.ctex"]
 
 [params]
 

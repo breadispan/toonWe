@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1oqjf05l5ump"
-path="res://.godot/imported/park.png-48a6d4725ca9e6319969aa31ca07a61f.ctex"
+uid="uid://dp7efecx0febf"
+path="res://.godot/imported/background_night.png-fc72393ac05bd196d06f2d5ca409cdfd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/park.png"
-dest_files=["res://.godot/imported/park.png-48a6d4725ca9e6319969aa31ca07a61f.ctex"]
+source_file="res://assets/images/background_night.png"
+dest_files=["res://.godot/imported/background_night.png-fc72393ac05bd196d06f2d5ca409cdfd.ctex"]
 
 [params]
 

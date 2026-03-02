@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bejvfouw3e7gg"
-path="res://.godot/imported/background_day.png-a7104a5a23b57b43b21fc42622fc08c4.ctex"
+uid="uid://bylbkwdq0ybyx"
+path="res://.godot/imported/sun.png-e1cb8d441b558b94ff8b0671db0eba85.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/background_day.png"
-dest_files=["res://.godot/imported/background_day.png-a7104a5a23b57b43b21fc42622fc08c4.ctex"]
+source_file="res://assets/images/sun.png"
+dest_files=["res://.godot/imported/sun.png-e1cb8d441b558b94ff8b0671db0eba85.ctex"]
 
 [params]
 

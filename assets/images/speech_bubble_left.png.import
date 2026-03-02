@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dp7efecx0febf"
-path="res://.godot/imported/background_night.png-4f5f69f76a399692df0cea1903fb6324.ctex"
+uid="uid://dvsoovoiospna"
+path="res://.godot/imported/speech_bubble_left.png-042d377756230ed1690f51005954d467.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/background_night.png"
-dest_files=["res://.godot/imported/background_night.png-4f5f69f76a399692df0cea1903fb6324.ctex"]
+source_file="res://assets/images/speech_bubble_left.png"
+dest_files=["res://.godot/imported/speech_bubble_left.png-042d377756230ed1690f51005954d467.ctex"]
 
 [params]
 
