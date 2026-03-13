@@ -1,10 +1,10 @@
 extends Node2D
 
-@onready var ball : Node2D = $Ball
-@onready var anim_player := $AnimationPlayer
+@onready var ball : Node2D = $Ball #!!
+@onready var anim_player := $AnimationPlayer#!!!
 
 # --- estado por JSON cargado(original)
-var duration := 5.0
+
 var JSON_PATH: String
 var tracks := {}
 #audio
@@ -17,11 +17,11 @@ var idx := 0
 
 const ASSETS_DIR := "res://assets/images/"
 const SOUNDS_DIR := "res://assets/sounds/"
-const PERSON_DIR := "res://scripts/person.gd"
 
 
 
 func _ready():
+	#_load_prompt()
 	_collect_animation_files()
 	anim_player.animation_finished.connect(_on_anim_finished)
 	_play_current()
@@ -41,8 +41,12 @@ func _collect_animation_files():
 
 
 func _play_current():
-	if idx >= anim_files.size(): return
+	if idx >= anim_files.size():
+		return
+
 	_clear_previous()
+	await get_tree().process_frame
+
 	JSON_PATH = anim_files[idx]
 	create_animation() # esto ya hace anim_player.play("default/scene")
 
@@ -91,8 +95,7 @@ func _load_doc(path: String) -> Dictionary:
 		return json.data as Dictionary
 	return {}
 
-
-#animation constructor
+#animation constructor("father")
 func create_animation():
 	var doc: Dictionary = _load_doc(JSON_PATH)
 	if doc.is_empty():
@@ -104,9 +107,23 @@ func create_animation():
 		max_time = float(metadata["duration"])
 
 	var entities: Array = doc.get("entities", [])
+
+	var backgrounds: Array = []
+	var foregrounds: Array = []
+
 	for e in entities:
 		if e is Dictionary and (e as Dictionary).has("id"):
-			_instantiate_entity_node(e as Dictionary)
+			var ed := e as Dictionary
+			if str(ed.get("type", "")) == "background":
+				backgrounds.append(ed)
+			else:
+				foregrounds.append(ed)
+
+	for i in range(backgrounds.size() - 1, -1, -1):
+		_instantiate_entity_node(backgrounds[i])
+
+	for e in foregrounds:
+		_instantiate_entity_node(e)
 
 	var anim := Animation.new()
 	tracks.clear()
@@ -143,7 +160,6 @@ func create_animation():
 	anim_player.add_animation_library("default", library)
 	anim_player.play("default/scene")
 
-
 func _apply_set_state(action: Dictionary, t: float, anim: Animation) -> void:
 	var state: Dictionary = action.state if action.has("state") else {}
 	var ent := str(action.entity)
@@ -176,7 +192,7 @@ func _resolve_position_norm(state: Dictionary) -> Vector2:
 	return Vector2(px, py)
 
 
-func _resolve_scale(state: Dictionary, ent: String) -> Vector2:
+func _resolve_scale(state: Dictionary, _ent: String) -> Vector2:
 	var sx: float = float(state.get("scale", 1.0))
 	var sy: float = sx
 	if state.has("scale_x"):
@@ -224,17 +240,17 @@ func _apply_walk(action: Dictionary, state: Dictionary, ent: String, t: float, a
 	var py_walk: float = float(pos_dict["y"])
 
 	var dur: float = float(action.get("duration", -1.0))
-	var ease: String = str(action.get("easing", "linear"))
+	var _ease: String = str(action.get("easing", "linear"))
 
 	if tracks.has(ent) and tracks[ent].has("method"):
-		var key := {"method": "walk_to", "args": [Vector2(px_walk, py_walk), dur, ease]}
+		var key := {"method": "walk_to", "args": [Vector2(px_walk, py_walk), dur, _ease]}
 		anim.track_insert_key(tracks[ent]["method"], t, key)
 
 	if tracks.has(ent) and tracks[ent].has("scale"):
 		var scale_v_walk := Vector2(sx, sy)
 		var scw_idx := anim.track_insert_key(tracks[ent]["scale"], t, scale_v_walk)
-		var ease_mapw := easing_to_curve(str(state.get("easing", "linear")))
-		anim.track_set_key_transition(tracks[ent]["scale"], scw_idx, ease_mapw)
+		var _ease_mapw := easing_to_curve(str(state.get("easing", "linear")))
+		anim.track_set_key_transition(tracks[ent]["scale"], scw_idx, _ease_mapw)
 
 
 func _apply_default_transform(state: Dictionary, ent: String, t: float, anim: Animation, px: float, py: float, sx: float, sy: float) -> void:
@@ -279,35 +295,44 @@ func easing_to_curve(easing: String) -> float:
 #arreglar esto urgente, ¿como hacerlo? ok
 #esto tiene que estar en una escena propia, en un nodo propio y en una capa de ese nodo background
 func _is_background(entity: Dictionary) -> bool:
-	if not _is_background_candidate(entity):
-		return false
-	return _asset_covers_viewport(str(entity.get("asset", "")))
-
-
-func _is_background_candidate(entity: Dictionary) -> bool:
-	return entity.get("type") == "sprite" and entity.has("asset") and not entity.has("script")
-
-
-func _asset_covers_viewport(asset: String) -> bool:
-	if asset == "":
+	if entity.is_empty():
 		return false
 
-	var tex_path := ASSETS_DIR + asset
-	if not ResourceLoader.exists(tex_path):
+	if not entity.has("type"):
 		return false
 
-	var tex := load(tex_path)
-	if not (tex is Texture2D):
-		return false
+	var t := str(entity.get("type", ""))
+	return t == "background"
+	
+	#if not _is_background_candidate(entity):
+		#return false
+	#return _asset_covers_viewport(str(entity.get("asset", "")))
 
-	var viewport_size: Vector2 = get_viewport_rect().size
-	if viewport_size == Vector2.ZERO:
-		return false
 
-	var tex_size: Vector2 = (tex as Texture2D).get_size()
-	var coverage := (tex_size.x * tex_size.y) / (viewport_size.x * viewport_size.y)
-	return coverage >= 0.5
+#func _is_background_candidate(entity: Dictionary) -> bool:
+	#return entity.get("type") == "sprite" and entity.has("asset") and not entity.has("script")
+# "position": { "x": 0.5, "y": 0.5 },
+# "position": {"x": 0.5,"y": 0.3},
 
+#func _asset_covers_viewport(asset: String) -> bool:
+	#if asset == "":
+		#return false
+#
+	#var tex_path := ASSETS_DIR + asset
+	#if not ResourceLoader.exists(tex_path):
+		#return false
+#
+	#var tex := load(tex_path)
+	#if not (tex is Texture2D):
+		#return false
+#
+	#var viewport_size: Vector2 = get_viewport_rect().size
+	#if viewport_size == Vector2.ZERO:
+		#return false
+#
+	#var tex_size: Vector2 = (tex as Texture2D).get_size()
+	#var coverage := (tex_size.x * tex_size.y) / (viewport_size.x * viewport_size.y)
+	#return coverage >= 0.5
 
 
 func _apply_canvasitem_opacity(ci: CanvasItem, a_in: float) -> void:
@@ -328,18 +353,20 @@ func _apply_flip_h_to_node(root: Node, flip: bool) -> void:
 	if aspr != null and aspr is AnimatedSprite2D:
 		(aspr as AnimatedSprite2D).flip_h = flip
 
-
+#Scene Tree constructor("Mother"):
 func _instantiate_entity_node(entity: Dictionary) -> void:
 	var eid: String = str(entity.get("id", ""))
 	if eid == "":
 		return
 
 	var init: Dictionary = entity.get("initial", {}) as Dictionary
+	var is_background := str(entity.get("type", "")) == "background"
 
 	if has_node(eid):
 		var existing: Node = get_node(eid)
 		_apply_initial_to_node(existing, init)
-		_maybe_send_to_back(existing, entity)
+		if existing is CanvasItem:
+			(existing as CanvasItem).z_index = -100 if is_background else 0
 		if not spawned.has(existing):
 			spawned.append(existing)
 		return
@@ -347,6 +374,8 @@ func _instantiate_entity_node(entity: Dictionary) -> void:
 	if _try_instantiate_scripted_entity(eid, entity, init):
 		if has_node(eid):
 			var n := get_node(eid)
+			if n is CanvasItem:
+				(n as CanvasItem).z_index = -100 if is_background else 0
 			if not spawned.has(n):
 				spawned.append(n)
 		return
@@ -355,8 +384,8 @@ func _instantiate_entity_node(entity: Dictionary) -> void:
 	sprite.name = eid
 	_apply_asset_to_sprite(sprite, entity)
 	_apply_initial_to_node(sprite, init)
+	sprite.z_index = -100 if is_background else 0
 	add_child(sprite)
-	_maybe_send_to_back(sprite, entity)
 	spawned.append(sprite)
 
 
@@ -425,7 +454,18 @@ func _apply_asset_to_sprite(sprite: Sprite2D, entity: Dictionary) -> void:
 
 
 func _maybe_send_to_back(node: Node, entity: Dictionary) -> void:
-	if node is CanvasItem and _is_background(entity):
+	if node == null:
+		return
+
+	if not (node is CanvasItem):
+		return
+
+	if not entity.has("type"):
+		return
+
+	var t := str(entity.get("type", ""))
+
+	if t == "background":
 		move_child(node, 0)
 
 
@@ -562,8 +602,8 @@ func _tracks_for_value_entity(entity_id: String, node: Node, anim: Animation, pa
 func _apply_audio(action: Dictionary, t: float, anim: Animation) -> void:
 	if action.has("asset"):
 		var at_id := _make_audio_player_for_asset(str(action.asset), anim)
-		var call := {"method":"play", "args":[]}
-		anim.track_insert_key(at_id, t, call)
+		var _call := {"method":"play", "args":[]}
+		anim.track_insert_key(at_id, t, _call)
 
 
 func _make_audio_player_for_asset(asset_name: String, anim: Animation) -> int:

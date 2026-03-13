@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Truck in the Street",
+    "description": "A simple scene showing a truck on a street background.",
+    "duration": 5.0,
+    "coordinateSystem": "normalized"
+  },
+
+  "assets": {
+    "images": [
+      "automobile.png",
+      "street.png"
+    ],
+    "audio": []
+  },
+
+  "entities": [
+    {
+      "id": "background1",
+      "type": "background",
+      "asset": "street.png",
+      "initial": {
+        "position": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "truck1",
+      "type": "sprite",
+      "asset": "automobile.png",
+      "initial": {
+        "position": {
+          "x": 0.5,
+          "y": 0.8
+        },
+        "scale": 3.0,
+        "visible": true,
+        "opacity": 1.0
+      }
+    }
+  ],
+
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "truck1",
+          "animation": "walk",
+          "state": {
+            "visible": true,
+            "position": {
+              "x": 1.5,
+              "y": 0.8
+            },
+            "scale": 2.0,
+            "opacity": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "truck1",
+          "animation": "walk",
+          "state": {
+            "visible": true,
+            "position": {
+              "x": -1.0,
+              "y": 0.8
+            },
+            "scale": 2.0,
+            "opacity": 1.0
+          }
+        }
+      ]
+    }
+  ],
+
+  "animations": [
+    {
+      "type": "walk",
+      "frames": [
+        "automobile.png"
+      ],
+      "interval": 1.0
+    }
+  ]
+}
