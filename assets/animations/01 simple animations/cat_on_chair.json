@@ -1,0 +1,74 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Cat Sleeping on sofa",
+    "description": "A cat sleeps peacefully on a sofa.",
+    "duration": 5.0,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": [
+      "cat.png",
+      "living_room_sofa.png"
+    ]
+  },
+  "entities": [
+    {
+      "id": "background",
+      "type": "background",
+      "asset": "living_room_sofa.png",
+      "initial": {
+        "position": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "cat",
+      "type": "sprite",
+      "asset": "cat.png",
+      "initial": {
+        "position": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "scale": 0.5,
+        "visible": true,
+        "opacity": 1.0
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "cat",
+          "animation": "idle",
+          "state": {
+            "position": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "scale": 0.5,
+            "visible": true,
+            "opacity": 1.0
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "idle",
+      "frames": [
+        "cat.png"
+      ],
+      "interval": 1.0
+    }
+  ]
+}

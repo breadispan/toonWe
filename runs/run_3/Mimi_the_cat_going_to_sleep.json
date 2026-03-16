@@ -1,0 +1,154 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Mimi the cat going to sleep",
+    "description": "The story shows Mimi, a cat, going to sleep on the bed.",
+    "duration": 6.0,
+    "coordinateSystem": "normalized_2D_side_view"
+  },
+  "assets": {
+    "images": [
+      "cat",
+      "bed"
+    ],
+    "audio": []
+  },
+  "entities": [
+    {
+      "id": "bed",
+      "type": "object",
+      "asset": "bed",
+      "initial": {
+        "position": { "x": 0.7, "y": 0.2 },
+        "scale": 0.6,
+        "visible": true
+      }
+    },
+    {
+      "id": "mimi",
+      "type": "character",
+      "asset": "cat",
+      "initial": {
+        "position": { "x": 0.1, "y": 0.25 },
+        "scale": 0.3,
+        "visible": true
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "mimi",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.1, "y": 0.25 },
+            "scale": 0.3,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 1.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "mimi",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.4, "y": 0.26 },
+            "scale": 0.3,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 2.2,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "mimi",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.65, "y": 0.25 },
+            "scale": 0.3,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 3.4,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "mimi",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.7, "y": 0.25 },
+            "scale": 0.3,
+            "visible": true,
+            "opacity": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "time": 4.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "mimi",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.7, "y": 0.22 },
+            "scale": 0.3,
+            "visible": true,
+            "opacity": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "mimi",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.7, "y": 0.22 },
+            "scale": 0.3,
+            "visible": true,
+            "opacity": 0.5
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "frame_animation",
+      "frames": [
+        "male_1_walk0",
+        "male_1_walk1",
+        "male_1_walk2",
+        "male_1_walk3",
+        "male_1_walk4",
+        "male_1_walk5",
+        "male_1_walk6",
+        "male_1_walk7"
+      ],
+      "interval": 0.2
+    },
+    {
+      "type": "frame_animation",
+      "frames": ["male_1_idle"],
+      "interval": 1.0
+    }
+  ]
+}

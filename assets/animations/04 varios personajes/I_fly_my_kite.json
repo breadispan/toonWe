@@ -1,0 +1,159 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Flying a Kite in the Park",
+    "description": "A person flies a kite in the park on a nice day.",
+    "duration": 8.0,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": [
+      "park.png",
+      "boy.png",
+      "kite.png"
+    ],
+    "audio": [
+      "park_ambient.mp3"
+    ]
+  },
+  "entities": [
+    {
+      "id": "background",
+      "type": "background",
+      "asset": "park.png",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.5 },
+        "scale": 1.0,
+        "visible": true,
+        "opacity": 1.0
+      }
+    },
+    {
+      "id": "boy",
+      "type": "sprite",
+      "asset": "boy.png",
+      "initial": {
+        "position": { "x": 0.3, "y": 0.9 },
+        "scale": 1.0,
+        "visible": true,
+        "opacity": 1.0
+      }
+    },
+    {
+      "id": "kite",
+      "type": "sprite",
+      "asset": "kite.png",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.6 },
+        "scale": 1.0,
+        "visible": true,
+        "opacity": 1.0
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "audio",
+          "action": "play",
+          "asset": "park_ambient.mp3"
+        },
+        {
+          "kind": "set_state",
+          "entity": "boy",
+          "state": {
+            "position": { "x": 0.3, "y": 0.85 },
+            "scale": 1.0,
+            "visible": true,
+            "opacity": 1.0
+          },
+          "animation": "idle"
+        },
+        {
+          "kind": "set_state",
+          "entity": "kite",
+          "state": {
+            "position": { "x": 0.5, "y": 0.2 },
+            "scale": 1.0,
+            "visible": true,
+            "opacity": 1.0
+          },
+          "animation": "idle"
+        }
+      ]
+    },
+    {
+      "time": 2.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "boy",
+          "state": {
+            "position": { "x": 0.35, "y": 0.7 },
+            "animation": "walk",
+            "scale": 1.0,
+            "visible": true,
+            "opacity": 1.0
+          },
+          "animation": "walk"
+        },
+        {
+          "kind": "set_state",
+          "entity": "kite",
+          "state": {
+            "position": { "x": 0.52, "y": 0.4 },
+            "scale": 1.0,
+            "visible": true,
+            "opacity": 1.0
+          },
+          "animation": "idle"
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "boy",
+          "state": {
+            "position": { "x": 0.4, "y": 0.9 },
+            "scale": 1.0,
+            "visible": true,
+            "opacity": 1.0
+          },
+          "animation": "idle"
+        },
+        {
+          "kind": "set_state",
+          "entity": "kite",
+          "state": {
+            "position": { "x": 0.55, "y": 0.1 },
+            "scale": 1.0,
+            "visible": true,
+            "opacity": 1.0
+          },
+          "animation": "idle"
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "walk",
+      "frames": [
+        "boy.png"
+      ],
+      "interval": 0.5
+    },
+    {
+      "type": "idle",
+      "frames": [
+        "boy.png"
+      ],
+      "interval": 1.0
+    }
+  ]
+}

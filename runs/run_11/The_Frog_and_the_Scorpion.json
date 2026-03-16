@@ -1,0 +1,297 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "The Frog and the Scorpion",
+    "description": "A story about a frog and a scorpion at a river crossing.",
+    "duration": 15.0,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": ["frog", "scorpion", "background_park"],
+    "audio": ["park_ambient"]
+  },
+  "entities": [
+    {
+      "id": "frog_1",
+      "type": "frog",
+      "asset": "frog",
+      "initial": {
+        "position": { "x": 0.1, "y": 0.2 },
+        "scale": 0.3,
+        "visible": true
+      }
+    },
+    {
+      "id": "scorpion_1",
+      "type": "scorpion",
+      "asset": "scorpion",
+      "initial": {
+        "position": { "x": 0.15, "y": 0.15 },
+        "scale": 0.3,
+        "visible": true
+      }
+    },
+    {
+      "id": "background",
+      "type": "background",
+      "asset": "background_park",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.5 },
+        "scale": 1.0,
+        "visible": false
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "audio",
+          "action": "play",
+          "asset": "park_ambient"
+        }
+      ]
+    },
+    {
+      "time": 0.5,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "frog_1",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.1, "y": 0.2 },
+            "scale": 0.3,
+            "visible": true
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "scorpion_1",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.15, "y": 0.15 },
+            "scale": 0.3,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 2.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "scorpion_1",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.18, "y": 0.17 },
+            "scale": 0.3,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "frog_1",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.25, "y": 0.22 },
+            "scale": 0.3,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "scorpion_1",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.28, "y": 0.18 },
+            "scale": 0.3,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 7.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "frog_1",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.35, "y": 0.22 },
+            "scale": 0.3,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 7.5,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "scorpion_1",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.38, "y": 0.18 },
+            "scale": 0.3,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 8.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "frog_1",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.35, "y": 0.28 },
+            "scale": 0.3,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 8.5,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "scorpion_1",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.38, "y": 0.18 },
+            "scale": 0.3,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 9.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "frog_1",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.6, "y": 0.28 },
+            "scale": 0.3,
+            "visible": true,
+            "easing": "ease-in-out"
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "scorpion_1",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.6, "y": 0.18 },
+            "scale": 0.3,
+            "visible": true,
+            "easing": "ease-in-out"
+          }
+        }
+      ]
+    },
+    {
+      "time": 11.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "scorpion_1",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.6, "y": 0.18 },
+            "scale": 0.3,
+            "visible": true
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "frog_1",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.6, "y": 0.28 },
+            "scale": 0.3,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 12.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "scorpion_1",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.62, "y": 0.18 },
+            "scale": 0.3,
+            "visible": true,
+            "opacity": 0.7
+          }
+        }
+      ]
+    },
+    {
+      "time": 13.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "frog_1",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.62, "y": 0.28 },
+            "scale": 0.3,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 14.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "scorpion_1",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.62, "y": 0.18 },
+            "scale": 0.3,
+            "visible": false
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "walk",
+      "frames": ["frog", "frog"],
+      "interval": 0.5
+    },
+    {
+      "type": "idle",
+      "frames": ["frog"],
+      "interval": 1.0
+    }
+  ]
+}

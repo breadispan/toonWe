@@ -1,0 +1,252 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Dad Makes Cookies with Milk",
+    "description": "A short animated story where Dad bakes cookies and gives them with milk.",
+    "duration": 10,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": [
+      "background_day.png",
+      "house.png",
+      "ball.png",
+      "person_walk.png",
+      "sparkle.png",
+      "speech_bubble_right.png",
+      "text_hello.png"
+    ],
+    "audio": [
+      "boing.mp3"
+    ]
+  },
+  "entities": [
+    {
+      "id": "background",
+      "type": "image",
+      "asset": "background_day.png",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.5 },
+        "scale": 1,
+        "visible": true
+      }
+    },
+    {
+      "id": "house",
+      "type": "image",
+      "asset": "house.png",
+      "initial": {
+        "position": { "x": 0.8, "y": 0.3 },
+        "scale": 0.3,
+        "visible": true
+      }
+    },
+    {
+      "id": "dad",
+      "type": "image",
+      "asset": "person_walk.png",
+      "initial": {
+        "position": { "x": 0.2, "y": 0.3 },
+        "scale": 0.3,
+        "visible": true,
+        "opacity": 1
+      }
+    },
+    {
+      "id": "cookiePlate",
+      "type": "image",
+      "asset": "ball.png",
+      "initial": {
+        "position": { "x": 0.6, "y": 0.4 },
+        "scale": 0.1,
+        "visible": false
+      }
+    },
+    {
+      "id": "milkGlass",
+      "type": "image",
+      "asset": "sparkle.png",
+      "initial": {
+        "position": { "x": 0.65, "y": 0.4 },
+        "scale": 0.1,
+        "visible": false
+      }
+    },
+    {
+      "id": "speechBubble",
+      "type": "image",
+      "asset": "speech_bubble_right.png",
+      "initial": {
+        "position": { "x": 0.4, "y": 0.6 },
+        "scale": 0.2,
+        "visible": false
+      }
+    },
+    {
+      "id": "textHello",
+      "type": "image",
+      "asset": "text_hello.png",
+      "initial": {
+        "position": { "x": 0.4, "y": 0.6 },
+        "scale": 0.15,
+        "visible": false
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "dad",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.1, "y": 0.3 },
+            "scale": 0.3,
+            "visible": true,
+            "opacity": 1
+          }
+        }
+      ]
+    },
+    {
+      "time": 1,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "dad",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.3, "y": 0.3 },
+            "scale": 0.3,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 2,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "dad",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.3, "y": 0.3 },
+            "scale": 0.3,
+            "visible": true
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "cookiePlate",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.5, "y": 0.4 },
+            "scale": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "time": 3,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "milkGlass",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.6, "y": 0.4 },
+            "scale": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "time": 4,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "speechBubble",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.4, "y": 0.6 },
+            "scale": 0.2
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "textHello",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.4, "y": 0.6 },
+            "scale": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "time": 6,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "speechBubble",
+          "animation": "idle",
+          "state": {
+            "visible": false
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "textHello",
+          "animation": "idle",
+          "state": {
+            "visible": false
+          }
+        }
+      ]
+    },
+    {
+      "time": 7,
+      "actions": [
+        {
+          "kind": "audio",
+          "action": "play",
+          "asset": "boing.mp3"
+        }
+      ]
+    },
+    {
+      "time": 8,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "dad",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.6, "y": 0.3 },
+            "scale": 0.3,
+            "visible": true
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "walk",
+      "frames": ["person_walk.png"],
+      "interval": 0.5
+    },
+    {
+      "type": "idle",
+      "frames": ["person_walk.png"],
+      "interval": 1
+    }
+  ]
+}

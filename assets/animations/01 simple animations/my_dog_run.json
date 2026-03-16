@@ -1,0 +1,165 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Dog Running in the Yard",
+    "description": "A dog runs happily in the yard.",
+    "duration": 6.0,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": [
+      "dog.png",
+      "yard.png"
+    ]
+  },
+  "entities": [
+    {
+      "id": "background",
+      "type": "background",
+      "asset": "back_yard.png",
+      "initial": {
+        "position": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "scale": 1.0,
+        "visible": true,
+        "opacity": 1.0
+      }
+    },
+    {
+      "id": "dog",
+      "type": "sprite",
+      "asset": "dog.png",
+      "initial": {
+        "position": {
+          "x": 0.99,
+          "y": 0.7
+        },
+        "scale": 1.0,
+        "visible": true,
+        "opacity": 1.0
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "dog",
+          "state": {
+            "position": {
+              "x": 0.7,
+              "y": 0.6
+            },
+            "scale": 1.0,
+            "visible": true
+          },
+          "animation": "walk"
+        }
+      ]
+    },
+    {
+      "time": 1.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "dog",
+          "state": {
+            "position": {
+              "x": 0.5,
+              "y": 0.7
+            },
+            "scale": 1.0
+          },
+          "animation": "walk"
+        }
+      ]
+    },
+    {
+      "time": 2.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "dog",
+          "state": {
+            "position": {
+              "x": 0.4,
+              "y": 0.6
+            }
+          },
+          "animation": "walk"
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "dog",
+          "state": {
+            "position": {
+              "x": 0.3,
+              "y": 0.7
+            }
+          },
+          "animation": "walk"
+        }
+      ]
+    },
+    {
+      "time": 4.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "dog",
+          "state": {
+            "position": {
+              "x": 0.2,
+              "y": 0.6
+            }
+          },
+          "animation": "walk"
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "dog",
+          "state": {
+            "position": {
+              "x": 0.1,
+              "y": 0.7
+            }
+          },
+          "animation": "idle"
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "walk",
+      "frames": [
+        "dog_walk_1.png",
+        "dog_walk_2.png",
+        "dog_walk_3.png",
+        "dog_walk_4.png"
+      ],
+      "interval": 0.25
+    },
+    {
+      "type": "idle",
+      "frames": [
+        "dog_idle.png"
+      ],
+      "interval": 1.0
+    }
+  ]
+}

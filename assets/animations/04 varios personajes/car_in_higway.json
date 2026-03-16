@@ -1,0 +1,177 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Car on the Highway",
+    "description": "A scene showing a car on the highway.",
+    "duration": 5.0,
+    "coordinateSystem": "normalized"
+  },
+
+  "assets": {
+    "images": [
+      "automobile.png",
+      "bicycle.png",
+      "highway.png",
+      "helicopter.png"
+    ]
+  },
+
+  "entities": [
+    {
+      "id": "background",
+      "type": "background",
+      "asset": "highway.png",
+      "initial": {
+        "position": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "car",
+      "type": "sprite",
+      "asset": "automobile.png",
+      "initial": {
+        "position": {
+          "x": 0.1,
+          "y": 0.6
+        },
+        "scale": 1.0,
+        "visible": true,
+        "opacity": 1.0
+      }
+    },
+    {
+      "id": "helicopter",
+      "type": "sprite",
+      "asset": "helicopter.png",
+      "initial": {
+        "position": {
+          "x": 0.1,
+          "y": 0.1
+        },
+        "scale": 1.0,
+        "visible": true,
+        "opacity": 1.0
+      }
+    },
+    {
+      "id": "bike",
+      "type": "sprite",
+      "asset": "bicycle.png",
+      "initial": {
+        "position": {
+          "x": 0.1,
+          "y": 0.6
+        },
+        "scale": 0.6,
+        "visible": true,
+        "opacity": 1.0
+      }
+    }
+  ],
+
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "car",
+          "state": {
+            "position": {
+              "x": 1,
+              "y": 0.65
+            },
+            "scale": 1.0,
+            "visible": true
+          },
+          "animation": "walk"
+        },
+        {
+          "kind": "set_state",
+          "entity": "helicopter",
+          "state": {
+            "position": {
+              "x": 2.0,
+              "y": 0.1
+            },
+            "scale": 1.0,
+            "visible": true
+          },
+          "animation": "walk"
+        },
+        {
+          "kind": "set_state",
+          "entity": "bike",
+          "state": {
+            "position": {
+              "x": 0.9,
+              "y": 0.75
+            },
+            "scale": 0.6,
+            "visible": true
+          },
+          "animation": "walk"
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "car",
+          "state": {
+            "position": {
+              "x": -0.1,
+              "y": 0.67
+            },
+            "scale": 1.0
+          },
+          "animation": "walk"
+        },
+        {
+          "kind": "set_state",
+          "entity": "helicopter",
+          "state": {
+            "position": {
+              "x": -2.0,
+              "y": 0.1
+            },
+            "scale": 1.0
+          },
+          "animation": "walk"
+        },
+        {
+          "kind": "set_state",
+          "entity": "bike",
+          "state": {
+            "position": {
+              "x": 0.5,
+              "y": 0.77
+            },
+            "scale": 0.6
+          },
+          "animation": "walk"
+        }
+      ]
+    },
+
+  ],
+
+  "animations": [
+    {
+      "type": "walk",
+      "frames": [
+        "automobile.png",
+        "bicycle.png",
+        "helicopter.png"
+      ],
+      "interval": 0.5
+    }
+  ]
+}

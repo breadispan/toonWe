@@ -1,0 +1,232 @@
+{
+  "formatVersion": "AnimLang-1.0",
+  "metadata": {
+    "title": "Bouncy Ball - 3 Bounces",
+    "description": "Ball appears at top, falls and bounces three times in the centre. Boing SFX at each impact.",
+    "duration": 4.0,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": [
+      "ball.png",
+      "school_yard.png"
+    ],
+    "audio": [
+      "boing.mp3"
+    ]
+  },
+  "entities": [
+    {
+      "id": "background1",
+      "type": "background",
+      "asset": "school_yard.png",
+      "initial": {
+        "position": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "Ball",
+      "script": {
+        "id": "bounce_loop"
+      },
+      "initial": {
+        "position": {
+          "x": 0.5,
+          "y": 0.05
+        },
+        "scale": 1.0,
+        "rotation": 0,
+        "visible": true
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "movement": "bounce",
+          "entity": "Ball",
+          "state": {
+            "position": {
+              "x": 0.5,
+              "y": 0.05
+            },
+            "scale": 1.0,
+            "easing": "linear"
+          }
+        },
+        {
+          "kind": "event",
+          "movement": "bounce",
+          "name": "bounce_start",
+          "target": "Ball"
+        }
+      ]
+    },
+    {
+      "time": 0.9,
+      "actions": [
+        {
+          "kind": "set_state",
+          "movement": "bounce",
+          "entity": "Ball",
+          "state": {
+            "position": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "scale": 1.0,
+            "easing": "easeOutQuad"
+          }
+        },
+        {
+          "kind": "audio",
+          "movement": "bounce",
+          "action": "play",
+          "asset": "boing.mp3",
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "time": 1.2,
+      "actions": [
+        {
+          "kind": "set_state",
+          "movement": "bounce",
+          "entity": "Ball",
+          "state": {
+            "position": {
+              "x": 0.5,
+              "y": 0.25
+            },
+            "scale": 0.95,
+            "easing": "easeInQuad"
+          }
+        }
+      ]
+    },
+    {
+      "time": 1.6,
+      "actions": [
+        {
+          "kind": "set_state",
+          "movement": "bounce",
+          "entity": "Ball",
+          "state": {
+            "position": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "scale": 0.98,
+            "easing": "easeOutQuad"
+          }
+        },
+        {
+          "kind": "audio",
+          "movement": "bounce",
+          "action": "play",
+          "asset": "boing.mp3",
+          "volume": 0.85
+        }
+      ]
+    },
+    {
+      "time": 1.9,
+      "actions": [
+        {
+          "kind": "set_state",
+          "movement": "bounce",
+          "entity": "Ball",
+          "state": {
+            "position": {
+              "x": 0.5,
+              "y": 0.35
+            },
+            "scale": 0.94,
+            "easing": "easeInQuad"
+          }
+        }
+      ]
+    },
+    {
+      "time": 2.3,
+      "actions": [
+        {
+          "kind": "set_state",
+          "movement": "bounce",
+          "entity": "Ball",
+          "state": {
+            "position": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "scale": 0.96,
+            "easing": "easeOutQuad"
+          }
+        },
+        {
+          "kind": "audio",
+          "movement": "bounce",
+          "action": "play",
+          "asset": "boing.mp3",
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "time": 2.6,
+      "actions": [
+        {
+          "kind": "set_state",
+          "movement": "bounce",
+          "entity": "Ball",
+          "state": {
+            "position": {
+              "x": 0.5,
+              "y": 0.42
+            },
+            "scale": 0.93,
+            "easing": "easeInQuad"
+          }
+        }
+      ]
+    },
+    {
+      "time": 3.2,
+      "actions": [
+        {
+          "kind": "set_state",
+          "movement": "bounce",
+          "entity": "Ball",
+          "state": {
+            "position": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "scale": 0.9,
+            "easing": "easeInOutQuad"
+          }
+        }
+      ]
+    },
+    {
+      "time": 4.0,
+      "actions": [
+        {
+          "kind": "event",
+          "movement": "bounce",
+          "name": "bounce_end",
+          "target": "Ball"
+        }
+      ]
+    }
+  ]
+}

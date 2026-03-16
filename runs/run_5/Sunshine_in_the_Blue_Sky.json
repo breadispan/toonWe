@@ -1,0 +1,73 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Sunshine in the Blue Sky",
+    "description": "The story shows the sun shining brightly in a clear blue sky.",
+    "duration": 5.0,
+    "coordinateSystem": "normalized_2D_side_view"
+  },
+  "assets": {
+    "images": [
+      "sun",
+      "background_day"
+    ]
+  },
+  "entities": [
+    {
+      "id": "background",
+      "type": "background",
+      "asset": "background_day",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.5 },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "sun",
+      "type": "object",
+      "asset": "sun",
+      "initial": {
+        "position": { "x": 0.8, "y": 0.8 },
+        "scale": 0.3,
+        "visible": true
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "background",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.5, "y": 0.5 },
+            "scale": 1.0,
+            "opacity": 1.0
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "sun",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.8, "y": 0.8 },
+            "scale": 0.3,
+            "opacity": 1.0
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "idle",
+      "frames": ["sun"],
+      "interval": 1.0
+    }
+  ]
+}

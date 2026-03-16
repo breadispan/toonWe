@@ -1,0 +1,230 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Mom Reads Me a Story Before Bed",
+    "description": "A cozy bedtime scene where a mother reads a story to her child.",
+    "duration": 16.0,
+    "coordinateSystem": "normalized_2D_side_view"
+  },
+  "assets": {
+    "images": [
+      "background_night",
+      "female_1_idle",
+      "female_1_talk",
+      "kid_1_idle",
+      "kid_1_talk",
+      "open_book"
+    ],
+    "audio": [
+      "park_ambient"
+    ]
+  },
+  "entities": [
+    {
+      "id": "background",
+      "type": "object",
+      "asset": "background_night",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.5 },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "mom",
+      "type": "character",
+      "asset": "female_1_idle",
+      "initial": {
+        "position": { "x": 0.4, "y": 0.25 },
+        "scale": 0.6,
+        "visible": true,
+        "opacity": 1.0
+      }
+    },
+    {
+      "id": "child",
+      "type": "character",
+      "asset": "kid_1_idle",
+      "initial": {
+        "position": { "x": 0.6, "y": 0.2 },
+        "scale": 0.5,
+        "visible": true,
+        "opacity": 1.0
+      }
+    },
+    {
+      "id": "book",
+      "type": "object",
+      "asset": "open_book",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.3 },
+        "scale": 0.3,
+        "visible": true,
+        "opacity": 1.0
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "mom",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.4, "y": 0.25 },
+            "visible": true,
+            "scale": 0.6
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "child",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.6, "y": 0.2 },
+            "visible": true,
+            "scale": 0.5
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "book",
+          "state": {
+            "position": { "x": 0.5, "y": 0.3 },
+            "visible": true,
+            "scale": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "time": 2.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "mom",
+          "animation": "female_1_talk",
+          "state": {
+            "position": { "x": 0.4, "y": 0.25 },
+            "visible": true,
+            "scale": 0.6
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "child",
+          "animation": "kid_1_talk",
+          "state": {
+            "position": { "x": 0.6, "y": 0.2 },
+            "visible": true,
+            "scale": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "time": 6.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "mom",
+          "animation": "female_1_idle",
+          "state": {
+            "position": { "x": 0.4, "y": 0.25 },
+            "visible": true,
+            "scale": 0.6
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "child",
+          "animation": "kid_1_idle",
+          "state": {
+            "position": { "x": 0.6, "y": 0.2 },
+            "visible": true,
+            "scale": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "time": 8.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "mom",
+          "animation": "female_1_talk",
+          "state": {
+            "opacity": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "time": 10.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "child",
+          "animation": "kid_1_talk",
+          "state": {
+            "opacity": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "time": 13.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "mom",
+          "animation": "female_1_idle",
+          "state": {
+            "opacity": 1.0
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "child",
+          "animation": "kid_1_idle",
+          "state": {
+            "opacity": 1.0
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "animation",
+      "frames": [
+        "female_1_idle"
+      ],
+      "interval": 1.0
+    },
+    {
+      "type": "animation",
+      "frames": [
+        "female_1_talk"
+      ],
+      "interval": 0.5
+    },
+    {
+      "type": "animation",
+      "frames": [
+        "kid_1_idle"
+      ],
+      "interval": 1.0
+    },
+    {
+      "type": "animation",
+      "frames": [
+        "kid_1_talk"
+      ],
+      "interval": 0.5
+    }
+  ]
+}

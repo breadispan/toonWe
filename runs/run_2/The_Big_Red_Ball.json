@@ -1,0 +1,66 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "The Big Red Ball",
+    "description": "A simple story about a big, round red ball.",
+    "duration": 6.0,
+    "coordinateSystem": "2D-side"
+  },
+  "assets": {
+    "images": ["ball"],
+    "audio": []
+  },
+  "entities": [
+    {
+      "id": "red_ball",
+      "type": "object",
+      "asset": "ball",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.15 },
+        "scale": 0.8,
+        "visible": true
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "red_ball",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.5, "y": 0.15 },
+            "scale": 0.8,
+            "visible": true,
+            "opacity": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "time": 2.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "red_ball",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.5, "y": 0.15 },
+            "scale": 0.8,
+            "visible": true,
+            "opacity": 1.0
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "idle",
+      "frames": ["ball"],
+      "interval": 1.0
+    }
+  ]
+}
