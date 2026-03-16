@@ -1,0 +1,407 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "The Three Little Pigs",
+    "description": "A retelling of the classic fable 'The Three Little Pigs'. Three pig characters build houses of different materials and encounter a wolf.",
+    "duration": 25.0,
+    "coordinateSystem": "normalized_2d_side_view"
+  },
+  "assets": {
+    "images": [
+      "pig_face",
+      "wolf",
+      "background_day",
+      "house_straw",
+      "house_wood",
+      "house_brick"
+    ],
+    "audio": [
+      "park_ambient",
+      "boing",
+      "handshake"
+    ]
+  },
+  "entities": [
+    {
+      "id": "background",
+      "type": "background",
+      "asset": "background_day",
+      "initial": {
+        "position": {"x": 0.5, "y": 0.5},
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "pig1",
+      "type": "character",
+      "asset": "pig_face",
+      "initial": {
+        "position": {"x": 0.1, "y": 0.12},
+        "scale": 0.15,
+        "visible": true
+      }
+    },
+    {
+      "id": "pig2",
+      "type": "character",
+      "asset": "pig_face",
+      "initial": {
+        "position": {"x": 0.1, "y": 0.18},
+        "scale": 0.15,
+        "visible": true
+      }
+    },
+    {
+      "id": "pig3",
+      "type": "character",
+      "asset": "pig_face",
+      "initial": {
+        "position": {"x": 0.1, "y": 0.25},
+        "scale": 0.15,
+        "visible": true
+      }
+    },
+    {
+      "id": "wolf",
+      "type": "character",
+      "asset": "wolf",
+      "initial": {
+        "position": {"x": 0.9, "y": 0.2},
+        "scale": 0.3,
+        "visible": false
+      }
+    },
+    {
+      "id": "house1",
+      "type": "object",
+      "asset": "house_straw",
+      "initial": {
+        "position": {"x": 0.5, "y": 0.1},
+        "scale": 0.4,
+        "visible": false
+      }
+    },
+    {
+      "id": "house2",
+      "type": "object",
+      "asset": "house_wood",
+      "initial": {
+        "position": {"x": 0.7, "y": 0.13},
+        "scale": 0.4,
+        "visible": false
+      }
+    },
+    {
+      "id": "house3",
+      "type": "object",
+      "asset": "house_brick",
+      "initial": {
+        "position": {"x": 0.9, "y": 0.16},
+        "scale": 0.4,
+        "visible": false
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "pig1",
+          "animation": "idle",
+          "state": {"visible": true, "position": {"x": 0.1, "y": 0.12}, "scale": 0.15}
+        },
+        {
+          "kind": "set_state",
+          "entity": "pig2",
+          "animation": "idle",
+          "state": {"visible": true, "position": {"x": 0.1, "y": 0.18}, "scale": 0.15}
+        },
+        {
+          "kind": "set_state",
+          "entity": "pig3",
+          "animation": "idle",
+          "state": {"visible": true, "position": {"x": 0.1, "y": 0.25}, "scale": 0.15}
+        },
+        {
+          "kind": "set_state",
+          "entity": "house1",
+          "animation": "idle",
+          "state": {"visible": false, "position": {"x": 0.5, "y": 0.1}, "scale": 0.4}
+        },
+        {
+          "kind": "set_state",
+          "entity": "house2",
+          "animation": "idle",
+          "state": {"visible": false, "position": {"x": 0.7, "y": 0.13}, "scale": 0.4}
+        },
+        {
+          "kind": "set_state",
+          "entity": "house3",
+          "animation": "idle",
+          "state": {"visible": false, "position": {"x": 0.9, "y": 0.16}, "scale": 0.4}
+        },
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "animation": "idle",
+          "state": {"visible": false, "position": {"x": 0.9, "y": 0.2}, "scale": 0.3}
+        }
+      ]
+    },
+    {
+      "time": 1.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "pig1",
+          "animation": "walk",
+          "state": {"position": {"x": 0.3, "y": 0.12}, "visible": true, "scale": 0.15, "easing": "linear"}
+        },
+        {
+          "kind": "set_state",
+          "entity": "pig2",
+          "animation": "idle",
+          "state": {"position": {"x": 0.1, "y": 0.18}, "visible": true, "scale": 0.15}
+        },
+        {
+          "kind": "set_state",
+          "entity": "pig3",
+          "animation": "idle",
+          "state": {"position": {"x": 0.1, "y": 0.25}, "visible": true, "scale": 0.15}
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "house1",
+          "animation": "idle",
+          "state": {"visible": true, "position": {"x": 0.5, "y": 0.1}, "scale": 0.4}
+        },
+        {
+          "kind": "set_state",
+          "entity": "pig1",
+          "animation": "idle",
+          "state": {"position": {"x": 0.48, "y": 0.12}, "visible": true, "scale": 0.15}
+        }
+      ]
+    },
+    {
+      "time": 4.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "pig2",
+          "animation": "walk",
+          "state": {"position": {"x": 0.5, "y": 0.18}, "visible": true, "scale": 0.15, "easing": "linear"}
+        },
+        {
+          "kind": "set_state",
+          "entity": "pig3",
+          "animation": "idle",
+          "state": {"position": {"x": 0.1, "y": 0.25}, "visible": true, "scale": 0.15}
+        }
+      ]
+    },
+    {
+      "time": 6.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "house2",
+          "animation": "idle",
+          "state": {"visible": true, "position": {"x": 0.7, "y": 0.13}, "scale": 0.4}
+        },
+        {
+          "kind": "set_state",
+          "entity": "pig2",
+          "animation": "idle",
+          "state": {"position": {"x": 0.68, "y": 0.18}, "visible": true, "scale": 0.15}
+        }
+      ]
+    },
+    {
+      "time": 7.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "pig3",
+          "animation": "walk",
+          "state": {"position": {"x": 0.7, "y": 0.25}, "visible": true, "scale": 0.15, "easing": "linear"}
+        }
+      ]
+    },
+    {
+      "time": 9.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "house3",
+          "animation": "idle",
+          "state": {"visible": true, "position": {"x": 0.9, "y": 0.16}, "scale": 0.4}
+        },
+        {
+          "kind": "set_state",
+          "entity": "pig3",
+          "animation": "idle",
+          "state": {"position": {"x": 0.88, "y": 0.25}, "visible": true, "scale": 0.15}
+        }
+      ]
+    },
+    {
+      "time": 10.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "animation": "idle",
+          "state": {"visible": true, "position": {"x": 0.95, "y": 0.2}, "scale": 0.3}
+        }
+      ]
+    },
+    {
+      "time": 11.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "animation": "walk",
+          "state": {"position": {"x": 0.6, "y": 0.2}, "visible": true, "scale": 0.3, "easing": "linear"}
+        }
+      ]
+    },
+    {
+      "time": 13.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "house1",
+          "animation": "idle",
+          "state": {"visible": true, "position": {"x": 0.5, "y": 0.1}, "scale": 0.4, "opacity": 0.5}
+        },
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "animation": "idle",
+          "state": {"position": {"x": 0.48, "y": 0.2}, "visible": true, "scale": 0.3}
+        }
+      ]
+    },
+    {
+      "time": 14.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "house1",
+          "animation": "idle",
+          "state": {"visible": false, "position": {"x": 0.5, "y": 0.1}, "scale": 0.4}
+        }
+      ]
+    },
+    {
+      "time": 15.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "animation": "walk",
+          "state": {"position": {"x": 0.75, "y": 0.2}, "visible": true, "scale": 0.3, "easing": "linear"}
+        }
+      ]
+    },
+    {
+      "time": 17.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "house2",
+          "animation": "idle",
+          "state": {"visible": true, "position": {"x": 0.7, "y": 0.13}, "scale": 0.4, "opacity": 0.5}
+        },
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "animation": "idle",
+          "state": {"position": {"x": 0.68, "y": 0.2}, "visible": true, "scale": 0.3}
+        }
+      ]
+    },
+    {
+      "time": 18.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "house2",
+          "animation": "idle",
+          "state": {"visible": false, "position": {"x": 0.7, "y": 0.13}, "scale": 0.4}
+        }
+      ]
+    },
+    {
+      "time": 19.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "animation": "walk",
+          "state": {"position": {"x": 0.95, "y": 0.2}, "visible": true, "scale": 0.3, "easing": "linear"}
+        }
+      ]
+    },
+    {
+      "time": 21.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "house3",
+          "animation": "idle",
+          "state": {"visible": true, "position": {"x": 0.9, "y": 0.16}, "scale": 0.4, "opacity": 1.0}
+        },
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "animation": "idle",
+          "state": {"position": {"x": 0.88, "y": 0.2}, "visible": true, "scale": 0.3}
+        }
+      ]
+    },
+    {
+      "time": 23.0,
+      "actions": [
+        {
+          "kind": "audio",
+          "action": "play",
+          "asset": "handshake"
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "walk",
+      "frames": [
+        "male_1_walk0",
+        "male_1_walk1",
+        "male_1_walk2",
+        "male_1_walk3",
+        "male_1_walk4",
+        "male_1_walk5",
+        "male_1_walk6",
+        "male_1_walk7"
+      ],
+      "interval": 0.15
+    },
+    {
+      "type": "idle",
+      "frames": [
+        "male_1_idle"
+      ],
+      "interval": 1.0
+    }
+  ]
+}
