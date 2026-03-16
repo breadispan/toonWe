@@ -1,0 +1,130 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "A Day at the Park",
+    "description": "Yesterday we went to the park to play.",
+    "duration": 10.0,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": [
+      "backgrounds/park.png",
+      "characters/kid_1/kid_1_idle.png",
+      "characters/kid_1/kid_1_walk1.png",
+      "characters/kid_1/kid_1_walk2.png",
+      "objects/ball.png"
+    ]
+  },
+  "entities": [
+    {
+      "id": "background",
+      "type": "image",
+      "asset": "backgrounds/park.png",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.5 },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "kid",
+      "type": "character",
+      "asset": "characters/kid_1/kid_1_idle.png",
+      "initial": {
+        "position": { "x": 0.2, "y": 0.8 },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "ball",
+      "type": "image",
+      "asset": "objects/ball.png",
+      "initial": {
+        "position": { "x": 0.21, "y": 0.81 },
+        "scale": 0.35,
+        "visible": true
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "kid",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.31, "y": 0.81 },
+            "scale": 1.0,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 1.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "kid",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.3, "y": 0.8 },
+            "scale": 1.0,
+            "visible": true,
+            "easing": "ease_in_out"
+          }
+        }
+      ]
+    },
+    {
+      "time": 4.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "kid",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.50, "y": 0.8 },
+            "scale": 1.0,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "ball",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.51, "y": 0.81 },
+            "scale": 0.35,
+            "visible": true
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "walk",
+      "frames": [
+        "characters/kid_1/kid_1_walk1.png",
+        "characters/kid_1/kid_1_walk2.png"
+      ],
+      "interval": 0.5
+    },
+    {
+      "type": "idle",
+      "frames": [
+        "characters/kid_1/kid_1_idle.png"
+      ],
+      "interval": 1.0
+    }
+  ]
+}

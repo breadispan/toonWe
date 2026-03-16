@@ -1,3 +1,17 @@
+## [0.2.5] - 2026-03-16
+
+### Added
+
+- Update assets collection strategy to now split in 2 different files, one for the llm, another for the player
+- added new function in main.gd: get_asset_path
+
+### Changed
+
+- Update the next functions to now open the assets_path.txt file that the player needs (now calls get_asset_path):
+  - \_asset_covers_viewport
+  - \_make_audio_player_for_asset
+  - \_apply_asset_to_sprite
+
 ## [0.2.6] - 2026-03-13
 
 ### Changed
@@ -15,6 +29,20 @@
 ## Removed
 
 - Viewport coverage background heuristic
+
+## [0.2.5] - 2026-03-10
+
+### Added
+
+- New module llm-builder.
+- LLM_rules directory that has: avaiable assets file and rules for the llm
+- new assets located in assets directory
+- runs directory that saves the obtained json from the llm in every run
+
+### Changed
+
+- ready() now has 3 more lines that import the llm-builder module
+- updated \_collect_animation_files to now open files in runs directory
 
 ## [0.2.5] - 2026-03-02
 

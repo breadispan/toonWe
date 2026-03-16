@@ -1,0 +1,123 @@
+{
+  "formatVersion": "AnimLang-1.0",
+  "metadata": {
+    "title": "Going to the Park",
+    "description": "Person walks, background switches from house to park.",
+    "duration": 5.0,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": [
+      "characters/person_walk.png", 
+      "backgrounds/house.png", 
+      "backgrounds/park.png"
+    ],
+    "audio": []
+  },
+  "entities": [
+    {
+      "id": "Person",
+      "script": { "id": "walk_loop" },
+      "initial": {
+        "position": { "x": -0.1, "y": 0.55 },
+        "scale": 1.3,
+        "visible": true
+      }
+    },
+    {
+      "id": "House",
+      "type": "background",
+      "asset": "backgrounds/house.png",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.5 },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "Park",
+      "type": "background",
+      "asset": "backgrounds/park.png",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.5 },
+        "scale": 1.0,
+        "visible": false
+      }
+    }
+],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "House",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.5, "y": 0.5 },
+            "scale": 1.0,
+            "easing": "linear"
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "Park",
+          "state": {
+            "visible": false,
+            "position": { "x": 0.5, "y": 0.5 },
+            "scale": 1.0,
+            "easing": "linear"
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "Person",
+          "state": {
+            "visible": true,
+            "position": { "x": -0.1, "y": 0.55 },
+            "scale": 1.0,
+            "easing": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "time": 0.1,
+      "actions": [
+        {
+          "kind": "set_state",
+          "movement": "walk",
+          "entity": "Person",
+          "duration": 2.4,
+          "easing": "linear",
+          "state": { "position": { "x": 0.8, "y": 0.55 }, "scale": 1.0 }
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "House",
+          "state": {
+            "visible": false,
+            "position": { "x": 0.5, "y": 0.5 },
+            "scale": 1.0,
+            "easing": "linear"
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "Park",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.5, "y": 0.5 },
+            "scale": 1.0,
+            "easing": "linear"
+          }
+        }
+      ]
+    }
+  ]
+}
