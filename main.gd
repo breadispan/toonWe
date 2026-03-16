@@ -20,7 +20,7 @@ const PERSON_DIR := "res://scripts/person.gd"
 const PROMPT_DIR := "res://scripts/llm_builder.gd"
 
 func _ready():
-	#await load_prompt("Generate a story about the frog and the scorpion fable" )
+	await load_prompt("Generate a story about The Three Little Pigs fable" )
 	
 	_collect_animation_files()
 	anim_player.animation_finished.connect(_on_anim_finished)
