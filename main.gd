@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var ball : Node2D = $Ball #!!
+#@onready var ball : Node2D = $Ball #!!
 @onready var anim_player := $AnimationPlayer#!!!
 
 # --- estado por JSON cargado(original)
@@ -15,38 +15,73 @@ var spawned: Array[Node] = []
 var anim_files: Array[String] = []
 var idx := 0
 
-const ASSETS_DIR := "res://assets/images/"
-const SOUNDS_DIR := "res://assets/sounds/"
-
-
+const ASSETS_DIR := "res://assets/"
+const PERSON_DIR := "res://scripts/person.gd"
+const PROMPT_DIR := "res://scripts/llm_builder.gd"
 
 func _ready():
-	#_load_prompt()
+	await load_prompt("Generate a story about The Three Little Pigs fable" )
+	
 	_collect_animation_files()
 	anim_player.animation_finished.connect(_on_anim_finished)
 	_play_current()
 
+func load_prompt(prompt: String):
+	var llm = LLMBuilder.new()
+	add_child(llm)
+	llm.generate(prompt)
+	await llm.generation_finished
+
 #Theater: animation loader
 func _collect_animation_files():
-	var dir := DirAccess.open("res://assets/animations")
+	var dir := DirAccess.open("res://runs")
 	if dir == null: return
+	
+	var max_run := -1
+	var latest_run := ""
+	
+	# Empiezo a leer los directorios dentro de runs/ y voy iterando
 	dir.list_dir_begin()
 	var f := dir.get_next()
+	
+	#itero sobre las carpetas y me quedo con la mas reciente
 	while f != "":
-		if not dir.current_is_dir() and f.ends_with(".json"):
-			anim_files.append("res://assets/animations/%s" % f)
+		if dir.current_is_dir() and f.begins_with("run_"):
+			var num := int(f.replace("run_", ""))
+			if num > max_run:
+				max_run = num
+				latest_run = f
 		f = dir.get_next()
-	dir.list_dir_end()
+	
+	if latest_run == "":
+		return
+	
+	var run_path := "%s/%s" % ["res://runs", latest_run]
+	
+	# ahora me llevo el json del ultimo run
+	var run_dir := DirAccess.open(run_path)
+	if run_dir == null:
+		return
+
+	run_dir.list_dir_begin()
+	f = run_dir.get_next()
+	
+	# cargo en el array de anim_files todos los jsons que esten en el directorio
+	while f != "":
+		if not run_dir.current_is_dir() and f.ends_with(".json"):
+			anim_files.append("%s/%s" % [run_path, f])
+		f = run_dir.get_next()
+
+	run_dir.list_dir_end()
+
 	anim_files.sort()
 
 
 func _play_current():
-	if idx >= anim_files.size():
+	if anim_files.size() == 0 or idx >= anim_files.size():
 		return
 
 	_clear_previous()
-	await get_tree().process_frame
-
 	JSON_PATH = anim_files[idx]
 	create_animation() # esto ya hace anim_player.play("default/scene")
 
@@ -318,7 +353,7 @@ func _is_background(entity: Dictionary) -> bool:
 	#if asset == "":
 		#return false
 #
-	#var tex_path := ASSETS_DIR + asset
+	#var tex_path := get_asset_path(asset)
 	#if not ResourceLoader.exists(tex_path):
 		#return false
 #
@@ -444,7 +479,7 @@ func _apply_asset_to_sprite(sprite: Sprite2D, entity: Dictionary) -> void:
 	if asset == "":
 		return
 
-	var tex_path: String = ASSETS_DIR + asset
+	var tex_path: String = get_asset_path(asset)
 	if ResourceLoader.exists(tex_path):
 		sprite.texture = load(tex_path)
 	elif ResourceLoader.exists(asset):
@@ -452,6 +487,28 @@ func _apply_asset_to_sprite(sprite: Sprite2D, entity: Dictionary) -> void:
 	else:
 		push_warning("Texture not found for entity %s: %s" % [sprite.name, tex_path])
 
+func get_asset_path(asset: String) -> String:
+	var mapping_file := "res://LLM_rules/assets_path.txt"
+	var path := ""
+	
+	if FileAccess.file_exists(mapping_file):
+		var f := FileAccess.open(mapping_file, FileAccess.READ)
+		while not f.eof_reached():
+			var line := f.get_line().strip_edges()
+			if line == "":
+				continue
+			# separo la string en 2 partes divididas por ":"
+			var parts := line.split(":", false, 1)
+			if parts.size() < 2:
+				continue
+			var key := parts[0].strip_edges()
+			var path_val := parts[1].strip_edges()
+			if key == asset:
+				path = "res://%s" % path_val
+				break
+		f.close()
+	
+	return path
 
 func _maybe_send_to_back(node: Node, entity: Dictionary) -> void:
 	if node == null:
@@ -610,7 +667,7 @@ func _make_audio_player_for_asset(asset_name: String, anim: Animation) -> int:
 	if audio_players.has(asset_name):
 		return audio_tracks[asset_name]
 
-	var fullpath := SOUNDS_DIR + asset_name
+	var fullpath := get_asset_path(asset_name)
 	var audio_player := AudioStreamPlayer.new()
 	if ResourceLoader.exists(fullpath):
 		audio_player.stream = load(fullpath)

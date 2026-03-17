@@ -1,0 +1,351 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Park Greeting",
+    "description": "Two people meet in a park, greet each other with a 'hi', and shake hands.",
+    "duration": 8,
+    "coordinateSystem": "normalized-0-1"
+  },
+  "assets": {
+    "images": [
+      "background_day.png",
+      "park.png",
+      "person_walk.png",
+      "speech_bubble_left.png",
+      "speech_bubble_right.png",
+      "text_hi.png",
+      "text_hello.png",
+      "sparkle.png"
+    ],
+    "audio": ["park_ambient.mp3", "boing.mp3", "handshake.wav"]
+  },
+  "entities": [
+    {
+      "id": "background",
+      "type": "sprite",
+      "asset": "background_day.png",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.5 },
+        "scale": 1.2,
+        "visible": true
+      }
+    },
+    {
+      "id": "park_overlay",
+      "type": "sprite",
+      "asset": "park.png",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.5 },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "person1",
+      "type": "sprite",
+      "asset": "person_walk.png",
+      "initial": {
+        "position": { "x": 0.05, "y": 0.2 },
+        "scale": 0.6,
+        "visible": false
+      }
+    },
+    {
+      "id": "person2",
+      "type": "sprite",
+      "asset": "person_walk.png",
+      "initial": {
+        "position": { "x": 0.95, "y": 0.2 },
+        "scale": 0.6,
+        "visible": false
+      }
+    },
+    {
+      "id": "speech_left",
+      "type": "sprite",
+      "asset": "text_hi.png",
+      "initial": {
+        "position": { "x": 0.38, "y": 0.45 },
+        "scale": 0.45,
+        "visible": false
+      }
+    },
+    {
+      "id": "speech_right",
+      "type": "sprite",
+      "asset": "text_hello.png",
+      "initial": {
+        "position": { "x": 0.62, "y": 0.45 },
+        "scale": 0.45,
+        "visible": false
+      }
+    },
+    {
+      "id": "handshake_sparkle",
+      "type": "sprite",
+      "asset": "sparkle.png",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.25 },
+        "scale": 0.2,
+        "visible": false
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0,
+      "actions": [
+        {
+          "kind": "audio",
+          "action": "play",
+          "asset": "park_ambient.mp3",
+          "volume": 0.6
+        },
+        {
+          "kind": "set_state",
+          "entity": "background",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.5, "y": 0.5 },
+            "scale": 1.2
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "park_overlay",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.5, "y": 0.5 },
+            "scale": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "time": 0.5,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "person1",
+          "animation": "walk",
+          "duration": 2.0,
+          "state": {
+            "visible": true,
+            "position": { "x": 0.35, "y": 0.2 },
+            "scale": 0.6,
+            "easing": "linear"
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "person2",
+          "animation": "walk",
+          "duration": 2.0,
+          "state": {
+            "visible": true,
+            "position": { "x": 0.65, "y": 0.2 },
+            "scale": 0.6,
+            "easing": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "time": 2.6,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "person1",
+          "animation": "idle",
+          "duration": 0.2,
+          "state": {
+            "visible": true,
+            "position": { "x": 0.45, "y": 0.2 },
+            "scale": 0.62,
+            "easing": "easeOut"
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "person2",
+          "animation": "idle",
+          "duration": 0.2,
+          "state": {
+            "visible": true,
+            "position": { "x": 0.55, "y": 0.2 },
+            "scale": 0.62,
+            "easing": "easeOut"
+          }
+        }
+      ]
+    },
+    {
+      "time": 3,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "speech_left",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.38, "y": 0.45 },
+            "scale": 0.45
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "speech_right",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.62, "y": 0.45 },
+            "scale": 0.45
+          }
+        },
+        {
+          "kind": "audio",
+          "action": "play",
+          "asset": "boing.mp3",
+          "volume": 0.9
+        }
+      ]
+    },
+    {
+      "time": 3.6,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "handshake_sparkle",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.5, "y": 0.25 },
+            "scale": 0.35,
+            "opacity": 1
+          }
+        },
+        {
+          "kind": "audio",
+          "action": "play",
+          "asset": "handshake.wav",
+          "volume": 1
+        },
+        {
+          "kind": "set_state",
+          "entity": "person1",
+          "animation": "idle",
+          "duration": 0.4,
+          "state": {
+            "visible": true,
+            "position": { "x": 0.48, "y": 0.22 },
+            "scale": 0.64,
+            "easing": "easeInOut"
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "person2",
+          "animation": "idle",
+          "duration": 0.4,
+          "state": {
+            "visible": true,
+            "position": { "x": 0.52, "y": 0.22 },
+            "scale": 0.64,
+            "easing": "easeInOut"
+          }
+        }
+      ]
+    },
+    {
+      "time": 4.5,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "speech_left",
+          "animation": "idle",
+          "state": {
+            "visible": false,
+            "position": { "x": 0.38, "y": 0.45 },
+            "scale": 0.45
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "speech_right",
+          "animation": "idle",
+          "state": {
+            "visible": false,
+            "position": { "x": 0.62, "y": 0.45 },
+            "scale": 0.45
+          }
+        }
+      ]
+    },
+    {
+      "time": 5,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "handshake_sparkle",
+          "animation": "idle",
+          "duration": 0.5,
+          "state": {
+            "visible": false,
+            "position": { "x": 0.5, "y": 0.25 },
+            "scale": 0.35,
+            "opacity": 0,
+            "easing": "easeOut"
+          }
+        }
+      ]
+    },
+    {
+      "time": 5.6,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "person1",
+          "animation": "walk",
+          "duration": 1.8,
+          "state": {
+            "visible": true,
+            "position": { "x": 0.02, "y": 0.18 },
+            "scale": 0.55,
+            "easing": "linear"
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "person2",
+          "animation": "walk",
+          "duration": 1.8,
+          "state": {
+            "visible": true,
+            "position": { "x": 0.98, "y": 0.18 },
+            "scale": 0.55,
+            "easing": "linear"
+          }
+        },
+        {
+          "kind": "audio",
+          "action": "stop",
+          "asset": "park_ambient.mp3"
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "walk",
+      "frames": ["person_walk.png", "person_walk.png"],
+      "interval": 0.12
+    },
+    {
+      "type": "idle",
+      "frames": ["sparkle.png"],
+      "interval": 0.5
+    }
+  ]
+}
