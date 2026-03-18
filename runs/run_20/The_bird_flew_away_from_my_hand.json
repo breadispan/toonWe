@@ -1,0 +1,100 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "The bird flew away from my hand",
+    "duration": 6,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": ["bird", "female_1_idle"]
+  },
+  "entities": [
+    {
+      "id": "hand",
+      "type": "character",
+      "asset": "female_1_idle",
+      "initial": {
+        "position": { "x": 0.4, "y": 0.15 },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "bird",
+      "type": "character",
+      "asset": "bird",
+      "initial": {
+        "position": { "x": 0.45, "y": 0.3 },
+        "scale": 1.0,
+        "visible": true
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "hand",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.4, "y": 0.15 },
+            "visible": true
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "bird",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.45, "y": 0.3 },
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 1,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "bird",
+          "animation": "walk",
+          "duration": 4,
+          "state": {
+            "position": { "x": 0.85, "y": 0.35 },
+            "visible": true,
+            "easing": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "time": 5,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "bird",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.85, "y": 0.35 },
+            "visible": false
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "walk",
+      "frames": ["bird"],
+      "interval": 0.1
+    },
+    {
+      "type": "idle",
+      "frames": ["bird"],
+      "interval": 1.0
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Wind Blowing Hanging Clothes",
+    "description": "The wind blows hanging clothes away in a natural movement.",
+    "duration": 6,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": [
+      "thread",
+      "hanging_clothes"
+    ]
+  },
+  "entities": [
+    {
+      "id": "clothes",
+      "type": "image",
+      "asset": "hanging_clothes",
+      "initial": {
+        "position": {
+          "x": 0.5,
+          "y": 0.7
+        },
+        "scale": 1.0,
+        "rotation": 0.0,
+        "visible": true
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "clothes",
+          "animation": "idle",
+          "state": {
+            "position": {
+              "x": 0.5,
+              "y": 0.7
+            },
+            "scale": 1.0,
+            "rotation": 0.0,
+            "visible": true,
+            "easing": "linear"
+          },
+          "duration": 2.0
+        }
+      ]
+    },
+    {
+      "time": 2,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "clothes",
+          "animation": "idle",
+          "state": {
+            "position": {
+              "x": 0.9,
+              "y": 0.7
+            },
+            "scale": 1.0,
+            "rotation": 15.0,
+            "visible": true,
+            "easing": "easeInOut"
+          },
+          "duration": 3.5
+        }
+      ]
+    },
+    {
+      "time": 5.5,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "clothes",
+          "animation": "idle",
+          "state": {
+            "position": {
+              "x": 1.1,
+              "y": 0.75
+            },
+            "visible": false,
+            "scale": 1.0,
+            "rotation": 0.0,
+            "easing": "linear"
+          },
+          "duration": 0.5
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "idle",
+      "frames": [
+        "hanging_clothes"
+      ],
+      "interval": 1.0
+    }
+  ]
+}

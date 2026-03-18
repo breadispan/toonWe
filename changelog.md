@@ -1,3 +1,24 @@
+
+## [0.2.7] - 2026-03-18
+
+### Added
+
+- Runtime mode selector (UI using CanvasLayer + LineEdit) to choose between replay or new story
+- `tale_decided` signal for initialization flow synchronization
+- Input validation in `load_prompt` (length and content)
+- Execution logs for debugging
+- Prompt rules and JSON schema support for rotation and scale animations
+
+### Changed
+
+- `_ready()` no longer triggers automatic story generation, now delegates to `_choose_player_mode`
+- `load_prompt()` now uses async callback to continue flow after generation
+- Playback flow starts from the latest generated JSON in LLM mode
+- Explicit separation between playback and generation modes
+
+### Removed
+- Removed dead code
+
 ## [0.2.7] - 2026-03-16
 
 ### Added

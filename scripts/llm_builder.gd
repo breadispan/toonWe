@@ -76,15 +76,14 @@ func generate(story: String):
 	
 	_last_prompt = developer_prompt + story
 	
-	var err = http_request.request(
+	var _err = http_request.request(
 		url,
 		headers,
 		HTTPClient.METHOD_POST,
 		json_body
 	)
 
-
-func _on_request_completed(result, response_code, headers, body):
+func _on_request_completed(_result, _response_code, _headers, body):
 
 	var text = body.get_string_from_utf8()
 	var parsed = JSON.parse_string(text)

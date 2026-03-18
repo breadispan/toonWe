@@ -1,0 +1,124 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Boat Rocks on Water",
+    "duration": 6,
+    "coordinateSystem": "2D-side"
+  },
+  "assets": {
+    "images": [],
+    "audio": []
+  },
+  "entities": [
+    {
+      "id": "boat",
+      "type": "generic",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.3 },
+        "scale": 0.6,
+        "rotation": 0,
+        "visible": true
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "boat",
+          "animation": "idle",
+          "duration": 6,
+          "state": {
+            "position": { "x": 0.5, "y": 0.3 },
+            "rotation": 0,
+            "easing": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "time": 1,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "boat",
+          "animation": "idle",
+          "duration": 1,
+          "state": {
+            "rotation": -10,
+            "easing": "ease-in-out"
+          }
+        }
+      ]
+    },
+    {
+      "time": 2,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "boat",
+          "animation": "idle",
+          "duration": 1,
+          "state": {
+            "rotation": 10,
+            "easing": "ease-in-out"
+          }
+        }
+      ]
+    },
+    {
+      "time": 3,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "boat",
+          "animation": "idle",
+          "duration": 1,
+          "state": {
+            "rotation": -10,
+            "easing": "ease-in-out"
+          }
+        }
+      ]
+    },
+    {
+      "time": 4,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "boat",
+          "animation": "idle",
+          "duration": 1,
+          "state": {
+            "rotation": 10,
+            "easing": "ease-in-out"
+          }
+        }
+      ]
+    },
+    {
+      "time": 5,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "boat",
+          "animation": "idle",
+          "duration": 1,
+          "state": {
+            "rotation": 0,
+            "easing": "ease-in-out"
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "idle",
+      "frames": [],
+      "interval": 1
+    }
+  ]
+}

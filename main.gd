@@ -15,23 +15,103 @@ var spawned: Array[Node] = []
 var anim_files: Array[String] = []
 var idx := 0
 
+signal tale_decided
+
+#prompter
+var _tale_mode: int = 0
+var _tale_prompt: String = ""
+var _new_tale_mode: int = 0
+var _story_ui: CanvasLayer = null
+var _input: LineEdit = null
+
 const ASSETS_DIR := "res://assets/"
 const PERSON_DIR := "res://scripts/person.gd"
 const PROMPT_DIR := "res://scripts/llm_builder.gd"
 
-func _ready():
-	await load_prompt("Generate a story about The Three Little Pigs fable" )
-	
-	_collect_animation_files()
+
+
+func _ready() -> void:
+	_choose_player_mode()
+
+
+#Director // player: falta normalizar la string se rompe fácil
+func _choose_player_mode()-> void:
 	anim_player.animation_finished.connect(_on_anim_finished)
-	_play_current()
+	_new_tale()
+	await tale_decided
 
-func load_prompt(prompt: String):
-	var llm = LLMBuilder.new()
-	add_child(llm)
-	llm.generate(prompt)
-	await llm.generation_finished
+	if _tale_mode == 1:
+		_collect_animation_files()
+		_play_current()
+	elif _tale_mode == 2:
+		load_prompt(_tale_prompt)
+	pass
 
+func _new_tale() -> void:
+	_new_tale_mode = 0
+
+	_story_ui = CanvasLayer.new()
+	_story_ui.name = "StoryUI"
+	add_child(_story_ui)
+
+	var panel: Control = Control.new()
+	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_story_ui.add_child(panel)
+
+	_input = LineEdit.new()
+	_input.position = Vector2(20, 20)
+	_input.size = Vector2(500, 40)
+	_input.placeholder_text = "Press 1 (play latest) or 2 (new tale)"
+	panel.add_child(_input)
+	_input.text_submitted.connect(_on_text_submitted)
+	_input.grab_focus()
+
+func _on_text_submitted(txt: String) -> void:
+	txt = txt.strip_edges()
+
+	if _new_tale_mode == 0:
+		if txt == "1":
+			_tale_mode = 1
+			_tale_prompt = ""
+			_story_ui.queue_free()
+			_story_ui = null
+			_input = null
+			emit_signal("tale_decided")
+		elif txt == "2":
+			_new_tale_mode = 1
+			_input.text = ""
+			_input.placeholder_text = "Enter: Generate a new tale about..."
+			_input.grab_focus()
+		return
+
+	if txt.length() > 0 and txt.length() <= 256:
+		_tale_mode = 2
+		_tale_prompt = txt
+		_story_ui.queue_free()
+		_story_ui = null
+		_input = null
+		emit_signal("tale_decided")
+
+func load_prompt(prompt: String) -> void:
+	if prompt.strip_edges() == "" or prompt.length() > 256:
+		return
+
+	print("Entered load_prompt:", prompt)
+
+	var _llm := LLMBuilder.new()
+	add_child(_llm)
+
+	_llm.generation_finished.connect(func():
+		_collect_animation_files()
+		if anim_files.size() > 0:
+			idx = anim_files.size() - 1
+			_play_current()
+		_llm.queue_free()
+	)
+
+	print("Generating story:", prompt)
+	_llm.generate(prompt)
+	
 #Theater: animation loader
 func _collect_animation_files():
 	var dir := DirAccess.open("res://runs")
@@ -75,7 +155,7 @@ func _collect_animation_files():
 	run_dir.list_dir_end()
 
 	anim_files.sort()
-
+	print("Found JSON files:", anim_files.size())
 
 func _play_current():
 	if anim_files.size() == 0 or idx >= anim_files.size():
@@ -83,13 +163,12 @@ func _play_current():
 
 	_clear_previous()
 	JSON_PATH = anim_files[idx]
+	print("Processing JSON:", JSON_PATH)
 	create_animation() # esto ya hace anim_player.play("default/scene")
-
 
 func _on_anim_finished(_name: StringName):
 	idx += 1
 	_play_current()
-
 
 func _clear_previous() -> void:#"funciona"
 	if anim_player != null:
@@ -110,7 +189,6 @@ func _clear_previous() -> void:#"funciona"
 	audio_tracks.clear()
 
 	tracks.clear()
-
 
 func _load_doc(path: String) -> Dictionary:
 	var f := FileAccess.open(path, FileAccess.READ)
@@ -217,7 +295,6 @@ func _apply_set_state(action: Dictionary, t: float, anim: Animation) -> void:
 	else:
 		_apply_default_transform(state, ent, t, anim, px, py, sx, sy)
 
-
 func _resolve_position_norm(state: Dictionary) -> Vector2:
 	var px := 0.0
 	var py := 0.0
@@ -225,7 +302,6 @@ func _resolve_position_norm(state: Dictionary) -> Vector2:
 		px = float(state.position.x)
 		py = float(state.position.y)
 	return Vector2(px, py)
-
 
 func _resolve_scale(state: Dictionary, _ent: String) -> Vector2:
 	var sx: float = float(state.get("scale", 1.0))
@@ -242,11 +318,9 @@ func _resolve_scale(state: Dictionary, _ent: String) -> Vector2:
 			sy = float(sd["y"])
 	return Vector2(sx, sy)
 
-
 func _apply_visibility(state: Dictionary, ent: String, t: float, anim: Animation) -> void:
 	if state.has("visible") and tracks.has(ent) and tracks[ent].has("visible"):
 		anim.track_insert_key(tracks[ent]["visible"], t, bool(state.visible))
-
 
 func _apply_opacity(state: Dictionary, ent: String, t: float, anim: Animation) -> void:
 	if state.has("opacity") and tracks.has(ent) and tracks[ent].has("opacity"):
@@ -255,11 +329,9 @@ func _apply_opacity(state: Dictionary, ent: String, t: float, anim: Animation) -
 		var op_ease := easing_to_curve(str(state.get("easing", "linear")))
 		anim.track_set_key_transition(tracks[ent]["opacity"], op_idx, op_ease)
 
-
 func _apply_flip_h(state: Dictionary, ent: String, t: float, anim: Animation) -> void:
 	if state.has("flip_h") and tracks.has(ent) and tracks[ent].has("flip_h"):
 		anim.track_insert_key(tracks[ent]["flip_h"], t, bool(state.flip_h))
-
 
 func _apply_walk(action: Dictionary, state: Dictionary, ent: String, t: float, anim: Animation, sx: float, sy: float) -> void:
 	if not state.has("position"):
@@ -287,7 +359,6 @@ func _apply_walk(action: Dictionary, state: Dictionary, ent: String, t: float, a
 		var _ease_mapw := easing_to_curve(str(state.get("easing", "linear")))
 		anim.track_set_key_transition(tracks[ent]["scale"], scw_idx, _ease_mapw)
 
-
 func _apply_default_transform(state: Dictionary, ent: String, t: float, anim: Animation, px: float, py: float, sx: float, sy: float) -> void:
 	if tracks.has(ent) and tracks[ent].has("pos"):
 		var viewport := get_viewport_rect().size
@@ -301,7 +372,6 @@ func _apply_default_transform(state: Dictionary, ent: String, t: float, anim: An
 		var sc_idx := anim.track_insert_key(tracks[ent]["scale"], t, scale_v)
 		var ease_map2 := easing_to_curve(str(state.get("easing", "linear")))
 		anim.track_set_key_transition(tracks[ent]["scale"], sc_idx, ease_map2)
-
 
 #easing curve in https://raw.githubusercontent.com/godotengine/godot-docs/master/img/ease_cheatsheet.png
 func easing_to_curve(easing: String) -> float:
@@ -325,7 +395,6 @@ func easing_to_curve(easing: String) -> float:
 		_:
 			return 1.0
 
-
 #object builder
 #arreglar esto urgente, ¿como hacerlo? ok
 #esto tiene que estar en una escena propia, en un nodo propio y en una capa de ese nodo background
@@ -339,43 +408,11 @@ func _is_background(entity: Dictionary) -> bool:
 	var t := str(entity.get("type", ""))
 	return t == "background"
 	
-	#if not _is_background_candidate(entity):
-		#return false
-	#return _asset_covers_viewport(str(entity.get("asset", "")))
-
-
-#func _is_background_candidate(entity: Dictionary) -> bool:
-	#return entity.get("type") == "sprite" and entity.has("asset") and not entity.has("script")
-# "position": { "x": 0.5, "y": 0.5 },
-# "position": {"x": 0.5,"y": 0.3},
-
-#func _asset_covers_viewport(asset: String) -> bool:
-	#if asset == "":
-		#return false
-#
-	#var tex_path := get_asset_path(asset)
-	#if not ResourceLoader.exists(tex_path):
-		#return false
-#
-	#var tex := load(tex_path)
-	#if not (tex is Texture2D):
-		#return false
-#
-	#var viewport_size: Vector2 = get_viewport_rect().size
-	#if viewport_size == Vector2.ZERO:
-		#return false
-#
-	#var tex_size: Vector2 = (tex as Texture2D).get_size()
-	#var coverage := (tex_size.x * tex_size.y) / (viewport_size.x * viewport_size.y)
-	#return coverage >= 0.5
-
-
 func _apply_canvasitem_opacity(ci: CanvasItem, a_in: float) -> void:
 	var a: float = clampf(a_in, 0.0, 1.0)
 	var m := ci.modulate
 	m.a = a
 	ci.modulate = m
-
 
 func _apply_flip_h_to_node(root: Node, flip: bool) -> void:
 	if root == null:
@@ -423,7 +460,6 @@ func _instantiate_entity_node(entity: Dictionary) -> void:
 	add_child(sprite)
 	spawned.append(sprite)
 
-
 func _apply_initial_to_node(node: Node, init: Dictionary) -> void:
 	if node is CanvasItem:
 		(node as CanvasItem).visible = bool(init.get("visible", true))
@@ -439,7 +475,6 @@ func _apply_initial_to_node(node: Node, init: Dictionary) -> void:
 
 	if init.has("flip_h"):
 		_apply_flip_h_to_node(node, bool(init.get("flip_h", false)))
-
 
 func _apply_initial_position(node: Node, pos_v: Variant) -> void:
 	# soporta Dictionary {x,y} o acceso por punto si viene como objeto, cambiar los Variant solo quedan estos
@@ -459,7 +494,6 @@ func _apply_initial_position(node: Node, pos_v: Variant) -> void:
 		var viewport_size := get_viewport_rect().size
 		(node as Node2D).position = Vector2(px * viewport_size.x, py * viewport_size.y)
 
-
 func _apply_initial_scale(node: Node, scale_v: Variant) -> void:
 	var s := 1.0
 	if scale_v is Dictionary:
@@ -470,7 +504,6 @@ func _apply_initial_scale(node: Node, scale_v: Variant) -> void:
 
 	if node is Node2D:
 		(node as Node2D).scale = Vector2(s, s)
-
 
 func _apply_asset_to_sprite(sprite: Sprite2D, entity: Dictionary) -> void:
 	if not entity.has("asset"):
@@ -525,7 +558,6 @@ func _maybe_send_to_back(node: Node, entity: Dictionary) -> void:
 	if t == "background":
 		move_child(node, 0)
 
-
 #mover todo a escenas en algún momento, otro desastre.
 func _try_instantiate_scripted_entity(eid: String, entity: Dictionary, init: Dictionary) -> bool:
 	if not entity.has("script"):
@@ -552,7 +584,6 @@ func _try_instantiate_scripted_entity(eid: String, entity: Dictionary, init: Dic
 	_apply_initial_to_node(node_dup, init)
 	return true
 
-
 #movement constructor
 func ensure_entity_tracks(entity_id: String, anim: Animation) -> void:
 	if tracks.has(entity_id):
@@ -571,7 +602,6 @@ func ensure_entity_tracks(entity_id: String, anim: Animation) -> void:
 	else:
 		_tracks_for_value_entity(entity_id, node, anim, path, can_visible, flip_path)
 
-
 func _resolve_flip_path(node: Node, path: NodePath) -> String:
 	if node is Sprite2D:
 		return "%s:flip_h" % path
@@ -580,18 +610,15 @@ func _resolve_flip_path(node: Node, path: NodePath) -> String:
 		return "%s/AnimatedSprite2D:flip_h" % path
 	return ""
 
-
 func _add_value_track(anim: Animation, track_path: String) -> int:
 	var tid := anim.add_track(Animation.TYPE_VALUE)
 	anim.track_set_path(tid, track_path)
 	return tid
 
-
 func _maybe_add_value_track(anim: Animation, enabled: bool, track_path: String) -> int:
 	if not enabled:
 		return -1
 	return _add_value_track(anim, track_path)
-
 
 func _maybe_insert_flip_key(node: Node, anim: Animation, flip_track: int) -> void:
 	if flip_track == -1:
@@ -602,7 +629,6 @@ func _maybe_insert_flip_key(node: Node, anim: Animation, flip_track: int) -> voi
 	var aspr := node.get_node_or_null("AnimatedSprite2D")
 	if aspr != null and aspr is AnimatedSprite2D:
 		anim.track_insert_key(flip_track, 0.0, (aspr as AnimatedSprite2D).flip_h)
-
 
 func _tracks_for_method_entity(entity_id: String, node: Node, anim: Animation, path: NodePath, can_visible: bool, flip_path: String) -> void:
 	var method_track := anim.add_track(Animation.TYPE_METHOD)
@@ -627,7 +653,6 @@ func _tracks_for_method_entity(entity_id: String, node: Node, anim: Animation, p
 	if flip_track != -1:
 		d["flip_h"] = flip_track
 	tracks[entity_id] = d
-
 
 func _tracks_for_value_entity(entity_id: String, node: Node, anim: Animation, path: NodePath, can_visible: bool, flip_path: String) -> void:
 	var pos_track := _add_value_track(anim, "%s:position" % path)
@@ -654,14 +679,12 @@ func _tracks_for_value_entity(entity_id: String, node: Node, anim: Animation, pa
 		d["flip_h"] = flip_track
 	tracks[entity_id] = d
 
-
 #sound
 func _apply_audio(action: Dictionary, t: float, anim: Animation) -> void:
 	if action.has("asset"):
 		var at_id := _make_audio_player_for_asset(str(action.asset), anim)
 		var _call := {"method":"play", "args":[]}
 		anim.track_insert_key(at_id, t, _call)
-
 
 func _make_audio_player_for_asset(asset_name: String, anim: Animation) -> int:
 	if audio_players.has(asset_name):

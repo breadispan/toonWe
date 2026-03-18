@@ -1,0 +1,49 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Balloon Growing",
+    "description": "A balloon is blown and grows bigger and bigger.",
+    "duration": 6.0,
+    "coordinateSystem": "2D"
+  },
+  "assets": {
+    "images": ["balloon_blue"],
+    "audio": []
+  },
+  "entities": [
+    {
+      "id": "balloon1",
+      "type": "image",
+      "asset": "balloon_blue",
+      "initial": {
+        "position": {"x": 0.5, "y": 0.3},
+        "scale": 0.2,
+        "visible": true
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "balloon1",
+          "animation": "Grow",
+          "duration": 5,
+          "state": {
+            "scale": 1.0,
+            "position": {"x": 0.5, "y": 0.3}
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "Grow",
+      "frames": ["balloon_blue"],
+      "interval": 1
+    }
+  ]
+}
