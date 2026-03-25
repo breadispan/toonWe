@@ -1,4 +1,12 @@
-## [0.2.5] - 2026-03-16
+## [0.2.7] - 2026-03-25
+
+### Changed
+
+- Update llm-builder class: medium refactor and support for multiple json file and recurvive calling to LLM
+- Renamed LLM_rules/rules.txt to scene_to_script.md (and added some pompt lines) and other txt extensions to md for better understanding
+- Added LLM_rules/story_to_scenes.md file. It's the prompt that the LLM recieves to create a detailed story and split in different sentences
+
+## [0.2.6] - 2026-03-16
 
 ### Added
 
