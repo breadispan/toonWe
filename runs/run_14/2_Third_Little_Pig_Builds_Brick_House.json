@@ -1,0 +1,205 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Third Little Pig Builds Brick House",
+    "description": "The third little pig carries heavy red bricks under a bright sky and carefully builds a solid brick house nearby.",
+    "duration": 15.0,
+    "coordinateSystem": "normalized_2d_sideview"
+  },
+  "assets": {
+    "images": [
+      "pig",
+      "brick",
+      "background_day",
+      "brick_house"
+    ],
+    "audio": []
+  },
+  "entities": [
+    {
+      "id": "background",
+      "type": "image",
+      "asset": "background_day",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.5 },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "third_pig",
+      "type": "image",
+      "asset": "pig",
+      "initial": {
+        "position": { "x": 0.1, "y": 0.15 },
+        "scale": 0.3,
+        "visible": true,
+        "opacity": 1.0
+      }
+    },
+    {
+      "id": "brick1",
+      "type": "image",
+      "asset": "brick",
+      "initial": {
+        "position": { "x": 0.12, "y": 0.25 },
+        "scale": 0.05,
+        "visible": true,
+        "opacity": 1.0
+      }
+    },
+    {
+      "id": "brick_house",
+      "type": "image",
+      "asset": "brick_house",
+      "initial": {
+        "position": { "x": 0.75, "y": 0.2 },
+        "scale": 0.5,
+        "visible": false,
+        "opacity": 1.0
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "third_pig",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.1, "y": 0.15 },
+            "visible": true,
+            "scale": 0.3,
+            "opacity": 1.0
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "brick1",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.12, "y": 0.25 },
+            "visible": true,
+            "scale": 0.05
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "brick_house",
+          "animation": "idle",
+          "state": {
+            "visible": false,
+            "opacity": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "third_pig",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.55, "y": 0.15 },
+            "visible": true,
+            "opacity": 1.0
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "brick1",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.55, "y": 0.25 },
+            "visible": true,
+            "opacity": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "time": 7.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "third_pig",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.6, "y": 0.15 },
+            "visible": true,
+            "opacity": 1.0
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "brick1",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.6, "y": 0.25 },
+            "visible": true,
+            "opacity": 1.0
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "brick_house",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "opacity": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "time": 10.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "brick_house",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "opacity": 1.0
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "third_pig",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.65, "y": 0.15 },
+            "visible": true
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "walking",
+      "frames": [
+        "male_1_walk0",
+        "male_1_walk1",
+        "male_1_walk2",
+        "male_1_walk3",
+        "male_1_walk4",
+        "male_1_walk5",
+        "male_1_walk6",
+        "male_1_walk7"
+      ],
+      "interval": 0.15
+    },
+    {
+      "type": "idle",
+      "frames": [
+        "male_1_idle"
+      ],
+      "interval": 1.0
+    }
+  ]
+}

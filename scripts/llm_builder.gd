@@ -12,6 +12,10 @@ enum State {
 var _state = State.IDLE
 var scenes_array : Array = []
 var _current_index := 0
+var _current_run_folder := ""
+var final_prompt_tokens := 0
+var final_completion_tokens := 0
+var final_total_tokens := 0
 
 func _init() -> void:
 	pass
@@ -61,12 +65,21 @@ func _on_request_completed(result, response_code, headers, body):
 		var usage = parsed["usage"]
 		_parse_scene(content, usage)
 		
+		_current_index = _current_index + 1
+		
 		if _current_index >= scenes_array.size():
 			_state = State.IDLE
+			var token_log = "prompt_tokens: %d\ncompletion_tokens: %d\ntotal_tokens: %d\n" % [
+				final_prompt_tokens,
+				final_completion_tokens,
+				final_total_tokens
+			]
+			var token_file = FileAccess.open("%s/tokens.txt" % _current_run_folder, FileAccess.WRITE)
+			token_file.store_string(token_log)
+			token_file.close()
 			emit_signal("generation_finished")
 			return
 		
-		_current_index = _current_index + 1
 		var sentence = scenes_array[_current_index]
 		request_json(sentence)
 		
@@ -94,6 +107,8 @@ func _get_run_folder() -> String:
 	var run_folder = "%s/run_%d" % [base_dir, run_index]
 	DirAccess.make_dir_recursive_absolute(run_folder)
 	
+	_current_run_folder = run_folder
+	
 	return run_folder
 
 func request_story(story: String):
@@ -110,8 +125,12 @@ func request_json(scene: String):
 	var assets := get_file_content("avaiable_assets.md")
 	if assets == "": return
 	
+	var story_in_sentences := "\n".join(scenes_array)	
 
 	var developer_prompt := rules \
+		+ "\n This is the story separated in sentences, so that you can have context:\n" + story_in_sentences \
+		+ "\n The current sentence index you will be converting is: " + str(_current_index) \
+		+ "\n You will have the complete sentence at the end of this prompt" \
 		+ "\n\nJSON schema:\n" + schema \
 		+ "\n\nThis is the assets list, use as much as you need\n" + assets \
 		+ "\n\n"
@@ -183,13 +202,13 @@ func _parse_scene(scene: String, usage: Variant):
 	# parsear el JSON que vino dentro de content
 	var animation_json = JSON.parse_string(scene)
 	
-	var run_folder := _get_run_folder()
+	var run_folder := _current_run_folder
 
 	# me llevo title del json generado para ponerle nombre al json
 	var title = animation_json["metadata"]["title"]
 	title = title.replace(" ", "_")
 
-	var json_path = "%s/%s_%s.json" % [run_folder, title, _current_index]
+	var json_path = "%s/%s_%s.json" % [run_folder, _current_index, title]
 
 	var f = FileAccess.open(json_path, FileAccess.WRITE)
 	f.store_string(scene)
@@ -201,13 +220,6 @@ func _parse_scene(scene: String, usage: Variant):
 	var completion_tokens = int(usage["completion_tokens"])
 	var total_tokens = int(usage["total_tokens"])
 	
-	var token_log = "prompt_tokens: %d\ncompletion_tokens: %d\ntotal_tokens: %d\n" % [
-		prompt_tokens,
-		completion_tokens,
-		total_tokens
-	]
-
-	var token_file = FileAccess.open("%s/tokens.txt" % run_folder, FileAccess.WRITE)
-	token_file.store_string(token_log)
-	token_file.close()
-	
+	final_completion_tokens = final_completion_tokens + completion_tokens
+	final_prompt_tokens = final_prompt_tokens + prompt_tokens
+	final_total_tokens = final_total_tokens + total_tokens

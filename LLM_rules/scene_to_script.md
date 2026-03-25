@@ -12,8 +12,8 @@ Rules:
 
 	Position:
 	- Coordinates use normalized space between 0 and 1.
-	- (0,0) is bottom-left of the screen.
-	- (1,1) is top-right.
+	- (0,0) is top-left of the screen.
+	- (1,1) is bottom-right.
 	- The scene uses a 2D side view (side-scrolling perspective).
 	- Entities move mainly along the X axis (left to right), the Y axis represents vertical placement on the ground.
 	- Characters stand on the ground and should keep a consistent Y position while walking.
