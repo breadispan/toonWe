@@ -1,3 +1,0 @@
-prompt_tokens: 5867
-completion_tokens: 589
-total_tokens: 6456

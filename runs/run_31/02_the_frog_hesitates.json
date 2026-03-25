@@ -1,0 +1,156 @@
+{
+  "formatVersion": "AnimLang-1.0",
+  "metadata": {
+    "title": "The Frog Hesitates",
+    "description": "The frog hesitates because she fears the scorpion's sting.",
+    "duration": 4.2,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": [
+      "frog_atlas",
+      "scorpion_atlas",
+      "river"
+    ],
+    "audio": []
+  },
+  "entities": [
+    {
+      "id": "River",
+      "type": "background",
+      "asset": "river",
+      "initial": {
+        "position": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "Frog",
+      "type": "sprite",
+      "asset": "frog_atlas",
+      "initial": {
+        "position": { "x": 0.18, "y": 0.68 },
+        "scale": 0.5,
+        "visible": true
+      }
+    },
+    {
+      "id": "Scorpion",
+      "type": "sprite",
+      "asset": "scorpion_atlas",
+      "initial": {
+        "position": { "x": 0.27, "y": 0.7 },
+        "scale": 0.42,
+        "visible": true
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "River",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.5, "y": 0.5 },
+            "scale": 1.0,
+            "easing": "linear"
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "Frog",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.18, "y": 0.68 },
+            "scale": 0.5,
+            "flip_h": false,
+            "easing": "linear"
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "Scorpion",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.27, "y": 0.7 },
+            "scale": 0.42,
+            "flip_h": true,
+            "easing": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "time": 1.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "Frog",
+          "animation": "surprised",
+          "state": {
+            "position": { "x": 0.18, "y": 0.68 },
+            "scale": 0.5,
+            "visible": true,
+            "flip_h": false,
+            "easing": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "time": 1.3,
+      "actions": [
+        {
+          "kind": "set_state",
+          "movement": "walk",
+          "entity": "Frog",
+          "animation": "walk",
+          "duration": 1.0,
+          "easing": "linear",
+          "state": {
+            "position": { "x": 0.1, "y": 0.68 },
+            "scale": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "time": 2.4,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "Frog",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.1, "y": 0.68 },
+            "scale": 0.5,
+            "visible": true,
+            "flip_h": false,
+            "easing": "linear"
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "Scorpion",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.27, "y": 0.7 },
+            "scale": 0.42,
+            "visible": true,
+            "flip_h": true,
+            "easing": "linear"
+          }
+        }
+      ]
+    }
+  ]
+}

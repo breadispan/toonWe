@@ -1,19 +1,22 @@
 extends Node2D
 
-#@onready var ball : Node2D = $Ball #!!
-@onready var anim_player := $AnimationPlayer#!!!
-
-# --- estado por JSON cargado(original)
+@onready var anim_player := $AnimationPlayer
 
 var JSON_PATH: String
 var tracks := {}
+
 #audio
 var audio_players := {}
-var audio_tracks := {} 
-#new: node sequencer (arreglar)
-var spawned: Array[Node] = []  
+var audio_tracks := {}
+
+# #new: node sequencer (arreglar runtime nodes)
+var spawned: Array[Node] = []
 var anim_files: Array[String] = []
 var idx := 0
+
+# current doc cache
+var _current_doc: Dictionary = {}
+var _current_animations: Array = []
 
 signal tale_decided
 
@@ -24,18 +27,66 @@ var _new_tale_mode: int = 0
 var _story_ui: CanvasLayer = null
 var _input: LineEdit = null
 
+#fixed paths
 const ASSETS_DIR := "res://assets/"
-const PERSON_DIR := "res://scripts/person.gd"
 const PROMPT_DIR := "res://scripts/llm_builder.gd"
+const Actor = preload("res://scripts/character.gd")
 
 
+# Acá está  lo que antes estaba hc en el tscn solo para person.gd. 
+# Ahora se arma cuando corre el script, y convive con el sistema dinámico
+# claramente van a volar, pero por ahora dejarlas..
+const DEFAULT_WALK_ATLAS_KEY := "person_walk"
+const DEFAULT_WALK_FRAME_SIZE := Vector2i(304, 389)
+const DEFAULT_WALK_REGIONS := [76, 380, 684, 988, 1292]
+const DEFAULT_WALK_OFFSET := Vector2(32, 115)
+const DEFAULT_WALK_SPEED := 5.0
+const DEFAULT_RUNTIME_SPEED := 300.0
 
+# Nuevas constantes para atlas genérico *_atlas.png
+# Atlas genérico 1024x1024, grilla 4x2, celdas 256x512
+const ATLAS_FRAME_WIDTH := 256
+const ATLAS_FRAME_HEIGHT := 512
+const ATLAS_COLS := 4
+const ATLAS_ROWS := 2
+
+# Offset visual del sprite dentro del actor
+# Ajustable más adelante si hiciera falta
+const ATLAS_SPRITE_OFFSET := Vector2(32, 115)
+
+# FPS común para todas las animaciones del atlas
+const ATLAS_ANIM_FPS := 12.0
+
+# Mapeo fijo de la grilla updatear el schema:
+# fila 0: 0 1 2 3
+# fila 1: 4 5 6 7
+const ATLAS_ANIM_DEFS := {
+	"walk": {
+		"indices": [0, 1, 2, 3],
+		"loop": true
+	},
+	"idle": {
+		"indices": [4],
+		"loop": true
+	},
+	"sad": {
+		"indices": [5],
+		"loop": true
+	},
+	"surprised": {
+		"indices": [6],
+		"loop": true
+	},
+	"happy": {
+		"indices": [7],
+		"loop": true
+	}
+}
 func _ready() -> void:
 	_choose_player_mode()
 
-
-#Director // player: falta normalizar la string se rompe fácil
-func _choose_player_mode()-> void:
+#Director // player: falta normalizar la string capaz regexearla  ´\_(u.u)_/`
+func _choose_player_mode() -> void:
 	anim_player.animation_finished.connect(_on_anim_finished)
 	_new_tale()
 	await tale_decided
@@ -45,8 +96,8 @@ func _choose_player_mode()-> void:
 		_play_current()
 	elif _tale_mode == 2:
 		load_prompt(_tale_prompt)
-	pass
 
+#Writer/scripter: Story creator
 func _new_tale() -> void:
 	_new_tale_mode = 0
 
@@ -65,6 +116,7 @@ func _new_tale() -> void:
 	panel.add_child(_input)
 	_input.text_submitted.connect(_on_text_submitted)
 	_input.grab_focus()
+
 
 func _on_text_submitted(txt: String) -> void:
 	txt = txt.strip_edges()
@@ -92,39 +144,41 @@ func _on_text_submitted(txt: String) -> void:
 		_input = null
 		emit_signal("tale_decided")
 
+
 func load_prompt(prompt: String) -> void:
 	if prompt.strip_edges() == "" or prompt.length() > 256:
 		return
-
 	print("Entered load_prompt:", prompt)
 
 	var _llm := LLMBuilder.new()
 	add_child(_llm)
-
-	_llm.generation_finished.connect(func():
-		_collect_animation_files()
-		if anim_files.size() > 0:
-			idx = anim_files.size() - 1
-			_play_current()
-		_llm.queue_free()
-	)
+	_llm.generation_finished.connect(_story_generator.bind(_llm))
 
 	print("Generating story:", prompt)
 	_llm.generate(prompt)
-	
+
+
+func _story_generator(_llm) -> void:
+	_collect_animation_files()
+	if anim_files.size() > 0:
+		idx = anim_files.size() - 1
+		_play_current()
+	_llm.queue_free()
+
 #Theater: animation loader
-func _collect_animation_files():
+func _collect_animation_files() -> void:
+	anim_files.clear()
+
 	var dir := DirAccess.open("res://runs")
-	if dir == null: return
-	
+	if dir == null:
+		return
+
 	var max_run := -1
 	var latest_run := ""
-	
-	# Empiezo a leer los directorios dentro de runs/ y voy iterando
+
 	dir.list_dir_begin()
 	var f := dir.get_next()
-	
-	#itero sobre las carpetas y me quedo con la mas reciente
+
 	while f != "":
 		if dir.current_is_dir() and f.begins_with("run_"):
 			var num := int(f.replace("run_", ""))
@@ -132,45 +186,44 @@ func _collect_animation_files():
 				max_run = num
 				latest_run = f
 		f = dir.get_next()
-	
+
+	dir.list_dir_end()
+
 	if latest_run == "":
 		return
-	
+
 	var run_path := "%s/%s" % ["res://runs", latest_run]
-	
-	# ahora me llevo el json del ultimo run
 	var run_dir := DirAccess.open(run_path)
 	if run_dir == null:
 		return
 
 	run_dir.list_dir_begin()
 	f = run_dir.get_next()
-	
-	# cargo en el array de anim_files todos los jsons que esten en el directorio
+
 	while f != "":
 		if not run_dir.current_is_dir() and f.ends_with(".json"):
 			anim_files.append("%s/%s" % [run_path, f])
 		f = run_dir.get_next()
 
 	run_dir.list_dir_end()
-
 	anim_files.sort()
 	print("Found JSON files:", anim_files.size())
 
-func _play_current():
+
+func _play_current() -> void:
 	if anim_files.size() == 0 or idx >= anim_files.size():
 		return
 
 	_clear_previous()
 	JSON_PATH = anim_files[idx]
 	print("Processing JSON:", JSON_PATH)
-	create_animation() # esto ya hace anim_player.play("default/scene")
+	create_animation()
 
-func _on_anim_finished(_name: StringName):
+func _on_anim_finished(_name: StringName) -> void:
 	idx += 1
 	_play_current()
 
-func _clear_previous() -> void:#"funciona"
+func _clear_previous() -> void:
 	if anim_player != null:
 		anim_player.stop()
 
@@ -179,17 +232,20 @@ func _clear_previous() -> void:#"funciona"
 
 	for n in spawned:
 		if is_instance_valid(n) and n.get_parent() == self:
-			n.queue_free()
+			n.free()
 	spawned.clear()
 
 	for ap in audio_players.values():
 		if is_instance_valid(ap) and ap.get_parent() == self:
-			ap.queue_free()
+			ap.stop()
+			ap.free()
 	audio_players.clear()
 	audio_tracks.clear()
 
 	tracks.clear()
-
+	_current_doc.clear()
+	_current_animations.clear()
+	
 func _load_doc(path: String) -> Dictionary:
 	var f := FileAccess.open(path, FileAccess.READ)
 	if not f:
@@ -208,11 +264,15 @@ func _load_doc(path: String) -> Dictionary:
 		return json.data as Dictionary
 	return {}
 
-#animation constructor("father")
-func create_animation():
+
+#animation constructor
+func create_animation() -> void:
 	var doc: Dictionary = _load_doc(JSON_PATH)
 	if doc.is_empty():
 		return
+
+	_current_doc = doc
+	_current_animations = doc.get("animations", []) as Array
 
 	var max_time := 0.0
 	var metadata: Dictionary = doc.get("metadata", {})
@@ -220,7 +280,7 @@ func create_animation():
 		max_time = float(metadata["duration"])
 
 	var entities: Array = doc.get("entities", [])
-
+	#to is_background
 	var backgrounds: Array = []
 	var foregrounds: Array = []
 
@@ -237,7 +297,7 @@ func create_animation():
 
 	for e in foregrounds:
 		_instantiate_entity_node(e)
-
+	#core key animator
 	var anim := Animation.new()
 	tracks.clear()
 
@@ -263,19 +323,22 @@ func create_animation():
 
 			var kind := str(action.get("kind", ""))
 			if kind == "set_state":
-				_apply_set_state(action, t, anim)
+				_set_state(action, t, anim)
 			elif kind == "audio":
-				_apply_audio(action, t, anim)
-
+				_audio(action, t, anim)
+	# 2D animation player
 	anim.length = max_time if max_time > 0.0 else 0.1
 	var library := AnimationLibrary.new()
 	library.add_animation("scene", anim)
 	anim_player.add_animation_library("default", library)
 	anim_player.play("default/scene")
 
-func _apply_set_state(action: Dictionary, t: float, anim: Animation) -> void:
+
+func _set_state(action: Dictionary, t: float, anim: Animation) -> void:
 	var state: Dictionary = action.state if action.has("state") else {}
 	var ent := str(action.entity)
+
+	_named_animation(action, ent, t, anim)
 
 	var pxpy := _resolve_position_norm(state)
 	var px: float = pxpy.x
@@ -285,16 +348,32 @@ func _apply_set_state(action: Dictionary, t: float, anim: Animation) -> void:
 	var sx: float = sxy.x
 	var sy: float = sxy.y
 
-	_apply_visibility(state, ent, t, anim)
-	_apply_opacity(state, ent, t, anim)
-	_apply_flip_h(state, ent, t, anim)
+	_visibility(state, ent, t, anim)
+	_opacity(state, ent, t, anim)
+	_flip_h(state, ent, t, anim)
 
 	var movement := str(action.movement) if action.has("movement") else ""
 	if movement == "walk":
-		_apply_walk(action, state, ent, t, anim, sx, sy)
+		_walk(action, state, ent, t, anim, sx, sy)
 	else:
-		_apply_default_transform(state, ent, t, anim, px, py, sx, sy)
+		_default_transform(action, state, ent, t, anim, px, py, sx, sy)
 
+
+func _named_animation(action: Dictionary, ent: String, t: float, anim: Animation) -> void:
+	if not action.has("animation"):
+		return
+	if not tracks.has(ent) or not tracks[ent].has("method"):
+		return
+
+	var anim_name := str(action.get("animation", ""))
+	if anim_name == "":
+		return
+
+	var should_play := bool(action.get("play", true))
+	var key := {"method": "set_animation", "args": [anim_name, should_play]}
+	anim.track_insert_key(tracks[ent]["method"], t, key)
+
+#Spatial Transformations
 func _resolve_position_norm(state: Dictionary) -> Vector2:
 	var px := 0.0
 	var py := 0.0
@@ -302,6 +381,7 @@ func _resolve_position_norm(state: Dictionary) -> Vector2:
 		px = float(state.position.x)
 		py = float(state.position.y)
 	return Vector2(px, py)
+
 
 func _resolve_scale(state: Dictionary, _ent: String) -> Vector2:
 	var sx: float = float(state.get("scale", 1.0))
@@ -318,22 +398,26 @@ func _resolve_scale(state: Dictionary, _ent: String) -> Vector2:
 			sy = float(sd["y"])
 	return Vector2(sx, sy)
 
-func _apply_visibility(state: Dictionary, ent: String, t: float, anim: Animation) -> void:
+
+func _visibility(state: Dictionary, ent: String, t: float, anim: Animation) -> void:
 	if state.has("visible") and tracks.has(ent) and tracks[ent].has("visible"):
 		anim.track_insert_key(tracks[ent]["visible"], t, bool(state.visible))
 
-func _apply_opacity(state: Dictionary, ent: String, t: float, anim: Animation) -> void:
+
+func _opacity(state: Dictionary, ent: String, t: float, anim: Animation) -> void:
 	if state.has("opacity") and tracks.has(ent) and tracks[ent].has("opacity"):
 		var op: float = clampf(float(state.opacity), 0.0, 1.0)
 		var op_idx := anim.track_insert_key(tracks[ent]["opacity"], t, op)
 		var op_ease := easing_to_curve(str(state.get("easing", "linear")))
 		anim.track_set_key_transition(tracks[ent]["opacity"], op_idx, op_ease)
 
-func _apply_flip_h(state: Dictionary, ent: String, t: float, anim: Animation) -> void:
+
+func _flip_h(state: Dictionary, ent: String, t: float, anim: Animation) -> void:
 	if state.has("flip_h") and tracks.has(ent) and tracks[ent].has("flip_h"):
 		anim.track_insert_key(tracks[ent]["flip_h"], t, bool(state.flip_h))
 
-func _apply_walk(action: Dictionary, state: Dictionary, ent: String, t: float, anim: Animation, sx: float, sy: float) -> void:
+
+func _walk(action: Dictionary, state: Dictionary, ent: String, t: float, anim: Animation, sx: float, sy: float) -> void:
 	if not state.has("position"):
 		push_warning("Walk action without position for entity: %s" % ent)
 		return
@@ -347,9 +431,16 @@ func _apply_walk(action: Dictionary, state: Dictionary, ent: String, t: float, a
 	var py_walk: float = float(pos_dict["y"])
 
 	var dur: float = float(action.get("duration", -1.0))
-	var _ease: String = str(action.get("easing", "linear"))
+	var _ease: String = str(action.get("easing", str(state.get("easing", "linear"))))
 
 	if tracks.has(ent) and tracks[ent].has("method"):
+		var maybe_anim := str(action.get("animation", "walk"))
+
+		# Ejecuta el cambio de animación un instante antes
+		var t_anim : float = max(t - 0.001, 0.0)
+		var key_anim := {"method": "set_animation", "args": [maybe_anim, true]}
+		anim.track_insert_key(tracks[ent]["method"], t_anim, key_anim)
+
 		var key := {"method": "walk_to", "args": [Vector2(px_walk, py_walk), dur, _ease]}
 		anim.track_insert_key(tracks[ent]["method"], t, key)
 
@@ -359,21 +450,29 @@ func _apply_walk(action: Dictionary, state: Dictionary, ent: String, t: float, a
 		var _ease_mapw := easing_to_curve(str(state.get("easing", "linear")))
 		anim.track_set_key_transition(tracks[ent]["scale"], scw_idx, _ease_mapw)
 
-func _apply_default_transform(state: Dictionary, ent: String, t: float, anim: Animation, px: float, py: float, sx: float, sy: float) -> void:
+
+func _default_transform(action: Dictionary, state: Dictionary, ent: String, t: float, anim: Animation, px: float, py: float, sx: float, sy: float) -> void:
 	if tracks.has(ent) and tracks[ent].has("pos"):
 		var viewport := get_viewport_rect().size
 		var pos_px := Vector2(px * viewport.x, py * viewport.y)
 		var pos_idx := anim.track_insert_key(tracks[ent]["pos"], t, pos_px)
-		var ease_map := easing_to_curve(str(state.get("easing", "linear")))
+		var ease_map := easing_to_curve(str(state.get("easing", action.get("easing", "linear"))))
 		anim.track_set_key_transition(tracks[ent]["pos"], pos_idx, ease_map)
 
 	if tracks.has(ent) and tracks[ent].has("scale"):
 		var scale_v := Vector2(sx, sy)
 		var sc_idx := anim.track_insert_key(tracks[ent]["scale"], t, scale_v)
-		var ease_map2 := easing_to_curve(str(state.get("easing", "linear")))
+		var ease_map2 := easing_to_curve(str(state.get("easing", action.get("easing", "linear"))))
 		anim.track_set_key_transition(tracks[ent]["scale"], sc_idx, ease_map2)
 
-#easing curve in https://raw.githubusercontent.com/godotengine/godot-docs/master/img/ease_cheatsheet.png
+	if action.has("animation") and tracks.has(ent) and tracks[ent].has("method"):
+		var anim_name := str(action.get("animation", ""))
+		if anim_name != "":
+			var should_play := bool(action.get("play", true))
+			var key := {"method": "set_animation", "args": [anim_name, should_play]}
+			anim.track_insert_key(tracks[ent]["method"], t, key)
+
+
 func easing_to_curve(easing: String) -> float:
 	match easing:
 		"linear":
@@ -395,37 +494,24 @@ func easing_to_curve(easing: String) -> float:
 		_:
 			return 1.0
 
-#object builder
-#arreglar esto urgente, ¿como hacerlo? ok
-#esto tiene que estar en una escena propia, en un nodo propio y en una capa de ese nodo background
+
 func _is_background(entity: Dictionary) -> bool:
 	if entity.is_empty():
 		return false
-
 	if not entity.has("type"):
 		return false
-
 	var t := str(entity.get("type", ""))
 	return t == "background"
-	
-func _apply_canvasitem_opacity(ci: CanvasItem, a_in: float) -> void:
+
+
+func _canvasitem_opacity(ci: CanvasItem, a_in: float) -> void:#más bien flojardo
 	var a: float = clampf(a_in, 0.0, 1.0)
 	var m := ci.modulate
 	m.a = a
 	ci.modulate = m
 
-func _apply_flip_h_to_node(root: Node, flip: bool) -> void:
-	if root == null:
-		return
-	if root is Sprite2D:
-		(root as Sprite2D).flip_h = flip
-		return
-	# Nodes: intenta AnimatedSprite2D child
-	var aspr := root.get_node_or_null("AnimatedSprite2D")
-	if aspr != null and aspr is AnimatedSprite2D:
-		(aspr as AnimatedSprite2D).flip_h = flip
 
-#Scene Tree constructor("Mother"):
+#Scene Tree constructor("mom")
 func _instantiate_entity_node(entity: Dictionary) -> void:
 	var eid: String = str(entity.get("id", ""))
 	if eid == "":
@@ -434,78 +520,300 @@ func _instantiate_entity_node(entity: Dictionary) -> void:
 	var init: Dictionary = entity.get("initial", {}) as Dictionary
 	var is_background := str(entity.get("type", "")) == "background"
 
-	if has_node(eid):
-		var existing: Node = get_node(eid)
-		_apply_initial_to_node(existing, init)
-		if existing is CanvasItem:
-			(existing as CanvasItem).z_index = -100 if is_background else 0
-		if not spawned.has(existing):
-			spawned.append(existing)
-		return
+	# No reutilizar nodos entre clips.
+	# Si quedó alguno con el mismo nombre, lo eliminamos antes de crear el nuevo.
+	var existing := get_node_or_null(eid)
+	if existing != null:
+		if is_instance_valid(existing):
+			existing.free()
 
-	if _try_instantiate_scripted_entity(eid, entity, init):
-		if has_node(eid):
-			var n := get_node(eid)
-			if n is CanvasItem:
-				(n as CanvasItem).z_index = -100 if is_background else 0
-			if not spawned.has(n):
-				spawned.append(n)
+	var runtime_entity := _build_runtime_entity(entity)
+	if runtime_entity != null:
+		runtime_entity.name = eid
+		add_child(runtime_entity)
+		_initial_to_node(runtime_entity, init)
+		if runtime_entity is CanvasItem:
+			(runtime_entity as CanvasItem).z_index = -100 if is_background else 0
+		spawned.append(runtime_entity)
 		return
 
 	var sprite := Sprite2D.new()
 	sprite.name = eid
-	_apply_asset_to_sprite(sprite, entity)
-	_apply_initial_to_node(sprite, init)
-	sprite.z_index = -100 if is_background else 0
+	_asset(sprite, entity)
+	_init_sprite(sprite, init, is_background)
+
+#animation by sprites support
+func _init_sprite(sprite: Sprite2D, init: Dictionary, is_background: bool) -> void:
 	add_child(sprite)
+	_initial_to_node(sprite, init)
+	sprite.z_index = -100 if is_background else 0
 	spawned.append(sprite)
 
-func _apply_initial_to_node(node: Node, init: Dictionary) -> void:
+#<-- this _@Ï 
+func _build_runtime_entity(entity: Dictionary) -> Node:
+	var script_dict: Dictionary = entity.get("script", {}) as Dictionary
+	var script_id := str(script_dict.get("id", ""))
+	var asset_name := str(entity.get("asset", "")).strip_edges()
+	var asset_lower := asset_name.to_lower()
+
+	# Compatibilidad transitoria con walk_loop
+	if script_id == "walk_loop":
+		return _build_walk_actor(entity)
+
+	# Acepta cualquier *_atlas o *_atlas.png
+	if asset_lower != "" and (
+		asset_lower.ends_with("_atlas") or
+		asset_lower.ends_with("_atlas.png")
+	):
+		return _build_walk_actor(entity)
+
+	# Backend existente para animaciones por archivos separados
+	if _entity_uses_animations(entity):
+		return _build_animation_actor(entity)
+
+	return null
+
+
+func _entity_uses_animations(entity: Dictionary) -> bool:#Esta función es crucial hay que hacer bien el schema _@Ï
+	if _current_animations.is_empty():
+		return false
+
+	var entity_type := str(entity.get("type", ""))# this _@Ï
+	if entity_type == "background":
+		return false
+
+	return true
+
+
+func _build_walk_actor(entity: Dictionary) -> Node:
+	var actor := Actor.new()
+	actor.speed = DEFAULT_RUNTIME_SPEED
+
+	var asset_key := str(entity.get("asset", "")).strip_edges()
+	var frames: SpriteFrames = null
+
+	if asset_key != "":
+		var atlas_path := get_atlas_path(asset_key)
+		frames = _build_walk_frames(atlas_path)
+
+	# Fallback temporal para person_walk
+	if frames == null:
+		var fallback_path := get_asset_path(DEFAULT_WALK_ATLAS_KEY)
+		frames = _build_walk_frames(fallback_path)
+
+	if frames == null:
+		push_warning("Could not build visual frames for entity: %s" % str(entity.get("id", "")))
+		return actor
+
+	var initial_anim := "idle"
+	if frames.has_animation("idle"):
+		initial_anim = "idle"
+	elif frames.has_animation("walk"):
+		initial_anim = "walk"
+
+	actor.configure_from_frames(frames, initial_anim, ATLAS_SPRITE_OFFSET)
+	return actor
+
+#here _@Ï
+func _build_walk_frames(tex_path: String) -> SpriteFrames:
+	if tex_path == "":
+		return null
+	if not ResourceLoader.exists(tex_path):
+		return null
+
+	var atlas_tex := load(tex_path)
+	if atlas_tex == null:
+		return null
+
+	var frames := SpriteFrames.new()
+
+	for anim_name in ATLAS_ANIM_DEFS.keys():
+		var def: Dictionary = ATLAS_ANIM_DEFS[anim_name]
+		var indices: Array = def.get("indices", [])
+		var loop: bool = bool(def.get("loop", true))
+
+		if indices.is_empty():
+			continue
+
+		frames.add_animation(anim_name)
+		frames.set_animation_loop(anim_name, loop)
+		frames.set_animation_speed(anim_name, ATLAS_ANIM_FPS)
+
+		for idx_frame in indices:
+			var i := int(idx_frame)
+			var col : int = i % ATLAS_COLS
+			var row : int = i / ATLAS_COLS #no decimal
+
+			if row >= ATLAS_ROWS:
+				push_warning("Atlas frame index out of bounds: %s" % i)
+				continue
+
+			var frame_tex := AtlasTexture.new()
+			frame_tex.atlas = atlas_tex
+			frame_tex.region = Rect2(
+				col * ATLAS_FRAME_WIDTH,
+				row * ATLAS_FRAME_HEIGHT,
+				ATLAS_FRAME_WIDTH,
+				ATLAS_FRAME_HEIGHT
+			)
+			frames.add_frame(anim_name, frame_tex, 1.0)
+
+	return frames
+
+
+func get_atlas_path(asset: String) -> String:
+	var clean_asset := asset.strip_edges()
+	if clean_asset == "":
+		return ""
+
+	# controlar en rules
+	if clean_asset.ends_with(".png"):
+		var direct_png := "res://assets/atlas/%s" % clean_asset
+		if ResourceLoader.exists(direct_png):
+			return direct_png
+
+	# no debería ser siempre asi
+	var atlas_png := "res://assets/atlas/%s.png" % clean_asset
+	if ResourceLoader.exists(atlas_png):
+		return atlas_png
+
+	# Ruta directa
+	var direct_res := "res://%s" % clean_asset
+	if ResourceLoader.exists(direct_res):
+		return direct_res
+	if ResourceLoader.exists(clean_asset):
+		return clean_asset
+
+	# sistema "viejo"
+	return get_asset_path(clean_asset)
+
+
+func _build_animation_actor(entity: Dictionary) -> Node:
+	var actor := Actor.new()
+	actor.speed = DEFAULT_RUNTIME_SPEED
+
+	var frames := _build_frames_from_doc(entity)
+	if frames == null:
+		return actor
+
+	var initial_anim := _resolve_initial_animation_name(entity, frames)
+	actor.configure_from_frames(frames, initial_anim, Vector2.ZERO)
+	return actor
+
+
+func _build_frames_from_doc(_entity: Dictionary) -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	var has_any := false
+
+	for anim_def_v in _current_animations:
+		if not (anim_def_v is Dictionary):
+			continue
+		var anim_def: Dictionary = anim_def_v
+		var anim_name := str(anim_def.get("type", ""))
+		if anim_name == "":
+			continue
+
+		var frame_names: Array = anim_def.get("frames", [])
+		if frame_names.is_empty():
+			continue
+
+		var interval := float(anim_def.get("interval", 1.0))
+		var fps : float = 1.0 / max(interval, 0.001)
+
+		frames.add_animation(anim_name)
+		frames.set_animation_loop(anim_name, anim_name != "idle")
+		frames.set_animation_speed(anim_name, fps)
+
+		for frame_name_v in frame_names:
+			var frame_name := str(frame_name_v)
+			var tex_path := get_asset_path(frame_name)
+			if tex_path == "" or not ResourceLoader.exists(tex_path):
+				push_warning("Animation frame not found: %s" % frame_name)
+				continue
+			var tex := load(tex_path)
+			if tex != null:
+				frames.add_frame(anim_name, tex, 1.0)
+				has_any = true
+
+	if not has_any:
+		return null
+	return frames
+
+#Movement initialization (no rotation)
+func _resolve_initial_animation_name(entity: Dictionary, frames: SpriteFrames) -> String:
+	var asset_name := str(entity.get("asset", ""))
+	if asset_name != "":
+		for anim_name_v in frames.get_animation_names():
+			var anim_name := str(anim_name_v)
+			if asset_name.find(anim_name) != -1:
+				return anim_name
+
+	if frames.has_animation("idle"):#->to test
+		return "idle"
+
+	var names := frames.get_animation_names()
+	return str(names[0]) if names.size() > 0 else "walk"
+
+
+func _initial_to_node(node: Node, init: Dictionary) -> void:
 	if node is CanvasItem:
 		(node as CanvasItem).visible = bool(init.get("visible", true))
 
 	if init.has("position"):
-		_apply_initial_position(node, init.get("position"))
+		_initial_position(node, init.get("position"))
 
 	if init.has("scale"):
-		_apply_initial_scale(node, init.get("scale"))
+		_initial_scale(node, init.get("scale"))
 
 	if init.has("opacity") and node is CanvasItem:
-		_apply_canvasitem_opacity(node as CanvasItem, float(init.get("opacity", 1.0)))
+		_canvasitem_opacity(node as CanvasItem, float(init.get("opacity", 1.0)))
 
 	if init.has("flip_h"):
-		_apply_flip_h_to_node(node, bool(init.get("flip_h", false)))
+		_flip_h_to_node(node, bool(init.get("flip_h", false)))
 
-func _apply_initial_position(node: Node, pos_v: Variant) -> void:
-	# soporta Dictionary {x,y} o acceso por punto si viene como objeto, cambiar los Variant solo quedan estos
+
+func _initial_position(node: Node, pos_v: Variant) -> void:
 	var px := 0.0
 	var py := 0.0
 	if pos_v is Dictionary:
 		var pd: Dictionary = pos_v
-		if pd.has("x"): px = float(pd["x"])
-		if pd.has("y"): py = float(pd["y"])
+		if pd.has("x"):
+			px = float(pd["x"])
+		if pd.has("y"):
+			py = float(pd["y"])
 	else:
 		px = float(pos_v.x)
 		py = float(pos_v.y)
 
+	var normalized := Vector2(px, py)
+
 	if node.has_method("set_initial_position"):
-		node.set_initial_position(Vector2(px, py))
+		if node.is_inside_tree():
+			node.set_initial_position(normalized)
+		else:
+			node.call_deferred("set_initial_position", normalized)
 	elif node is Node2D:
 		var viewport_size := get_viewport_rect().size
 		(node as Node2D).position = Vector2(px * viewport_size.x, py * viewport_size.y)
 
-func _apply_initial_scale(node: Node, scale_v: Variant) -> void:
-	var s := 1.0
+
+func _initial_scale(node: Node, scale_v: Variant) -> void:
+	var sx := 1.0
+	var sy := 1.0
+
 	if scale_v is Dictionary:
 		var sd: Dictionary = scale_v
-		s = float(sd.get("x", sd.get("y", 1.0))) 
+		sx = float(sd.get("x", 1.0))
+		sy = float(sd.get("y", sx))
 	else:
-		s = float(scale_v)
+		sx = float(scale_v)
+		sy = sx
 
 	if node is Node2D:
-		(node as Node2D).scale = Vector2(s, s)
+		(node as Node2D).scale = Vector2(sx, sy)
 
-func _apply_asset_to_sprite(sprite: Sprite2D, entity: Dictionary) -> void:
+#Set designer
+func _asset(sprite: Sprite2D, entity: Dictionary) -> void:
 	if not entity.has("asset"):
 		return
 	var asset: String = str(entity.get("asset", ""))
@@ -520,17 +828,17 @@ func _apply_asset_to_sprite(sprite: Sprite2D, entity: Dictionary) -> void:
 	else:
 		push_warning("Texture not found for entity %s: %s" % [sprite.name, tex_path])
 
+
 func get_asset_path(asset: String) -> String:
 	var mapping_file := "res://LLM_rules/assets_path.txt"
 	var path := ""
-	
+
 	if FileAccess.file_exists(mapping_file):
 		var f := FileAccess.open(mapping_file, FileAccess.READ)
 		while not f.eof_reached():
 			var line := f.get_line().strip_edges()
 			if line == "":
 				continue
-			# separo la string en 2 partes divididas por ":"
 			var parts := line.split(":", false, 1)
 			if parts.size() < 2:
 				continue
@@ -540,8 +848,16 @@ func get_asset_path(asset: String) -> String:
 				path = "res://%s" % path_val
 				break
 		f.close()
-	
+
+	if path == "":
+		var direct_res := "res://%s" % asset
+		if ResourceLoader.exists(direct_res):
+			return direct_res
+		if ResourceLoader.exists(asset):
+			return asset
+
 	return path
+
 
 func _maybe_send_to_back(node: Node, entity: Dictionary) -> void:
 	if node == null:
@@ -558,33 +874,8 @@ func _maybe_send_to_back(node: Node, entity: Dictionary) -> void:
 	if t == "background":
 		move_child(node, 0)
 
-#mover todo a escenas en algún momento, otro desastre.
-func _try_instantiate_scripted_entity(eid: String, entity: Dictionary, init: Dictionary) -> bool:
-	if not entity.has("script"):
-		return false
 
-	var script_dict: Dictionary = entity.get("script", {}) as Dictionary
-	var sid: String = str(script_dict.get("id", ""))
-
-	if sid != "walk_loop":
-		return false
-#push_error("template %template doesn't exist")
-	var template := get_node_or_null("Person")
-	if template == null:
-		push_warning("Person template does not exist in main.tscn; cannot instantiate %s" % eid)
-		return true
-
-	if template.get_node_or_null("AnimatedSprite2D") == null:
-		push_warning("Person template without AnimatedSprite2D; cannot instantiate %s" % eid)
-		return true
-
-	var node_dup: Node = template.duplicate(Node.DUPLICATE_USE_INSTANTIATION)
-	node_dup.name = eid
-	add_child(node_dup)
-	_apply_initial_to_node(node_dup, init)
-	return true
-
-#movement constructor
+#Timeline constructor
 func ensure_entity_tracks(entity_id: String, anim: Animation) -> void:
 	if tracks.has(entity_id):
 		return
@@ -597,62 +888,50 @@ func ensure_entity_tracks(entity_id: String, anim: Animation) -> void:
 	var can_visible: bool = (node is CanvasItem)
 	var flip_path: String = _resolve_flip_path(node, path)
 
-	if node.has_method("walk_to"):
+	if node.has_method("walk_to") or node.has_method("set_animation"):
 		_tracks_for_method_entity(entity_id, node, anim, path, can_visible, flip_path)
 	else:
 		_tracks_for_value_entity(entity_id, node, anim, path, can_visible, flip_path)
 
-func _resolve_flip_path(node: Node, path: NodePath) -> String:
-	if node is Sprite2D:
-		return "%s:flip_h" % path
-	var aspr := node.get_node_or_null("AnimatedSprite2D")
-	if aspr != null:
-		return "%s/AnimatedSprite2D:flip_h" % path
-	return ""
 
 func _add_value_track(anim: Animation, track_path: String) -> int:
 	var tid := anim.add_track(Animation.TYPE_VALUE)
 	anim.track_set_path(tid, track_path)
 	return tid
 
+
 func _maybe_add_value_track(anim: Animation, enabled: bool, track_path: String) -> int:
 	if not enabled:
 		return -1
 	return _add_value_track(anim, track_path)
 
-func _maybe_insert_flip_key(node: Node, anim: Animation, flip_track: int) -> void:
-	if flip_track == -1:
-		return
-	if node is Sprite2D:
-		anim.track_insert_key(flip_track, 0.0, (node as Sprite2D).flip_h)
-		return
-	var aspr := node.get_node_or_null("AnimatedSprite2D")
-	if aspr != null and aspr is AnimatedSprite2D:
-		anim.track_insert_key(flip_track, 0.0, (aspr as AnimatedSprite2D).flip_h)
 
 func _tracks_for_method_entity(entity_id: String, node: Node, anim: Animation, path: NodePath, can_visible: bool, flip_path: String) -> void:
 	var method_track := anim.add_track(Animation.TYPE_METHOD)
 	anim.track_set_path(method_track, path)
 
+	var pos_track := _add_value_track(anim, "%s:position" % path)
 	var scale_track := _add_value_track(anim, "%s:scale" % path)
 	var vis_track := _maybe_add_value_track(anim, can_visible, "%s:visible" % path)
 	var op_track := _maybe_add_value_track(anim, can_visible, "%s:modulate:a" % path)
 	var flip_track := _maybe_add_value_track(anim, flip_path != "", flip_path)
 
 	if node is Node2D:
+		anim.track_insert_key(pos_track, 0.0, (node as Node2D).position)
 		anim.track_insert_key(scale_track, 0.0, (node as Node2D).scale)
 	if can_visible:
 		anim.track_insert_key(vis_track, 0.0, (node as CanvasItem).visible)
 		anim.track_insert_key(op_track, 0.0, (node as CanvasItem).modulate.a)
 	_maybe_insert_flip_key(node, anim, flip_track)
 
-	var d := {"method": method_track, "scale": scale_track}
+	var d := {"method": method_track, "pos": pos_track, "scale": scale_track}
 	if can_visible:
 		d["visible"] = vis_track
 		d["opacity"] = op_track
 	if flip_track != -1:
 		d["flip_h"] = flip_track
 	tracks[entity_id] = d
+
 
 func _tracks_for_value_entity(entity_id: String, node: Node, anim: Animation, path: NodePath, can_visible: bool, flip_path: String) -> void:
 	var pos_track := _add_value_track(anim, "%s:position" % path)
@@ -679,12 +958,44 @@ func _tracks_for_value_entity(entity_id: String, node: Node, anim: Animation, pa
 		d["flip_h"] = flip_track
 	tracks[entity_id] = d
 
-#sound
-func _apply_audio(action: Dictionary, t: float, anim: Animation) -> void:
+#flip proposal
+func _flip_h_to_node(root: Node, flip: bool) -> void:
+	if root == null:
+		return
+	if root is Sprite2D:
+		(root as Sprite2D).flip_h = flip
+		return
+	var aspr := root.get_node_or_null("AnimatedSprite2D")
+	if aspr != null and aspr is AnimatedSprite2D:
+		(aspr as AnimatedSprite2D).flip_h = flip
+
+
+func _maybe_insert_flip_key(node: Node, anim: Animation, flip_track: int) -> void:
+	if flip_track == -1:
+		return
+	if node is Sprite2D:
+		anim.track_insert_key(flip_track, 0.0, (node as Sprite2D).flip_h)
+		return
+	var aspr := node.get_node_or_null("AnimatedSprite2D")
+	if aspr != null and aspr is AnimatedSprite2D:
+		anim.track_insert_key(flip_track, 0.0, (aspr as AnimatedSprite2D).flip_h)
+
+
+func _resolve_flip_path(node: Node, path: NodePath) -> String:
+	if node is Sprite2D:
+		return "%s:flip_h" % path
+	var aspr := node.get_node_or_null("AnimatedSprite2D")
+	if aspr != null:
+		return "%s/AnimatedSprite2D:flip_h" % path
+	return ""
+
+#sound proposal
+func _audio(action: Dictionary, t: float, anim: Animation) -> void:
 	if action.has("asset"):
 		var at_id := _make_audio_player_for_asset(str(action.asset), anim)
 		var _call := {"method":"play", "args":[]}
 		anim.track_insert_key(at_id, t, _call)
+
 
 func _make_audio_player_for_asset(asset_name: String, anim: Animation) -> int:
 	if audio_players.has(asset_name):
@@ -692,7 +1003,7 @@ func _make_audio_player_for_asset(asset_name: String, anim: Animation) -> int:
 
 	var fullpath := get_asset_path(asset_name)
 	var audio_player := AudioStreamPlayer.new()
-	if ResourceLoader.exists(fullpath):
+	if fullpath != "" and ResourceLoader.exists(fullpath):
 		audio_player.stream = load(fullpath)
 	else:
 		push_warning("Audio asset not found: %s" % fullpath)
