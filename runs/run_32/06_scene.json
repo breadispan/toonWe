@@ -1,0 +1,175 @@
+{
+  "formatVersion": "AnimLang-1.0",
+  "metadata": {
+    "title": "The Wolf Blows Down the Wooden House",
+    "description": "The wolf reaches the forest scene, blows again, destroys the wooden house, and the second pig flees toward the brick house.",
+    "duration": 3.0,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": [
+      "street",
+      "hill",
+      "mount",
+      "forest",
+      "straw_house",
+      "wood_house",
+      "brick_house",
+      "pig_atlas.png",
+      "wolf_atlas.png"
+    ],
+    "audio": []
+  },
+  "entities": [
+    {
+      "id": "StreetBg",
+      "type": "background",
+      "asset": "street",
+      "initial": { "position": { "x": 0.5, "y": 0.5 }, "scale": 1.0, "visible": false }
+    },
+    {
+      "id": "HillBg",
+      "type": "background",
+      "asset": "hill",
+      "initial": { "position": { "x": 0.5, "y": 0.5 }, "scale": 1.0, "visible": false }
+    },
+    {
+      "id": "MountBg",
+      "type": "background",
+      "asset": "mount",
+      "initial": { "position": { "x": 0.5, "y": 0.5 }, "scale": 1.0, "visible": false }
+    },
+    {
+      "id": "ForestBg",
+      "type": "background",
+      "asset": "forest",
+      "initial": { "position": { "x": 0.5, "y": 0.5 }, "scale": 1.0, "visible": true }
+    },
+    {
+      "id": "StrawHouse",
+      "type": "sprite",
+      "asset": "straw_house",
+      "initial": { "position": { "x": 0.18, "y": 0.66 }, "scale": 1.0, "visible": false }
+    },
+    {
+      "id": "WoodHouse",
+      "type": "sprite",
+      "asset": "wood_house",
+      "initial": { "position": { "x": 0.74, "y": 0.64 }, "scale": 1.0, "visible": true }
+    },
+    {
+      "id": "BrickHouse",
+      "type": "sprite",
+      "asset": "brick_house",
+      "initial": { "position": { "x": 0.84, "y": 0.64 }, "scale": 1.0, "visible": false }
+    },
+    {
+      "id": "Pig1",
+      "type": "sprite",
+      "asset": "pig_atlas.png",
+      "initial": { "position": { "x": 0.18, "y": 0.74 }, "scale": 0.5, "visible": true }
+    },
+    {
+      "id": "Pig2",
+      "type": "sprite",
+      "asset": "pig_atlas.png",
+      "initial": { "position": { "x": 0.6, "y": 0.69 }, "scale": 0.5, "visible": true }
+    },
+    {
+      "id": "Pig3",
+      "type": "sprite",
+      "asset": "pig_atlas.png",
+      "initial": { "position": { "x": 0.28, "y": 0.62 }, "scale": 0.5, "visible": true }
+    },
+    {
+      "id": "Wolf",
+      "type": "sprite",
+      "asset": "wolf_atlas.png",
+      "initial": { "position": { "x": 1.0, "y": 0.68 }, "scale": 0.5, "visible": true }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        { "kind": "set_state", "entity": "StreetBg", "state": { "visible": false, "position": { "x": 0.5, "y": 0.5 }, "scale": 1.0 } },
+        { "kind": "set_state", "entity": "HillBg", "state": { "visible": false, "position": { "x": 0.5, "y": 0.5 }, "scale": 1.0 } },
+        { "kind": "set_state", "entity": "MountBg", "state": { "visible": false, "position": { "x": 0.5, "y": 0.5 }, "scale": 1.0 } },
+        { "kind": "set_state", "entity": "ForestBg", "state": { "visible": true, "position": { "x": 0.5, "y": 0.5 }, "scale": 1.0 } },
+
+        { "kind": "set_state", "entity": "StrawHouse", "state": { "visible": false, "position": { "x": 0.18, "y": 0.66 }, "scale": 1.0 } },
+        { "kind": "set_state", "entity": "WoodHouse", "state": { "visible": true, "position": { "x": 0.74, "y": 0.64 }, "scale": 1.0 } },
+        { "kind": "set_state", "entity": "BrickHouse", "state": { "visible": false, "position": { "x": 0.84, "y": 0.64 }, "scale": 1.0 } },
+
+        { "kind": "set_state", "entity": "Pig1", "animation": "sad", "state": { "visible": true, "position": { "x": 0.18, "y": 0.74 }, "scale": 0.5, "flip_h": false } },
+        { "kind": "set_state", "entity": "Pig2", "animation": "happy", "state": { "visible": true, "position": { "x": 0.6, "y": 0.69 }, "scale": 0.5, "flip_h": false } },
+        { "kind": "set_state", "entity": "Pig3", "animation": "idle", "state": { "visible": true, "position": { "x": 0.28, "y": 0.62 }, "scale": 0.5, "flip_h": false } },
+        { "kind": "set_state", "entity": "Wolf", "animation": "walk", "state": { "visible": true, "position": { "x": 1.0, "y": 0.68 }, "scale": 0.5, "flip_h": true } }
+      ]
+    },
+    {
+      "time": 0.2,
+      "actions": [
+        {
+          "kind": "set_state",
+          "movement": "walk",
+          "entity": "Wolf",
+          "animation": "walk",
+          "duration": 0.8,
+          "easing": "linear",
+          "state": { "position": { "x": 0.82, "y": 0.68 }, "scale": 0.5 }
+        }
+      ]
+    },
+    {
+      "time": 1.1,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "Wolf",
+          "animation": "surprised",
+          "state": { "visible": true, "position": { "x": 0.82, "y": 0.68 }, "scale": 0.5, "flip_h": true }
+        }
+      ]
+    },
+    {
+      "time": 1.5,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "WoodHouse",
+          "state": { "visible": false, "position": { "x": 0.74, "y": 0.64 }, "scale": 1.0 }
+        },
+        {
+          "kind": "set_state",
+          "entity": "Pig2",
+          "animation": "sad",
+          "state": { "visible": true, "position": { "x": 0.6, "y": 0.69 }, "scale": 0.5, "flip_h": false }
+        }
+      ]
+    },
+    {
+      "time": 1.7,
+      "actions": [
+        {
+          "kind": "set_state",
+          "movement": "walk",
+          "entity": "Pig2",
+          "animation": "walk",
+          "duration": 1.1,
+          "easing": "linear",
+          "state": { "position": { "x": 1.0, "y": 0.72 }, "scale": 0.5 }
+        },
+        {
+          "kind": "set_state",
+          "movement": "walk",
+          "entity": "Pig1",
+          "animation": "walk",
+          "duration": 1.1,
+          "easing": "linear",
+          "state": { "position": { "x": 0.42, "y": 0.74 }, "scale": 0.5 }
+        }
+      ]
+    }
+  ]
+}
