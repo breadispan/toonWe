@@ -3,3 +3,8 @@
 /android/
 desktop.ini
 .env
+
+.vs
+obj
+bin
+launchSettings.json
