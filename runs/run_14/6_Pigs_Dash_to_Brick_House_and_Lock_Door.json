@@ -1,0 +1,220 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Pigs Dash to Brick House and Lock Door",
+    "description": "The first and second pigs run to the brick house while the third pig closes and locks the wooden door.",
+    "duration": 7.0,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": [
+      "pig",
+      "brick",
+      "door",
+      "background_day"
+    ],
+    "audio": []
+  },
+  "entities": [
+    {
+      "id": "pig1",
+      "type": "pig",
+      "asset": "pig",
+      "initial": {
+        "position": { "x": 0.3, "y": 0.2 },
+        "scale": 0.15,
+        "visible": true
+      }
+    },
+    {
+      "id": "pig2",
+      "type": "pig",
+      "asset": "pig",
+      "initial": {
+        "position": { "x": 0.4, "y": 0.25 },
+        "scale": 0.15,
+        "visible": true
+      }
+    },
+    {
+      "id": "pig3",
+      "type": "pig",
+      "asset": "pig",
+      "initial": {
+        "position": { "x": 0.75, "y": 0.3 },
+        "scale": 0.18,
+        "visible": true
+      }
+    },
+    {
+      "id": "brickHouse",
+      "type": "brick",
+      "asset": "brick",
+      "initial": {
+        "position": { "x": 0.7, "y": 0.15 },
+        "scale": 0.7,
+        "visible": true
+      }
+    },
+    {
+      "id": "woodenDoor",
+      "type": "door",
+      "asset": "door",
+      "initial": {
+        "position": { "x": 0.78, "y": 0.22 },
+        "scale": 0.25,
+        "visible": true,
+        "opacity": 1.0
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "pig1",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.3, "y": 0.2 },
+            "visible": true
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "pig2",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.4, "y": 0.25 },
+            "visible": true
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "pig3",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.75, "y": 0.3 },
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "pig1",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.65, "y": 0.2 },
+            "visible": true
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "pig2",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.65, "y": 0.25 },
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "pig1",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.7, "y": 0.2 },
+            "visible": true
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "pig2",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.7, "y": 0.25 },
+            "visible": true
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "pig3",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.75, "y": 0.3 },
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 5.5,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "woodenDoor",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.78, "y": 0.22 },
+            "opacity": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "time": 6.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "pig3",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.75, "y": 0.3 },
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 6.5,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "woodenDoor",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.78, "y": 0.22 },
+            "opacity": 1.0
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "walk",
+      "frames": [
+        "pig"
+      ],
+      "interval": 0.2
+    },
+    {
+      "type": "idle",
+      "frames": [
+        "pig"
+      ],
+      "interval": 0.5
+    }
+  ]
+}

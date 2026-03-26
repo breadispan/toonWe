@@ -1,0 +1,212 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Wolf Blows Down Stick House",
+    "description": "The wolf approaches the stick house, inhales deeply, and blows it down, scattering sticks everywhere.",
+    "duration": 6.0,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": [
+      "wolf",
+      "stick",
+      "stick_house"
+    ],
+    "audio": []
+  },
+  "entities": [
+    {
+      "id": "wolf",
+      "type": "dog",
+      "asset": "wolf",
+      "initial": {
+        "position": { "x": 0.1, "y": 0.3 },
+        "scale": 0.25,
+        "visible": true
+      }
+    },
+    {
+      "id": "stickHouse",
+      "type": "object",
+      "asset": "stick_house",
+      "initial": {
+        "position": { "x": 0.7, "y": 0.25 },
+        "scale": 0.4,
+        "visible": true
+      }
+    },
+    {
+      "id": "sticks",
+      "type": "object",
+      "asset": "stick",
+      "initial": {
+        "position": { "x": 0.7, "y": 0.25 },
+        "scale": 0.05,
+        "visible": false
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "animation": "walk",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.1, "y": 0.3 },
+            "scale": 0.25
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "stickHouse",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.7, "y": 0.25 },
+            "scale": 0.4
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "sticks",
+          "animation": "idle",
+          "state": {
+            "visible": false
+          }
+        }
+      ]
+    },
+    {
+      "time": 1.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.65, "y": 0.3 }
+          }
+        }
+      ]
+    },
+    {
+      "time": 2.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.68, "y": 0.3 }
+          }
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.7, "y": 0.3 }
+          }
+        }
+      ]
+    },
+    {
+      "time": 3.5,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "stickHouse",
+          "animation": "idle",
+          "state": {
+            "visible": false
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "sticks",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.68, "y": 0.2 },
+            "scale": 0.05,
+            "opacity": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "time": 4.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "sticks",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.6, "y": 0.22 },
+            "opacity": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "time": 4.5,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "sticks",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.55, "y": 0.23 },
+            "opacity": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "sticks",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.5, "y": 0.25 },
+            "opacity": 0.4
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "walk",
+      "frames": [
+        "male_1_walk0",
+        "male_1_walk1",
+        "male_1_walk2",
+        "male_1_walk3",
+        "male_1_walk4",
+        "male_1_walk5",
+        "male_1_walk6",
+        "male_1_walk7"
+      ],
+      "interval": 0.15
+    },
+    {
+      "type": "idle",
+      "frames": [
+        "male_1_idle"
+      ],
+      "interval": 1.0
+    }
+  ]
+}
