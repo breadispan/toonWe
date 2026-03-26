@@ -43,8 +43,7 @@ func generate(story: String):
 	_state = State.GENERATING_STORY
 	request_story(story)
 
-
-func _on_request_completed(result, response_code, headers, body):
+func _on_request_completed(_result, _response_code, _headers, body):
 
 	var text = body.get_string_from_utf8()
 	var parsed = JSON.parse_string(text)

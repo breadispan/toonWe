@@ -6,155 +6,155 @@
   "required": ["formatVersion", "metadata", "assets", "entities", "timeline"],
   "additionalProperties": false,
   "properties": {
-	"formatVersion": { "type": "string" },
-	"metadata": {
-	  "type": "object",
-	  "required": ["title", "duration"],
-	  "additionalProperties": false,
-	  "properties": {
-		"title": { "type": "string" },
-		"description": { "type": "string" },
-		"duration": { "type": "number" },
-		"coordinateSystem": { "type": "string" }
-	  }
-	},
-	"assets": {
-	  "type": "object",
-	  "required": ["images"],
-	  "additionalProperties": false,
-	  "properties": {
-		"images": {
-		  "type": "array",
-		  "items": { "type": "string" }
-		},
-		"audio": {
-		  "type": "array",
-		  "items": { "type": "string" }
-		}
-	  }
-	},
-	"entities": {
-	  "type": "array",
-	  "items": {
-		"type": "object",
-		"required": ["id", "initial"],
-		"additionalProperties": false,
-		"properties": {
-		  "id": { "type": "string" },
-
-		  "type": { "type": "string" },
-		  "asset": { "type": "string" },
-
-		  "script": {
-			"type": "object",
-			"required": ["id"],
-			"additionalProperties": false,
-			"properties": {
-			  "id": { "type": "string" }
-			}
-		  },
-
-		  "initial": {
-			"type": "object",
-			"required": ["position", "scale", "visible"],
-			"additionalProperties": false,
-			"properties": {
-			  "position": {
-				"type": "object",
-				"required": ["x", "y"],
-				"additionalProperties": false,
-				"properties": {
-				  "x": { "type": "number", "minimum": 0, "maximum": 1 },
-				  "y": { "type": "number", "minimum": 0, "maximum": 1 }
-				}
-			  },
-			  "scale": { "type": "number" },
-			  "visible": { "type": "boolean" },
-			  "opacity": { "type": "number" }
-			}
-		  }
-		},
-		"oneOf": [{ "required": ["type", "asset"] }, { "required": ["script"] }]
-	  }
-	},
-	"timeline": {
-	  "type": "array",
-	  "items": {
-		"type": "object",
-		"required": ["time", "actions"],
-		"additionalProperties": false,
-		"properties": {
-		  "time": { "type": "number" },
-		  "actions": {
-			"type": "array",
-			"items": {
-			  "type": "object",
-			  "additionalProperties": false,
-			  "properties": {
-				"kind": { "type": "string" },
-
-				"entity": { "type": "string" },
-				"animation": { "type": "string" },
-				"duration": { "type": "number" },
-
-				"state": {
-				  "type": "object",
-				  "additionalProperties": false,
-				  "properties": {
-					"visible": { "type": "boolean" },
-					"position": {
-					  "type": "object",
-					  "required": ["x", "y"],
-					  "additionalProperties": false,
-					  "properties": {
-						"x": { "type": "number", "minimum": 0, "maximum": 1 },
-						"y": { "type": "number", "minimum": 0, "maximum": 1 }
-					  }
-					},
-					"scale": { "type": "number" },
-					"opacity": { "type": "number" },
-					"easing": { "type": "string" }
-				  }
-				},
-
-				"name": { "type": "string" },
-				"target": { "type": "string" },
-
-				"action": { "type": "string" },
-				"asset": { "type": "string" },
-				"volume": { "type": "number" }
-			  },
-			  "oneOf": [
-				{
-				  "properties": { "kind": { "const": "set_state" } },
-				  "required": ["kind", "entity", "state", "animation"]
-				},
-				{
-				  "properties": { "kind": { "const": "audio" } },
-				  "required": ["kind", "action", "asset"]
-				}
-			  ]
-			}
-		  }
-		}
-	  }
-	},
-
-	"animations": {
-	  "type": "array",
-	  "items": {
-		"type": "object",
-		"required": ["type", "frames", "interval"],
-		"additionalProperties": false,
-		"properties": {
-		  "type": { "type": "string" },
-		  "frames": {
-			"type": "array",
-			"items": { "type": "string" }
-		  },
-		  "interval": { "type": "number" }
-		}
-	  }
-	}
+    "formatVersion": { "type": "string" },
+    "metadata": {
+      "type": "object",
+      "required": ["title", "duration"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "duration": { "type": "number" },
+        "coordinateSystem": { "type": "string" }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": ["images"],
+      "additionalProperties": false,
+      "properties": {
+        "images": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "audio": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "initial"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "asset": { "type": "string" },
+          "script": {
+            "type": "object",
+            "required": ["id"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" }
+            }
+          },
+          "initial": {
+            "type": "object",
+            "required": ["position", "scale", "visible"],
+            "additionalProperties": false,
+            "properties": {
+              "position": {
+                "type": "object",
+                "required": ["x", "y"],
+                "additionalProperties": false,
+                "properties": {
+                  "x": { "type": "number", "minimum": 0, "maximum": 1 },
+                  "y": { "type": "number", "minimum": 0, "maximum": 1 }
+                }
+              },
+              "scale": { "type": "number" },
+              "rotation": { "type": "number" },
+              "visible": { "type": "boolean" },
+              "opacity": { "type": "number" }
+            }
+          }
+        },
+        "oneOf": [{ "required": ["type", "asset"] }, { "required": ["script"] }]
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["time", "actions"],
+        "additionalProperties": false,
+        "properties": {
+          "time": { "type": "number" },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": { "type": "string" },
+                "entity": { "type": "string" },
+                "animation": {
+                  "type": "string",
+                  "enum": ["walk", "idle", "spin", "Grow", "shrink"]
+                },
+                "duration": { "type": "number" },
+                "state": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "visible": { "type": "boolean" },
+                    "position": {
+                      "type": "object",
+                      "required": ["x", "y"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+                        "y": { "type": "number", "minimum": 0, "maximum": 1 }
+                      }
+                    },
+                    "scale": { "type": "number" },
+                    "rotation": { "type": "number" },
+                    "opacity": { "type": "number" },
+                    "easing": { "type": "string" }
+                  }
+                },
+                "name": { "type": "string" },
+                "target": { "type": "string" },
+                "action": { "type": "string" },
+                "asset": { "type": "string" },
+                "volume": { "type": "number" }
+              },
+              "oneOf": [
+                {
+                  "properties": { "kind": { "const": "set_state" } },
+                  "required": ["kind", "entity", "state", "animation"]
+                },
+                {
+                  "properties": { "kind": { "const": "audio" } },
+                  "required": ["kind", "action", "asset"]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "animations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "frames", "interval"],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["walk", "idle", "spin", "Grow", "shrink"]
+          },
+          "frames": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "interval": { "type": "number" }
+        }
+      }
+    }
   }
 }

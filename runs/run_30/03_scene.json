@@ -1,0 +1,135 @@
+{
+  "formatVersion": "AnimLang-1.0",
+  "metadata": {
+    "title": "The Fox and the Grapes - Scene 03",
+    "description": "The fox jumps for the grapes but fails to reach them.",
+    "duration": 3.0,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": [
+      "forest",
+      "grapes",
+      "fox_atlas"
+    ],
+    "audio": []
+  },
+  "entities": [
+    {
+      "id": "ForestBg",
+      "type": "background",
+      "asset": "forest",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.5 },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "Grapes",
+      "type": "sprite",
+      "asset": "grapes",
+      "initial": {
+        "position": { "x": 0.78, "y": 0.28 },
+        "scale": 0.7,
+        "visible": true
+      }
+    },
+    {
+      "id": "Fox",
+      "type": "sprite",
+      "asset": "fox_atlas",
+      "initial": {
+        "position": { "x": 0.68, "y": 0.64 },
+        "scale": 0.5,
+        "visible": true
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "ForestBg",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.5, "y": 0.5 },
+            "scale": 1.0
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "Grapes",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.78, "y": 0.28 },
+            "scale": 0.7
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "Fox",
+          "animation": "happy",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.68, "y": 0.64 },
+            "scale": 0.5,
+            "flip_h": false
+          }
+        }
+      ]
+    },
+    {
+      "time": 0.4,
+      "actions": [
+        {
+          "kind": "set_state",
+          "movement": "walk",
+          "entity": "Fox",
+          "animation": "walk",
+          "duration": 0.8,
+          "easing": "easeOut",
+          "state": {
+            "position": { "x": 0.74, "y": 0.46 },
+            "scale": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "time": 1.3,
+      "actions": [
+        {
+          "kind": "set_state",
+          "movement": "walk",
+          "entity": "Fox",
+          "animation": "walk",
+          "duration": 0.8,
+          "easing": "easeIn",
+          "state": {
+            "position": { "x": 0.7, "y": 0.72 },
+            "scale": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "time": 2.2,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "Fox",
+          "animation": "sad",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.7, "y": 0.72 },
+            "scale": 0.5,
+            "flip_h": false
+          }
+        }
+      ]
+    }
+  ]
+}

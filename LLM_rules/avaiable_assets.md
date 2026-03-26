@@ -1,5 +1,16 @@
 Images:
 
+postman_4_atlas
+sparrow_atlas
+mockingbird_atlas
+robin_atlas
+bluejay_atlas
+frog_atlas
+scorpion_atlas
+pig_atlas
+wolf_atlas
+fox_atlas
+
 frog
 baby_chick
 bird
@@ -167,7 +178,6 @@ living_room_day
 living_room_night
 living_room_sofa
 school_yard
-street
 female_1_idle
 female_1_jump
 female_1_talk
@@ -984,8 +994,18 @@ speech_bubble_left
 speech_bubble_right
 text_hello
 text_hi
+hill
+mount
+forest
+river
+mount
+plain
+wood_house
+brick_house
+straw_house
 
 Audio:
 boing
 handshake
 park_ambient
+

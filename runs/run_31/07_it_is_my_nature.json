@@ -1,0 +1,168 @@
+{
+  "formatVersion": "AnimLang-1.0",
+  "metadata": {
+    "title": "It Is My Nature",
+    "description": "The scorpion answers that he could not help it. It was his nature.",
+    "duration": 5.2,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": [
+      "frog_atlas",
+      "scorpion_atlas",
+      "river"
+    ],
+    "audio": []
+  },
+  "entities": [
+    {
+      "id": "River",
+      "type": "background",
+      "asset": "river",
+      "initial": {
+        "position": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "Frog",
+      "type": "sprite",
+      "asset": "frog_atlas",
+      "initial": {
+        "position": { "x": 0.66, "y": 0.78 },
+        "scale": 0.42,
+        "visible": true
+      }
+    },
+    {
+      "id": "Scorpion",
+      "type": "sprite",
+      "asset": "scorpion_atlas",
+      "initial": {
+        "position": { "x": 0.66, "y": 0.74 },
+        "scale": 0.3,
+        "visible": true
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "River",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.5, "y": 0.5 },
+            "scale": 1.0,
+            "easing": "linear"
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "Frog",
+          "animation": "sad",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.66, "y": 0.78 },
+            "scale": 0.42,
+            "flip_h": false,
+            "easing": "linear"
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "Scorpion",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.66, "y": 0.74 },
+            "scale": 0.3,
+            "flip_h": false,
+            "easing": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "time": 0.8,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "Scorpion",
+          "animation": "happy",
+          "state": {
+            "position": { "x": 0.66, "y": 0.74 },
+            "scale": 0.3,
+            "visible": true,
+            "flip_h": false,
+            "easing": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "time": 1.6,
+      "actions": [
+        {
+          "kind": "set_state",
+          "movement": "walk",
+          "entity": "Frog",
+          "animation": "sad",
+          "duration": 2.2,
+          "easing": "easeInOut",
+          "state": {
+            "position": { "x": 0.7, "y": 0.95 },
+            "scale": 0.32
+          }
+        },
+        {
+          "kind": "set_state",
+          "movement": "walk",
+          "entity": "Scorpion",
+          "animation": "idle",
+          "duration": 2.2,
+          "easing": "easeInOut",
+          "state": {
+            "position": { "x": 0.7, "y": 0.91 },
+            "scale": 0.22
+          }
+        }
+      ]
+    },
+    {
+      "time": 4.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "Frog",
+          "animation": "sad",
+          "state": {
+            "position": { "x": 0.7, "y": 0.95 },
+            "scale": 0.32,
+            "visible": true,
+            "flip_h": false,
+            "easing": "linear"
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "Scorpion",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.7, "y": 0.91 },
+            "scale": 0.22,
+            "visible": true,
+            "flip_h": false,
+            "easing": "linear"
+          }
+        }
+      ]
+    }
+  ]
+}
