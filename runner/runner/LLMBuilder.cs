@@ -15,9 +15,9 @@ internal class LLMBuilder
         _developerPrompt = BuildDeveloperPrompt();
     }
 
-    private string RulesFilePath => Path.Join(_config.ResourcesPath, "LLM_rules/rules.txt");
-    private string SchemaFilePath => Path.Join(_config.ResourcesPath, "LLM_rules/schema.json");
-    private string AssetsFilePath => Path.Join(_config.ResourcesPath, "LLM_rules/available_assets.txt");
+    private string RulesFilePath => Path.Join(_config.ProjectPath, "LLM_rules/rules.txt");
+    private string SchemaFilePath => Path.Join(_config.ProjectPath, "LLM_rules/schema.json");
+    private string AssetsFilePath => Path.Join(_config.ProjectPath, "LLM_rules/available_assets.txt");
 
     private string BuildDeveloperPrompt()
     {
@@ -57,13 +57,16 @@ internal class LLMBuilder
         return body.ToString(Formatting.Indented);
     }
 
-    private string DoRequest(string story)
+    /*
+     * Convert a story prompt into a response. If multiple calls to an LLM are
+     * necessary, do them all here.
+     */
+    private ParsedResponse FullStoryLoop(string story)
     {
         var jsonBody = GetRequestBody(story);
 
         using var client = new HttpClient();
         client.DefaultRequestHeaders.Add("Authorization", $"Bearer {_config.ApiKey}");
-        //client.DefaultRequestHeaders.Add("Content-Type", "application/json");
 
         var response = client.PostAsync(_config.LlmUrl, new StringContent(jsonBody, Encoding.UTF8, "application/json")).GetAwaiter().GetResult();
         var ret = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
@@ -71,7 +74,7 @@ internal class LLMBuilder
         if (!response.IsSuccessStatusCode)
             throw new Exception($"OpenAI returned HTTP {(int)response.StatusCode}: {ret}");
 
-        return ret;
+        return ParseResponse(ret);
     }
 
     private class ParsedResponse
@@ -118,11 +121,11 @@ internal class LLMBuilder
         }
     }
 
-    public void Generate(string story)
+    public string Generate(string story)
     {
         var fullPrompt = _developerPrompt + story;
 
-        var parsedResponse = ParseResponse(DoRequest(story));
+        var response = FullStoryLoop(story);
 
         string baseDir = Path.Combine(_config.OutputPath, "runs");
         Directory.CreateDirectory(baseDir);
@@ -134,13 +137,13 @@ internal class LLMBuilder
         string runFolder = Path.Combine(baseDir, $"run_{runIndex}");
         Directory.CreateDirectory(runFolder);
 
-        var title = parsedResponse.Animation["metadata"]?["title"]?.Value<string>();
+        var title = response.Animation["metadata"]?["title"]?.Value<string>();
         title = title?.Replace(' ', '_');
 
-        string jsonPath = Path.Combine(runFolder, $"{title}.json");
-        File.WriteAllText(jsonPath, parsedResponse.Content, Encoding.UTF8);
+        string ret = Path.Combine(runFolder, $"{title}.json");
+        File.WriteAllText(ret, response.Content, Encoding.UTF8);
 
-        var usageNode = parsedResponse.Root["usage"];
+        var usageNode = response.Root["usage"];
         var promptTokens = usageNode?["prompt_tokens"]?.Value<int>();
         var completionTokens = usageNode?["completion_tokens"]?.Value<int>();
         var totalTokens = usageNode?["total_tokens"]?.Value<int>();
@@ -153,5 +156,7 @@ internal class LLMBuilder
         File.WriteAllText(Path.Combine(runFolder, "prompt.txt"), fullPrompt, Encoding.UTF8);
 
         Console.WriteLine($"Generation finished. Files written to: {runFolder}");
+
+        return Path.GetFullPath(ret);
     }
 }

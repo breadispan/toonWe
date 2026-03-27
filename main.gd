@@ -2,7 +2,6 @@ extends Node2D
 
 @onready var anim_player := $AnimationPlayer
 
-var JSON_PATH: String
 var tracks := {}
 
 #audio
@@ -11,21 +10,11 @@ var audio_tracks := {}
 
 # #new: node sequencer (arreglar runtime nodes)
 var spawned: Array[Node] = []
-var anim_files: Array[String] = []
 var idx := 0
 
 # current doc cache
 var _current_doc: Dictionary = {}
 var _current_animations: Array = []
-
-signal tale_decided
-
-#prompter
-var _tale_mode: int = 0
-var _tale_prompt: String = ""
-var _new_tale_mode: int = 0
-var _story_ui: CanvasLayer = null
-var _input: LineEdit = null
 
 #fixed paths
 const ASSETS_DIR := "res://assets/"
@@ -88,140 +77,16 @@ func _ready() -> void:
 #Director // player: falta normalizar la string capaz regexearla  ´\_(u.u)_/`
 func _choose_player_mode() -> void:
 	anim_player.animation_finished.connect(_on_anim_finished)
-	_new_tale()
-	await tale_decided
-
-	if _tale_mode == 1:
-		_collect_animation_files()
-		_play_current()
-	elif _tale_mode == 2:
-		load_prompt(_tale_prompt)
-
-#Writer/scripter: Story creator
-func _new_tale() -> void:
-	_new_tale_mode = 0
-
-	_story_ui = CanvasLayer.new()
-	_story_ui.name = "StoryUI"
-	add_child(_story_ui)
-
-	var panel: Control = Control.new()
-	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_story_ui.add_child(panel)
-
-	_input = LineEdit.new()
-	_input.position = Vector2(20, 20)
-	_input.size = Vector2(500, 40)
-	_input.placeholder_text = "Press 1 (play latest) or 2 (new tale)"
-	panel.add_child(_input)
-	_input.text_submitted.connect(_on_text_submitted)
-	_input.grab_focus()
+	_play_json(OS.get_cmdline_args()[1])
 
 
-func _on_text_submitted(txt: String) -> void:
-	txt = txt.strip_edges()
-
-	if _new_tale_mode == 0:
-		if txt == "1":
-			_tale_mode = 1
-			_tale_prompt = ""
-			_story_ui.queue_free()
-			_story_ui = null
-			_input = null
-			emit_signal("tale_decided")
-		elif txt == "2":
-			_new_tale_mode = 1
-			_input.text = ""
-			_input.placeholder_text = "Enter: Generate a new tale about..."
-			_input.grab_focus()
-		return
-
-	if txt.length() > 0 and txt.length() <= 256:
-		_tale_mode = 2
-		_tale_prompt = txt
-		_story_ui.queue_free()
-		_story_ui = null
-		_input = null
-		emit_signal("tale_decided")
-
-
-func load_prompt(prompt: String) -> void:
-	if prompt.strip_edges() == "" or prompt.length() > 256:
-		return
-	print("Entered load_prompt:", prompt)
-
-	var _llm := LLMBuilder.new()
-	add_child(_llm)
-	_llm.generation_finished.connect(_story_generator.bind(_llm))
-
-	print("Generating story:", prompt)
-	_llm.generate(prompt)
-
-
-func _story_generator(_llm) -> void:
-	_collect_animation_files()
-	if anim_files.size() > 0:
-		idx = anim_files.size() - 1
-		_play_current()
-	_llm.queue_free()
-
-#Theater: animation loader
-func _collect_animation_files() -> void:
-	anim_files.clear()
-
-	var dir := DirAccess.open("res://runs")
-	if dir == null:
-		return
-
-	var max_run := -1
-	var latest_run := ""
-
-	dir.list_dir_begin()
-	var f := dir.get_next()
-
-	while f != "":
-		if dir.current_is_dir() and f.begins_with("run_"):
-			var num := int(f.replace("run_", ""))
-			if num > max_run:
-				max_run = num
-				latest_run = f
-		f = dir.get_next()
-
-	dir.list_dir_end()
-
-	if latest_run == "":
-		return
-
-	var run_path := "%s/%s" % ["res://runs", latest_run]
-	var run_dir := DirAccess.open(run_path)
-	if run_dir == null:
-		return
-
-	run_dir.list_dir_begin()
-	f = run_dir.get_next()
-
-	while f != "":
-		if not run_dir.current_is_dir() and f.ends_with(".json"):
-			anim_files.append("%s/%s" % [run_path, f])
-		f = run_dir.get_next()
-
-	run_dir.list_dir_end()
-	anim_files.sort()
-	print("Found JSON files:", anim_files.size())
-
-
-func _play_current() -> void:
-	if anim_files.size() == 0 or idx >= anim_files.size():
-		return
-
+func _play_json(json_path: String) -> void:
+	print("Processing JSON:", json_path)
 	_clear_previous()
-	JSON_PATH = anim_files[idx]
-	print("Processing JSON:", JSON_PATH)
-	create_animation()
+	create_animation(json_path)
 
 func _on_anim_finished(_name: StringName) -> void:
-	idx += 1
-	_play_current()
+	get_tree().quit()
 
 func _clear_previous() -> void:
 	if anim_player != null:
@@ -266,8 +131,8 @@ func _load_doc(path: String) -> Dictionary:
 
 
 #animation constructor
-func create_animation() -> void:
-	var doc: Dictionary = _load_doc(JSON_PATH)
+func create_animation(json_path: String) -> void:
+	var doc: Dictionary = _load_doc(json_path)
 	if doc.is_empty():
 		return
 

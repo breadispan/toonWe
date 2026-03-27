@@ -1,21 +1,40 @@
 using Newtonsoft.Json;
+using System.Diagnostics;
 
 namespace runner;
 
 internal class Program
 {
-    static async Task Main(string[] args)
+    static void RunJson(Configuration config, string path)
+    {
+        var psi = new ProcessStartInfo(config.GodotPath)
+        {
+            WorkingDirectory = config.ProjectPath,
+            Arguments = $@"-d main.tscn ""{path}""",
+            CreateNoWindow = true,
+        };
+
+        var process = new Process
+        {
+            StartInfo = psi,
+        };
+        process.Start();
+        process.WaitForExit();
+    }
+
+    static void Main(string[] args)
     {
         if (args.Length == 0)
         {
-            Console.WriteLine("Usage: runner <story‑text>");
+            Console.WriteLine("Usage: runner <story text>");
             return;
         }
 
         var config = JsonConvert.DeserializeObject<Configuration>(File.ReadAllText("config.json"));
 
-        string story = args[0];
+        var story = args[0];
         var builder = new LLMBuilder(config);
-        builder.Generate(story);
+        var json = builder.Generate(story);
+        RunJson(config, json);
     }
 }
