@@ -12,6 +12,10 @@ internal class LlmUsageStats
     [JsonProperty("total_token_count")]
     public long TotalTokenCount;
 
+    public LlmUsageStats()
+    {
+    }
+
     public LlmUsageStats(ChatTokenUsage usage)
     {
         InputTokenCount = usage.InputTokenCount;

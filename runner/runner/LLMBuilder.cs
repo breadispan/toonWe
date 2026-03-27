@@ -1,4 +1,6 @@
 using System.ClientModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -24,22 +26,37 @@ internal class LLMBuilder
         _requestAssembler = new RequestAssembler(_config);
     }
 
-    private static IEnumerable<string> ProcessSentences(ChatMessageContent content)
+    private static IEnumerable<string?> ProcessSentences(ChatMessageContent content)
     {
         var split = content[0].Text
             .Split(_newlines, StringSplitOptions.RemoveEmptyEntries)
             .Select(x => x.Trim());
         bool returning = false;
+        bool getTitle = false;
+        string? title = null;
         foreach (var s in split)
         {
+            if (s.Contains("Title:"))
+            {
+                getTitle = true;
+                continue;
+            }
             if (s.Contains("Scenes:"))
             {
                 returning = true;
                 continue;
             }
+
+            if (getTitle)
+            {
+                title = s;
+                getTitle = false;
+                continue;
+            }
             if (returning)
                 yield return s;
         }
+        yield return title;
     }
 
     /*
@@ -53,8 +70,11 @@ internal class LLMBuilder
         if (content.Count == 0)
             throw new Exception($"Unexpected OpenAI response format: No content");
         var sentences = ProcessSentences(content).ToList();
+        Debug.Assert(sentences.Count > 0);
+        var title = sentences[^1];
+        sentences = sentences.Take(sentences.Count - 1).ToList();
 
-        var ret = new FullGenerationResult(story, sentences, result.Value);
+        var ret = new FullGenerationResult(story, title, sentences, result.Value);
 
         foreach (var sentence in sentences)
         {
