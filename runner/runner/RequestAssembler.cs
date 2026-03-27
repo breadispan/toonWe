@@ -6,25 +6,24 @@ namespace runner;
 internal class RequestAssembler
 {
     private Configuration _config;
-    public string SystemPrompt
-    {
-        get;
-        private set;
-    }
+    private string SystemPrompt1;
+    private string SystemPrompt2;
 
-    private string RulesFilePath => Path.Join(_config.ProjectPath, "LLM_rules/rules.txt");
+    private string StoryToScenesFilePath => Path.Join(_config.ProjectPath, "LLM_rules/story_to_scenes.md");
+    private string SceneToScriptFilePath => Path.Join(_config.ProjectPath, "LLM_rules/scene_to_script.md");
     private string SchemaFilePath => Path.Join(_config.ProjectPath, "LLM_rules/schema.json");
-    private string AssetsFilePath => Path.Join(_config.ProjectPath, "LLM_rules/available_assets.txt");
+    private string AssetsFilePath => Path.Join(_config.ProjectPath, "LLM_rules/available_assets.md");
 
     public RequestAssembler(Configuration config)
     {
         _config = config;
-        SystemPrompt = BuildDeveloperPrompt();
+        SystemPrompt1 = File.ReadAllText(StoryToScenesFilePath);
+        SystemPrompt2 = BuildSystem1Prompt();
     }
 
-    private string BuildDeveloperPrompt()
+    private string BuildSystem1Prompt()
     {
-        var rules = File.ReadAllText(RulesFilePath);
+        var rules = File.ReadAllText(SceneToScriptFilePath);
         var schema = File.ReadAllText(SchemaFilePath);
         var assets = File.ReadAllText(AssetsFilePath);
 
@@ -37,9 +36,15 @@ This is the assets list, use as much as you need:
 {assets}";
     }
 
+    public IEnumerable<ChatMessage> GetStory2SentencesBody(string story)
+    {
+        yield return new SystemChatMessage(SystemPrompt1);
+        yield return new UserChatMessage(story);
+    }
+
     public IEnumerable<ChatMessage> GetSentence2JsonBody(string story)
     {
-        yield return new SystemChatMessage(SystemPrompt);
+        yield return new SystemChatMessage(SystemPrompt2);
         yield return new UserChatMessage(story);
     }
 

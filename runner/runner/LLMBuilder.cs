@@ -12,6 +12,7 @@ internal class LLMBuilder
     private Configuration _config;
     private ChatClient _chatClient;
     private RequestAssembler _requestAssembler;
+    private static readonly char[] _newlines = new[] { '\n', '\r' };
 
     public LLMBuilder(Configuration config)
     {
@@ -23,21 +24,45 @@ internal class LLMBuilder
         _requestAssembler = new RequestAssembler(_config);
     }
 
+    private static IEnumerable<string> ProcessSentences(ChatMessageContent content)
+    {
+        var split = content[0].Text
+            .Split(_newlines, StringSplitOptions.RemoveEmptyEntries)
+            .Select(x => x.Trim());
+        bool returning = false;
+        foreach (var s in split)
+        {
+            if (s.Contains("Scenes:"))
+            {
+                returning = true;
+                continue;
+            }
+            if (returning)
+                yield return s;
+        }
+    }
+
     /*
      * Convert a story prompt into a response. If multiple calls to an LLM are
      * necessary, do them all here.
      */
-    private ParsedResponse FullStoryLoop(string story)
+    private FullGenerationResult FullStoryLoop(string story)
     {
-        var result = _chatClient.CompleteChat(_requestAssembler.GetSentence2JsonBody(story));
-        return ParseResponse(result.Value);
-    }
+        var result = _chatClient.CompleteChat(_requestAssembler.GetStory2SentencesBody(story));
+        var content = result.Value.Content;
+        if (content.Count == 0)
+            throw new Exception($"Unexpected OpenAI response format: No content");
+        var sentences = ProcessSentences(content).ToList();
 
-    private class ParsedResponse
-    {
-        public ChatCompletion Completion;
-        public string Content;
-        public JObject Animation;
+        var ret = new FullGenerationResult(story, sentences, result.Value);
+
+        foreach (var sentence in sentences)
+        {
+            result = _chatClient.CompleteChat(_requestAssembler.GetSentence2JsonBody(sentence));
+            ret.Add(ParseResponse(result.Value));
+        }
+
+        return ret;
     }
 
     private ParsedResponse ParseResponse(ChatCompletion response)
@@ -64,7 +89,7 @@ internal class LLMBuilder
 
     public string Generate(string story)
     {
-        var response = FullStoryLoop(story);
+        var result = FullStoryLoop(story);
 
         string baseDir = Path.Combine(_config.OutputPath, "runs");
         Directory.CreateDirectory(baseDir);
@@ -76,19 +101,12 @@ internal class LLMBuilder
         var outputDirectory = Path.Combine(baseDir, $"run_{runIndex}");
         Directory.CreateDirectory(outputDirectory);
 
-        var title = response.Animation["metadata"]?["title"]?.Value<string>();
-        title = title?.Replace(' ', '_');
+        var ret = Path.Combine(outputDirectory, "story.json");
 
-        var ret = Path.Combine(outputDirectory, $"{title}.json");
-        File.WriteAllText(ret, response.Content);
+        var array = new JArray(result.Responses.Select(x => x.Animation));
 
-        var tokenLog = $@"prompt_tokens: {response.Completion.Usage.InputTokenCount}
-completion_tokens: {response.Completion.Usage.OutputTokenCount}
-total_tokens: {response.Completion.Usage.TotalTokenCount}
-";
-
-        File.WriteAllText(Path.Combine(outputDirectory, "tokens.txt"), tokenLog);
-        File.WriteAllText(Path.Combine(outputDirectory, "prompt.txt"), $"{_requestAssembler.SystemPrompt}\n{story}");
+        File.WriteAllText(ret, array.ToString(Formatting.Indented));
+        File.WriteAllText(Path.Combine(outputDirectory, "metadata.json"), JsonConvert.SerializeObject(new Metadata(result), Formatting.Indented));
 
         Console.WriteLine($"Generation finished. Files written to: {outputDirectory}");
 

@@ -82,8 +82,13 @@ func _choose_player_mode() -> void:
 
 func _play_json(json_path: String) -> void:
 	print("Processing JSON:", json_path)
-	_clear_previous()
-	create_animation(json_path)
+	
+	var json = _load_doc(json_path) as Array
+	if json == null:
+		return
+	for i in range(len(json)):
+		_clear_previous()
+		create_animation(json[i])
 
 func _on_anim_finished(_name: StringName) -> void:
 	get_tree().quit()
@@ -111,7 +116,7 @@ func _clear_previous() -> void:
 	_current_doc.clear()
 	_current_animations.clear()
 	
-func _load_doc(path: String) -> Dictionary:
+func _load_doc(path: String) -> Variant:
 	var f := FileAccess.open(path, FileAccess.READ)
 	if not f:
 		push_error("Could not open JSON: %s" % path)
@@ -124,16 +129,12 @@ func _load_doc(path: String) -> Dictionary:
 	if err != OK:
 		push_error("Error parsing JSON: %s" % err)
 		return {}
-
-	if json.data is Dictionary:
-		return json.data as Dictionary
-	return {}
-
+		
+	return json.data
 
 #animation constructor
-func create_animation(json_path: String) -> void:
-	var doc: Dictionary = _load_doc(json_path)
-	if doc.is_empty():
+func create_animation(doc: Dictionary) -> void:
+	if doc == null or doc.is_empty():
 		return
 
 	_current_doc = doc
@@ -585,7 +586,8 @@ func _build_frames_from_doc(_entity: Dictionary) -> SpriteFrames:
 		var interval := float(anim_def.get("interval", 1.0))
 		var fps : float = 1.0 / max(interval, 0.001)
 
-		frames.add_animation(anim_name)
+		if not frames.has_animation(anim_name):
+			frames.add_animation(anim_name)
 		frames.set_animation_loop(anim_name, anim_name != "idle")
 		frames.set_animation_speed(anim_name, fps)
 

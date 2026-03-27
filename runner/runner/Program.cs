@@ -34,7 +34,7 @@ internal class Program
 
         var story = args[0];
         var builder = new LLMBuilder(config);
-        var json = builder.Generate(story);
-        RunJson(config, json);
+        var jsonPath = builder.Generate(story);
+        RunJson(config, jsonPath);
     }
 }

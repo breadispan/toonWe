@@ -24,7 +24,7 @@ internal class Configuration
     [JsonIgnore]
     public string GodotPath => _godotPath ?? "godot";
     [JsonIgnore]
-    public string LlmUrl => _llmUrl ?? "https://api.openai.com";
+    public string LlmUrl => _llmUrl ?? "https://api.openai.com/v1";
     [JsonIgnore]
     public string ModelName => _modelName ?? "gpt-4.1-mini";
 }
