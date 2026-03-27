@@ -1,60 +1,26 @@
+using System.ClientModel;
 using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using OpenAI;
+using OpenAI.Chat;
 
 namespace runner;
 
 internal class LLMBuilder
 {
     private Configuration _config;
-    private string _developerPrompt;
+    private ChatClient _chatClient;
+    private RequestAssembler _requestAssembler;
 
     public LLMBuilder(Configuration config)
     {
         _config = config;
-        _developerPrompt = BuildDeveloperPrompt();
-    }
-
-    private string RulesFilePath => Path.Join(_config.ProjectPath, "LLM_rules/rules.txt");
-    private string SchemaFilePath => Path.Join(_config.ProjectPath, "LLM_rules/schema.json");
-    private string AssetsFilePath => Path.Join(_config.ProjectPath, "LLM_rules/available_assets.txt");
-
-    private string BuildDeveloperPrompt()
-    {
-        string rules = File.ReadAllText(RulesFilePath, Encoding.UTF8);
-        string schema = File.ReadAllText(SchemaFilePath, Encoding.UTF8);
-        string assets = File.ReadAllText(AssetsFilePath, Encoding.UTF8);
-
-        // Same concatenation as the GDScript
-        var sb = new StringBuilder();
-        sb.Append(rules).Append("\n\nJSON schema:\n")
-            .Append(schema).Append("\n\nThis is the assets list, use as much as you need\n")
-            .Append(assets).Append("\n\n");
-
-        return sb.ToString();
-    }
-
-    private string GetRequestBody(string story)
-    {
-        var body = new JObject
+        _chatClient = new ChatClient(_config.ModelName, new ApiKeyCredential(_config.ApiKey), new OpenAIClientOptions
         {
-            ["model"] = _config.ModelName,
-            ["messages"] = new JArray
-            {
-                new JObject
-                {
-                    ["role"]    = "developer",
-                    ["content"] = _developerPrompt,
-                },
-                new JObject
-                {
-                    ["role"]    = "user",
-                    ["content"] = story,
-                }
-            },
-        };
-
-        return body.ToString(Formatting.Indented);
+            Endpoint = new Uri(_config.LlmUrl)
+        });
+        _requestAssembler = new RequestAssembler(_config);
     }
 
     /*
@@ -63,54 +29,29 @@ internal class LLMBuilder
      */
     private ParsedResponse FullStoryLoop(string story)
     {
-        var jsonBody = GetRequestBody(story);
-
-        using var client = new HttpClient();
-        client.DefaultRequestHeaders.Add("Authorization", $"Bearer {_config.ApiKey}");
-
-        var response = client.PostAsync(_config.LlmUrl, new StringContent(jsonBody, Encoding.UTF8, "application/json")).GetAwaiter().GetResult();
-        var ret = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
-
-        if (!response.IsSuccessStatusCode)
-            throw new Exception($"OpenAI returned HTTP {(int)response.StatusCode}: {ret}");
-
-        return ParseResponse(ret);
+        var result = _chatClient.CompleteChat(_requestAssembler.GetSentence2JsonBody(story));
+        return ParseResponse(result.Value);
     }
 
     private class ParsedResponse
     {
-        public JObject Root;
+        public ChatCompletion Completion;
         public string Content;
         public JObject Animation;
     }
 
-    private ParsedResponse ParseResponse(string responseText)
+    private ParsedResponse ParseResponse(ChatCompletion response)
     {
-        JObject parsedRoot;
-        try
-        {
-            parsedRoot = JsonConvert.DeserializeObject<JObject>(responseText);
-        }
-        catch (Exception ex)
-        {
-            throw new Exception($"Failed to parse JSON from OpenAI: {ex.Message}");
-        }
+        if (response.Content.Count < 1)
+            throw new Exception($"Unexpected OpenAI response format: No content");
 
-        string content;
-        try
-        {
-            content = parsedRoot["choices"][0]["message"]["content"].Value<string>();
-        }
-        catch
-        {
-            throw new Exception($"Unexpected OpenAI response format: {responseText}");
-        }
+        var content = response.Content[0].Text;
 
         try
         {
             return new ParsedResponse
             {
-                Root = parsedRoot,
+                Completion = response,
                 Content = content,
                 Animation = JsonConvert.DeserializeObject<JObject>(content),
             };
@@ -123,8 +64,6 @@ internal class LLMBuilder
 
     public string Generate(string story)
     {
-        var fullPrompt = _developerPrompt + story;
-
         var response = FullStoryLoop(story);
 
         string baseDir = Path.Combine(_config.OutputPath, "runs");
@@ -134,28 +73,24 @@ internal class LLMBuilder
         while (Directory.Exists(Path.Combine(baseDir, $"run_{runIndex}")))
             runIndex++;
 
-        string runFolder = Path.Combine(baseDir, $"run_{runIndex}");
-        Directory.CreateDirectory(runFolder);
+        var outputDirectory = Path.Combine(baseDir, $"run_{runIndex}");
+        Directory.CreateDirectory(outputDirectory);
 
         var title = response.Animation["metadata"]?["title"]?.Value<string>();
         title = title?.Replace(' ', '_');
 
-        string ret = Path.Combine(runFolder, $"{title}.json");
-        File.WriteAllText(ret, response.Content, Encoding.UTF8);
+        var ret = Path.Combine(outputDirectory, $"{title}.json");
+        File.WriteAllText(ret, response.Content);
 
-        var usageNode = response.Root["usage"];
-        var promptTokens = usageNode?["prompt_tokens"]?.Value<int>();
-        var completionTokens = usageNode?["completion_tokens"]?.Value<int>();
-        var totalTokens = usageNode?["total_tokens"]?.Value<int>();
+        var tokenLog = $@"prompt_tokens: {response.Completion.Usage.InputTokenCount}
+completion_tokens: {response.Completion.Usage.OutputTokenCount}
+total_tokens: {response.Completion.Usage.TotalTokenCount}
+";
 
-        string tokenLog = $"prompt_tokens: {promptTokens}\n" +
-                          $"completion_tokens: {completionTokens}\n" +
-                          $"total_tokens: {totalTokens}\n";
+        File.WriteAllText(Path.Combine(outputDirectory, "tokens.txt"), tokenLog);
+        File.WriteAllText(Path.Combine(outputDirectory, "prompt.txt"), $"{_requestAssembler.SystemPrompt}\n{story}");
 
-        File.WriteAllText(Path.Combine(runFolder, "tokens.txt"), tokenLog, Encoding.UTF8);
-        File.WriteAllText(Path.Combine(runFolder, "prompt.txt"), fullPrompt, Encoding.UTF8);
-
-        Console.WriteLine($"Generation finished. Files written to: {runFolder}");
+        Console.WriteLine($"Generation finished. Files written to: {outputDirectory}");
 
         return Path.GetFullPath(ret);
     }
