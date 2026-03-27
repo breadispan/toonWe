@@ -1,0 +1,177 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Second Little Pig Builds Stick House",
+    "description": "The second little pig collects sturdy sticks from a forest and builds a moderate stick house beside the straw house.",
+    "duration": 8.0,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": [
+      "background_day",
+      "pig",
+      "stick_house",
+      "straw_house",
+      "evergreen_tree"
+    ],
+    "audio": []
+  },
+  "entities": [
+    {
+      "id": "background",
+      "type": "image",
+      "asset": "background_day",
+      "initial": {
+        "visible": true,
+        "position": { "x": 0.5, "y": 0.5 },
+        "scale": 1.0
+      }
+    },
+    {
+      "id": "straw_house",
+      "type": "image",
+      "asset": "straw_house",
+      "initial": {
+        "visible": true,
+        "position": { "x": 0.7, "y": 0.25 },
+        "scale": 0.3
+      }
+    },
+    {
+      "id": "stick_house",
+      "type": "image",
+      "asset": "stick_house",
+      "initial": {
+        "visible": false,
+        "position": { "x": 0.85, "y": 0.25 },
+        "scale": 0.3
+      }
+    },
+    {
+      "id": "forest_tree_1",
+      "type": "image",
+      "asset": "evergreen_tree",
+      "initial": {
+        "visible": true,
+        "position": { "x": 0.15, "y": 0.3 },
+        "scale": 0.4
+      }
+    },
+    {
+      "id": "forest_tree_2",
+      "type": "image",
+      "asset": "evergreen_tree",
+      "initial": {
+        "visible": true,
+        "position": { "x": 0.25, "y": 0.3 },
+        "scale": 0.4
+      }
+    },
+    {
+      "id": "second_pig",
+      "type": "image",
+      "asset": "pig",
+      "initial": {
+        "visible": true,
+        "position": { "x": 0.1, "y": 0.15 },
+        "scale": 0.15
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "second_pig",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.1, "y": 0.15 },
+            "visible": true,
+            "scale": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "time": 1.5,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "second_pig",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.22, "y": 0.15 },
+            "visible": true,
+            "scale": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "time": 1.6,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "stick_house",
+          "animation": "idle",
+          "state": {
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "time": 2.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "second_pig",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.85, "y": 0.15 },
+            "visible": true,
+            "scale": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "time": 4.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "second_pig",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.85, "y": 0.15 }
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "walk",
+      "frames": [
+        "male_2_walk0",
+        "male_2_walk1",
+        "male_2_walk2",
+        "male_2_walk3",
+        "male_2_walk4",
+        "male_2_walk5",
+        "male_2_walk6",
+        "male_2_walk7"
+      ],
+      "interval": 0.1
+    },
+    {
+      "type": "idle",
+      "frames": [
+        "male_2_idle"
+      ],
+      "interval": 1.0
+    }
+  ]
+}

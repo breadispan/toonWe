@@ -1,17 +1,27 @@
-##[0.3.5] - 2026-03-25
+## [0.3.7] - 2026-03-25
+
+### Changed
+
+- Update llm-builder class: medium refactor and support for multiple json file and recurvive calling to LLM
+- Renamed LLM_rules/rules.txt to scene_to_script.md (and added some pompt lines) and other txt extensions to md for better understanding
+- Added LLM_rules/story_to_scenes.md file. It's the prompt that the LLM recieves to create a detailed story and split in different sentences
+
+## [0.3.5] - 2026-03-25
 
 ### Added
+
 - Added compatibility with method-track based animation flow by keeping a stable runtime node structure with an AnimatedSprite2D child.
 - Generic atlas pipeline based on a normalized grid definition.
 - Internal atlas constants for frame size, grid layout, animation definitions, FPS, and sprite offset.
 - Runtime atlas path resolution logic so atlas assets can be resolved directly from assets/atlas before falling back to legacy mapping.
-- Generic atlas support for normalized *_atlas(.png) single character textures.
+- Generic atlas support for normalized \*\_atlas(.png) single character textures.
 - Internal atlas grid definition, animation mapping, FPS, and sprite offset constants
 - Direct atlas path resolution from assets/atlas with legacy mapping fallback
 - Support for frame-by-frame animation from separate image files through the existing document-driven SpriteFrames builder.
 - Sample stories animations
 
 ### Changed
+
 - Moved visual actor creation from scene-time assumptions to runtime construction, so animated entities are now instantiated and configured dynamically.
 - Refactored entity instantiation so main.gd can choose between animated runtime actors and plain Sprite2D nodes depending on entity needs.
 - Improved runtime movement execution so animation switching and movement calls cooperate correctly inside method tracks.
@@ -20,16 +30,17 @@
 - Expanded runtime entity detection so atlas-driven entities can be recognized by asset naming, not only by legacy walk_loop.
 
 ### Removed
+
 - Removed the operational dependency on person.gd by replacing it with a runtime-built animated actor controlled from main.gd.
 - Operational dependency on person.gd
 - Hidden reliance on scene-side hardcoded character setup
-- Cleaned up main.gd  and main.tscn so it no longer relies on a prebuilt scene template to provide movement and animation behavior and scene-bound character behavior
+- Cleaned up main.gd and main.tscn so it no longer relies on a prebuilt scene template to provide movement and animation behavior and scene-bound character behavior
 
 ### Fixed
-- Fixed initialization order issues by deferring position setup when runtime actors are not yet inside the scene tree.
-- Autoplay bug where consecutive JSON scenes reused stale nodes with the same entity IDs. 
-- Kept temporary backward compatibility with the test person_walk atlas while introducing the new generic atlas path.
 
+- Fixed initialization order issues by deferring position setup when runtime actors are not yet inside the scene tree.
+- Autoplay bug where consecutive JSON scenes reused stale nodes with the same entity IDs.
+- Kept temporary backward compatibility with the test person_walk atlas while introducing the new generic atlas path.
 
 ## [0.2.7] - 2026-03-18
 
@@ -49,6 +60,7 @@
 - Explicit separation between playback and generation modes
 
 ### Removed
+
 - Removed dead code
 
 ## [0.2.7] - 2026-03-16
@@ -133,10 +145,11 @@
 - Changes will not be significant after the upcoming refactor.
 
 ## [0.1.0] - 2026-02-19
-<<<<<<< HEAD
-=======
 
->>>>>>> origin/main
+# <<<<<<< HEAD
+
+> > > > > > > origin/main
+
 ### Added
 
 - Initial version (temporary).

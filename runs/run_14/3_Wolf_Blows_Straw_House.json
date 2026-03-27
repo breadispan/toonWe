@@ -1,0 +1,140 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "Wolf Blows Straw House",
+    "description": "A big bad wolf with sharp teeth approaches the straw house and fiercely huffs and puffs, blowing the straw house apart.",
+    "duration": 7.0,
+    "coordinateSystem": "normalized_xy"
+  },
+  "assets": {
+    "images": [
+      "wolf",
+      "pig",
+      "background_day"
+    ]
+  },
+  "entities": [
+    {
+      "id": "background",
+      "type": "image",
+      "asset": "background_day",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.5 },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "wolf",
+      "type": "image",
+      "asset": "wolf",
+      "initial": {
+        "position": { "x": 0.05, "y": 0.15 },
+        "scale": 0.3,
+        "visible": true
+      }
+    },
+    {
+      "id": "straw_house",
+      "type": "image",
+      "asset": "pig",
+      "initial": {
+        "position": { "x": 0.7, "y": 0.2 },
+        "scale": 0.35,
+        "visible": true,
+        "opacity": 1.0
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "animation": "walk",
+          "state": {
+            "position": { "x": 0.05, "y": 0.15 },
+            "visible": true,
+            "scale": 0.3
+          }
+        },
+        {
+          "kind": "set_state",
+          "entity": "straw_house",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "opacity": 1.0,
+            "position": { "x": 0.7, "y": 0.2 },
+            "scale": 0.35
+          }
+        }
+      ]
+    },
+    {
+      "time": 1.5,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.6, "y": 0.15 },
+            "visible": true,
+            "scale": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "time": 2.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "animation": "idle",
+          "state": {
+            "position": { "x": 0.6, "y": 0.15 },
+            "visible": true,
+            "scale": 0.3,
+            "opacity": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "straw_house",
+          "animation": "idle",
+          "state": {
+            "visible": true,
+            "opacity": 0.0,
+            "position": { "x": 0.7, "y": 0.2 },
+            "scale": 0.35
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "walk",
+      "frames": [
+        "wolf"
+      ],
+      "interval": 0.2
+    },
+    {
+      "type": "idle",
+      "frames": [
+        "wolf"
+      ],
+      "interval": 0.5
+    }
+  ]
+}

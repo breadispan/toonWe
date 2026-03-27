@@ -1,0 +1,188 @@
+{
+  "formatVersion": "1.0",
+  "metadata": {
+    "title": "The Wolf Defeated and Pigs Celebrate",
+    "description": "The wolf turns away and disappears into the forest while the three pigs celebrate safely inside the brick house.",
+    "duration": 10.0,
+    "coordinateSystem": "normalized"
+  },
+  "assets": {
+    "images": [
+      "wolf",
+      "pig",
+      "background_day",
+      "brick"
+    ],
+    "audio": []
+  },
+  "entities": [
+    {
+      "id": "background",
+      "type": "image",
+      "asset": "background_day",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.5 },
+        "scale": 1.0,
+        "visible": true
+      }
+    },
+    {
+      "id": "brickHouse",
+      "type": "image",
+      "asset": "brick",
+      "initial": {
+        "position": { "x": 0.75, "y": 0.3 },
+        "scale": 0.4,
+        "visible": true
+      }
+    },
+    {
+      "id": "wolf",
+      "type": "image",
+      "asset": "wolf",
+      "initial": {
+        "position": { "x": 0.5, "y": 0.3 },
+        "scale": 0.3,
+        "visible": true
+      }
+    },
+    {
+      "id": "pig1",
+      "type": "image",
+      "asset": "pig",
+      "initial": {
+        "position": { "x": 0.7, "y": 0.2 },
+        "scale": 0.2,
+        "visible": true
+      }
+    },
+    {
+      "id": "pig2",
+      "type": "image",
+      "asset": "pig",
+      "initial": {
+        "position": { "x": 0.77, "y": 0.2 },
+        "scale": 0.2,
+        "visible": true
+      }
+    },
+    {
+      "id": "pig3",
+      "type": "image",
+      "asset": "pig",
+      "initial": {
+        "position": { "x": 0.74, "y": 0.25 },
+        "scale": 0.22,
+        "visible": true
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": 0.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.5, "y": 0.3 },
+            "scale": 0.3
+          },
+          "animation": "idle"
+        },
+        {
+          "kind": "set_state",
+          "entity": "pig1",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.7, "y": 0.2 },
+            "scale": 0.2
+          },
+          "animation": "idle"
+        },
+        {
+          "kind": "set_state",
+          "entity": "pig2",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.77, "y": 0.2 },
+            "scale": 0.2
+          },
+          "animation": "idle"
+        },
+        {
+          "kind": "set_state",
+          "entity": "pig3",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.74, "y": 0.25 },
+            "scale": 0.22
+          },
+          "animation": "idle"
+        }
+      ]
+    },
+    {
+      "time": 1.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.4, "y": 0.3 },
+            "scale": 0.3
+          },
+          "animation": "walk"
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "state": {
+            "visible": true,
+            "position": { "x": 0.1, "y": 0.3 },
+            "scale": 0.3
+          },
+          "animation": "walk"
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "actions": [
+        {
+          "kind": "set_state",
+          "entity": "wolf",
+          "state": {
+            "visible": false,
+            "position": { "x": 0.0, "y": 0.3 },
+            "scale": 0.3
+          },
+          "animation": "idle"
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "type": "walk",
+      "frames": [
+        "wolf"
+      ],
+      "interval": 0.2
+    },
+    {
+      "type": "idle",
+      "frames": [
+        "wolf"
+      ],
+      "interval": 0.5
+    }
+  ]
+}
