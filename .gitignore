@@ -8,3 +8,5 @@ desktop.ini
 obj
 bin
 launchSettings.json
+config.json
+.idea/

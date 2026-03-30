@@ -14,6 +14,12 @@ internal class LLMBuilder
     private RequestAssembler _requestAssembler;
     private static readonly char[] _newlines = new[] { '\n', '\r' };
 
+    private enum LlmList
+    {
+        Scenes,
+        Assets,
+    }
+
     public LLMBuilder(Configuration config)
     {
         _config = config;
@@ -24,24 +30,34 @@ internal class LLMBuilder
         _requestAssembler = new RequestAssembler(_config);
     }
 
-    private static IEnumerable<string> ProcessSentences(ChatMessageContent content)
+    private static IEnumerable<string> ProcessList(ChatMessageContent content, LlmList listType)
     {
         var split = content[0].Text
             .Split(_newlines, StringSplitOptions.RemoveEmptyEntries)
             .Select(x => x.Trim());
         bool returning = false;
+        var listToProcess = listType switch
+        {
+            LlmList.Assets => "Assets:",
+            LlmList.Scenes => "Scenes:",
+            _ => throw new Exception("Unknown list type")
+        };
+        
         foreach (var s in split)
         {
-            if (s.Contains("Scenes:"))
+            if (s.Contains(listToProcess))
             {
                 returning = true;
                 continue;
             }
+            if (returning && (s.Contains("Scenes:") || s.Contains("Assets:")))
+                yield break;
+            
             if (returning)
                 yield return s;
         }
     }
-
+    
     /*
      * Convert a story prompt into a response. If multiple calls to an LLM are
      * necessary, do them all here.
@@ -52,16 +68,24 @@ internal class LLMBuilder
         var content = result.Value.Content;
         if (content.Count == 0)
             throw new Exception($"Unexpected OpenAI response format: No content");
-        var sentences = ProcessSentences(content).ToList();
+        var sentences = ProcessList(content, LlmList.Scenes).ToList();
+        var assetsList = ProcessList(content, LlmList.Assets).ToList();
+        
+        var ret = new FullGenerationResult(story, sentences, assetsList, result.Value);
+        if (sentences.Count != assetsList.Count)
+            throw new Exception("Sentences and assets count mismatch");
 
-        var ret = new FullGenerationResult(story, sentences, result.Value);
-
-        foreach (var sentence in sentences)
+        for (int i = 0; i < sentences.Count; i++)
         {
-            result = _chatClient.CompleteChat(_requestAssembler.GetSentence2JsonBody(sentence));
+            var sentence = sentences[i];
+            var assets = assetsList[i];
+
+            result = _chatClient.CompleteChat(
+                _requestAssembler.GetSentence2JsonBody(sentence, sentences, assets)
+            );
+
             ret.Add(ParseResponse(result.Value));
         }
-
         return ret;
     }
 
@@ -83,7 +107,7 @@ internal class LLMBuilder
         }
         catch (Exception ex)
         {
-            throw new Exception($"Failed to parse inner JSON: {ex.Message}");
+            throw new Exception($"Failed to parse inner JSON: {ex.Message}\nJSON:\n{content}");
         }
     }
 

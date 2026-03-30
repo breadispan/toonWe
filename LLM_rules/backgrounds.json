@@ -1,0 +1,191 @@
+{
+  "background_day": {
+    "category": "background",
+    "description": "Bright outdoor daytime landscape with a clear sky, soft clouds, and a tree line on the horizon.",
+    "indoor_outdoor": "outdoor",
+    "time_of_day": "day",
+    "setting": "generic",
+    "typical_use": "Use for generic daytime outdoor scenes, establishing shots, or calm open environments.",
+    "avoid": "Do not use for indoor scenes, nighttime scenes, or locations that need a specific setting."
+  },
+  "background_house": {
+    "category": "background",
+    "description": "Cozy small house in a grassy yard with a tree, flowers, and a simple suburban or rural feel. The house occupies the half of the screen and is situated on the right side of the left",
+    "indoor_outdoor": "outdoor",
+    "time_of_day": "day",
+    "setting": "house",
+    "typical_use": "Use for family-home exteriors, domestic scenes, or quiet everyday outdoor moments.",
+    "avoid": "Do not use for urban, interior, or non-residential scenes."
+  },
+  "background_night": {
+    "category": "background",
+    "description": "Open outdoor night scene with a starry sky and a dark tree line on the horizon.",
+    "indoor_outdoor": "outdoor",
+    "time_of_day": "night",
+    "setting": "generic",
+    "typical_use": "Use for generic nighttime outdoor scenes, moonlit transitions, or quiet night ambience.",
+    "avoid": "Do not use for daytime scenes, indoor scenes, or bright action settings."
+  },
+  "background_park": {
+    "category": "background",
+    "description": "Stylized city park with a paved walkway, benches, lamps, trees, and a soft urban skyline in the distance.",
+    "indoor_outdoor": "outdoor",
+    "time_of_day": "day",
+    "setting": "city",
+    "typical_use": "Use for casual park conversations, walking scenes, or outdoor scenes in a city environment.",
+    "avoid": "Do not use for indoor scenes, forests, or rural landscapes."
+  },
+  "bedroom_girl": {
+    "category": "background",
+    "description": "Bright pink-toned bedroom with youthful decor, a bed, shelves, and a cozy personal space feel. The floor is situated from 0.0 to 0.1 on the y-axis",
+    "indoor_outdoor": "indoor",
+    "time_of_day": "day",
+    "setting": "house",
+    "typical_use": "Use for a child's or teenager's bedroom, personal indoor scenes, or relaxed at-home moments.",
+    "avoid": "Do not use for adult bedrooms, kitchens, living rooms, or outdoor scenes."
+  },
+  "bedroom_parents": {
+    "category": "background",
+    "description": "Warm, dimly lit master bedroom with a double bed, curtains, shelves, and a more mature home atmosphere.",
+    "indoor_outdoor": "indoor",
+    "time_of_day": "night",
+    "setting": "house",
+    "typical_use": "Use for adult bedroom scenes, nighttime indoor moments, or calm private home settings.",
+    "avoid": "Do not use for children's rooms, kitchens, public spaces, or outdoor scenes."
+  },
+  "city": {
+    "category": "background",
+    "description": "Small colorful city street with storefronts and civic buildings, including a museum and boutique-style shops.",
+    "indoor_outdoor": "outdoor",
+    "time_of_day": "day",
+    "setting": "city",
+    "typical_use": "Use for urban daytime scenes, shopping areas, town exteriors, or everyday city activity.",
+    "avoid": "Do not use for rural, forest, or indoor-only scenes."
+  },
+  "class_room": {
+    "category": "background",
+    "description": "Empty classroom with desks, chairs, a front board, and a simple school interior layout.",
+    "indoor_outdoor": "indoor",
+    "time_of_day": "day",
+    "setting": "school",
+    "typical_use": "Use for school scenes, lessons, study moments, or quiet classroom transitions.",
+    "avoid": "Do not use for home interiors, outdoor locations, or non-school environments."
+  },
+  "forest": {
+    "category": "background",
+    "description": "Green forest clearing with dense trees, grass, flowers, and a natural woodland path-like opening.",
+    "indoor_outdoor": "outdoor",
+    "time_of_day": "day",
+    "setting": "nature",
+    "typical_use": "Use for nature scenes, adventure settings, exploration, or calm outdoor woodland moments.",
+    "avoid": "Do not use for city, indoor, or desert-like scenes."
+  },
+  "highway": {
+    "category": "background",
+    "description": "Open roadside highway scene with a long paved road, grassy fields, and distant trees.",
+    "indoor_outdoor": "outdoor",
+    "time_of_day": "day",
+    "setting": "travel",
+    "typical_use": "Use for travel scenes, road trips, transitions, or outdoor movement between locations.",
+    "avoid": "Do not use for indoor scenes, city-center scenes, or stationary home settings."
+  },
+  "hill": {
+    "category": "background",
+    "description": "Wide rural landscape with golden hills or fields, scattered rocks, trees, and distant mountains.",
+    "indoor_outdoor": "outdoor",
+    "time_of_day": "day",
+    "setting": "nature",
+    "typical_use": "Use for countryside scenes, scenic travel shots, or peaceful outdoor adventure backgrounds.",
+    "avoid": "Do not use for urban, indoor, or modern residential scenes."
+  },
+  "kitchen": {
+    "category": "background",
+    "description": "Bright home kitchen with yellow cabinets, appliances, windows, and a cheerful domestic feel.",
+    "indoor_outdoor": "indoor",
+    "time_of_day": "day",
+    "setting": "house",
+    "typical_use": "Use for cooking scenes, family home interiors, or everyday domestic activity.",
+    "avoid": "Do not use for bedrooms, living rooms, or outdoor scenes."
+  },
+  "living_room_day": {
+    "category": "background",
+    "description": "Cozy living room in daylight with a sofa, TV, bookshelves, large windows, and warm home decor.",
+    "indoor_outdoor": "indoor",
+    "time_of_day": "day",
+    "setting": "house",
+    "typical_use": "Use for daytime family scenes, relaxing indoors, or conversation in a home setting.",
+    "avoid": "Do not use for night-only scenes, kitchens, bedrooms, or outdoor locations."
+  },
+  "living_room_night": {
+    "category": "background",
+    "description": "Warm living room at night with a fireplace, staircase, shelves, and a softly lit cozy atmosphere.",
+    "indoor_outdoor": "indoor",
+    "time_of_day": "night",
+    "setting": "house",
+    "typical_use": "Use for nighttime home scenes, quiet indoor moments, or warm evening conversations.",
+    "avoid": "Do not use for daytime outdoor scenes, kitchens, or public spaces."
+  },
+  "living_room_sofa": {
+    "category": "background",
+    "description": "Minimal bright living room with a blue sofa, framed wall art, a lamp, and a clean modern look.",
+    "indoor_outdoor": "indoor",
+    "time_of_day": "day",
+    "setting": "house",
+    "typical_use": "Use for simple indoor home scenes, casual conversation, or modern minimalist living spaces.",
+    "avoid": "Do not use for kitchen, bedroom, outdoor, or highly detailed family-room scenes."
+  },
+  "mount": {
+    "category": "background",
+    "description": "Mountain valley landscape with tall rocky peaks, forest edges, and open green foreground.",
+    "indoor_outdoor": "outdoor",
+    "time_of_day": "day",
+    "setting": "nature",
+    "typical_use": "Use for scenic nature shots, mountain travel scenes, or adventurous outdoor settings.",
+    "avoid": "Do not use for urban, indoor, or flat suburban scenes."
+  },
+  "park": {
+    "category": "background",
+    "description": "Open grassy park landscape with scattered trees, a blue sky, and a simple peaceful outdoor feel.",
+    "indoor_outdoor": "outdoor",
+    "time_of_day": "day",
+    "setting": "nature",
+    "typical_use": "Use for generic park scenes, outdoor relaxation, walking, or daylight nature moments.",
+    "avoid": "Do not use for indoor scenes, city streets, or dense forest settings."
+  },
+  "plain": {
+    "category": "background",
+    "description": "Open green plain with gentle rolling land, scattered trees, and a very simple rural landscape.",
+    "indoor_outdoor": "outdoor",
+    "time_of_day": "day",
+    "setting": "nature",
+    "typical_use": "Use for broad open outdoor scenes, calm countryside shots, or neutral natural backdrops.",
+    "avoid": "Do not use for indoor, urban, or highly specific location scenes."
+  },
+  "river": {
+    "category": "background",
+    "description": "Wide river or lake landscape with rocky shores, water stretching into the distance, and a bright sky.",
+    "indoor_outdoor": "outdoor",
+    "time_of_day": "day",
+    "setting": "nature",
+    "typical_use": "Use for nature scenes, tranquil outdoor moments, travel establishing shots, or waterside settings.",
+    "avoid": "Do not use for indoor scenes, city environments, or dry land-only scenes."
+  },
+  "school_yard": {
+    "category": "background",
+    "description": "Schoolyard with a fenced grassy area and school buildings in the background, giving a clear campus feel.",
+    "indoor_outdoor": "outdoor",
+    "time_of_day": "day",
+    "setting": "school",
+    "typical_use": "Use for recess scenes, school exteriors, student gatherings, or educational settings.",
+    "avoid": "Do not use for home, office, or non-school outdoor environments."
+  },
+  "street": {
+    "category": "background",
+    "description": "Simple empty street scene with a road, sidewalk, trees, and a light urban-suburban backdrop.",
+    "indoor_outdoor": "outdoor",
+    "time_of_day": "day",
+    "setting": "city",
+    "typical_use": "Use for generic street exteriors, walk cycles, neighborhood scenes, or location transitions.",
+    "avoid": "Do not use for indoor scenes, rural landscapes, or highly detailed city centers."
+  }
+}

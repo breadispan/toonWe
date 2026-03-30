@@ -7,16 +7,15 @@ Scene Context:
 - This scene is part of a sequence, but you must ONLY generate the current scene.
 - Do not include actions from previous scenes and do not anticipate future events.
 - Only represent what is explicitly described in the sentence.
-- Use a background that fits the story—even if not specified.If that’s not possible, use one that could fit the story.
-- For entities of type background, never use small images, only use images with resolution equal to 1280 widt and 720 height backgrounds always must have initial position x=0.5 and y=0.
+- You will also recive an asset list containing all the assets you must use to represent the entities in the scene. You have to use all of them
 
 Continuity:
 
 - Assume entities already exist unless explicitly introduced.
 
 Position:
-Coordinates use normalized space between 0 and 1.
 
+- Coordinates use normalized space between 0 and 1.
 - (0.0) is top-left of the screen.
 - (1.1) is bottom-right.
 - Use the predefined regions: ground (bottom) spans from x=0.0 y=0.0  to x=1.0 y=1.0  tfor walking entities and air (top) for flying entities.
@@ -58,19 +57,14 @@ Timeline:
 - Timeline.actions.kind can only be set_state or audio
 - The timeline should represent only the actions happening in this scene.
 
-Assets:
-
-- Only use provided assets exactly as listed.
-- Do not invent assets.
-- For each entity, select the corresponding asset from the provided asset list if one exists.
-- CRITICAL: It's very important that you don't invent or use assets not listed, if some asset doesn't exists, use another one that represents it
 
 Output rules:
 
-Output ONLY valid JSON
-Do not include explanations
-The JSON must validate against the schema
+- Output ONLY valid JSON
+- Do not include explanations
+- The JSON must validate against the schema
+- Do NOT use ```json or ```. The response must start with { and end with }, if you include anything else, the output is invalid
 
-Available animations:
+  Available animations:
 
 walk,idle,spin,grow,shrink

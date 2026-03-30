@@ -9,6 +9,8 @@ internal class Metadata
     public readonly string Prompt;
     [JsonProperty(PropertyName = "sentences")]
     public readonly List<string> Sentences;
+    [JsonProperty(PropertyName = "assets")]
+    public readonly List<string> Assets;
     [JsonProperty(PropertyName = "scenes")]
     public readonly List<JObject> Scenes;
     [JsonProperty(PropertyName = "usage")]
@@ -18,6 +20,7 @@ internal class Metadata
     {
         Prompt = result.Prompt;
         Sentences = result.Sentences;
+        Assets = result.Assets;
         Scenes = result.Responses.Select(x => x.Animation).ToList();
         Usage = result.Usage;
     }
