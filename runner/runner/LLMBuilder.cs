@@ -14,13 +14,6 @@ internal class LLMBuilder
     private Configuration _config;
     private ChatClient _chatClient;
     private RequestAssembler _requestAssembler;
-    private static readonly char[] _newlines = new[] { '\n', '\r' };
-
-    private enum LlmList
-    {
-        Scenes,
-        Assets,
-    }
 
     public LLMBuilder(Configuration config)
     {
@@ -32,39 +25,6 @@ internal class LLMBuilder
         _requestAssembler = new RequestAssembler(_config);
     }
 
-    private static IEnumerable<string?> ProcessSentences(ChatMessageContent content)
-    {
-        var split = content[0].Text
-            .Split(_newlines, StringSplitOptions.RemoveEmptyEntries)
-            .Select(x => x.Trim());
-        bool returning = false;
-        bool getTitle = false;
-        string? title = null;
-        foreach (var s in split)
-        {
-            if (s.Contains("Title:"))
-            {
-                getTitle = true;
-                continue;
-            }
-            if (s.Contains("Scenes:"))
-            {
-                returning = true;
-                continue;
-            }
-
-            if (getTitle)
-            {
-                title = s;
-                getTitle = false;
-                continue;
-            }
-            if (returning)
-                yield return s;
-        }
-        yield return title;
-    }
-    
     /*
      * Convert a story prompt into a response. If multiple calls to an LLM are
      * necessary, do them all here.
@@ -75,12 +35,11 @@ internal class LLMBuilder
         var content = result.Value.Content;
         if (content.Count == 0)
             throw new Exception($"Unexpected OpenAI response format: No content");
-        var sentences = ProcessSentences(content).ToList();
-        Debug.Assert(sentences.Count > 0);
-        var title = sentences[^1];
-        sentences = sentences.Take(sentences.Count - 1).ToList();
+        var split = new SplitStage1(content);
+        var sentences = split.Sentences.ToList();
+        var assetsList = split.Assets.ToList();
         
-        var ret = new FullGenerationResult(story, title, sentences, assetsList, result.Value);
+        var ret = new FullGenerationResult(story, split.Title, sentences, assetsList, result.Value);
         if (sentences.Count != assetsList.Count)
             throw new Exception("Sentences and assets count mismatch");
 
