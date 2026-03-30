@@ -1,4 +1,6 @@
 using System.ClientModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -30,32 +32,37 @@ internal class LLMBuilder
         _requestAssembler = new RequestAssembler(_config);
     }
 
-    private static IEnumerable<string> ProcessList(ChatMessageContent content, LlmList listType)
+    private static IEnumerable<string?> ProcessSentences(ChatMessageContent content)
     {
         var split = content[0].Text
             .Split(_newlines, StringSplitOptions.RemoveEmptyEntries)
             .Select(x => x.Trim());
         bool returning = false;
-        var listToProcess = listType switch
-        {
-            LlmList.Assets => "Assets:",
-            LlmList.Scenes => "Scenes:",
-            _ => throw new Exception("Unknown list type")
-        };
-        
+        bool getTitle = false;
+        string? title = null;
         foreach (var s in split)
         {
-            if (s.Contains(listToProcess))
+            if (s.Contains("Title:"))
+            {
+                getTitle = true;
+                continue;
+            }
+            if (s.Contains("Scenes:"))
             {
                 returning = true;
                 continue;
             }
-            if (returning && (s.Contains("Scenes:") || s.Contains("Assets:")))
-                yield break;
-            
+
+            if (getTitle)
+            {
+                title = s;
+                getTitle = false;
+                continue;
+            }
             if (returning)
                 yield return s;
         }
+        yield return title;
     }
     
     /*
@@ -68,10 +75,12 @@ internal class LLMBuilder
         var content = result.Value.Content;
         if (content.Count == 0)
             throw new Exception($"Unexpected OpenAI response format: No content");
-        var sentences = ProcessList(content, LlmList.Scenes).ToList();
-        var assetsList = ProcessList(content, LlmList.Assets).ToList();
+        var sentences = ProcessSentences(content).ToList();
+        Debug.Assert(sentences.Count > 0);
+        var title = sentences[^1];
+        sentences = sentences.Take(sentences.Count - 1).ToList();
         
-        var ret = new FullGenerationResult(story, sentences, assetsList, result.Value);
+        var ret = new FullGenerationResult(story, title, sentences, assetsList, result.Value);
         if (sentences.Count != assetsList.Count)
             throw new Exception("Sentences and assets count mismatch");
 

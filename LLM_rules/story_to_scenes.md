@@ -49,6 +49,8 @@ Backgrounds:
 
 Output format:
 
+Title: 
+<short title for story>
 Full Story:
 <detailed story>
 

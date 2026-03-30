@@ -6,19 +6,26 @@ namespace runner;
 internal class Metadata
 {
     [JsonProperty(PropertyName = "prompt")]
-    public readonly string Prompt;
+    public string Prompt;
+    [JsonProperty(PropertyName = "title")]
+    public string? Title;
     [JsonProperty(PropertyName = "sentences")]
-    public readonly List<string> Sentences;
+    public List<string> Sentences;
     [JsonProperty(PropertyName = "assets")]
     public readonly List<string> Assets;
     [JsonProperty(PropertyName = "scenes")]
-    public readonly List<JObject> Scenes;
+    public List<JObject> Scenes;
     [JsonProperty(PropertyName = "usage")]
-    public readonly LlmUsageStats Usage;
+    public LlmUsageStats Usage;
+
+    public Metadata()
+    {
+    }
 
     public Metadata(FullGenerationResult result)
     {
         Prompt = result.Prompt;
+        Title = result.Title;
         Sentences = result.Sentences;
         Assets = result.Assets;
         Scenes = result.Responses.Select(x => x.Animation).ToList();
