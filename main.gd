@@ -13,6 +13,7 @@ var spawned: Array[Node] = []
 var idx := 0
 
 # current doc cache
+var _full_animation: Array = []
 var _current_doc: Dictionary = {}
 var _current_animations: Array = []
 
@@ -86,12 +87,17 @@ func _play_json(json_path: String) -> void:
 	var json = _load_doc(json_path) as Array
 	if json == null:
 		return
-	for i in range(len(json)):
-		_clear_previous()
-		create_animation(json[i])
+	idx = 0
+	_full_animation = json
+	create_animation(json[idx])
 
 func _on_anim_finished(_name: StringName) -> void:
-	get_tree().quit()
+	_clear_previous()
+	idx += 1
+	if idx >= len(_full_animation):
+		get_tree().quit()
+		return
+	create_animation(_full_animation[idx])
 
 func _clear_previous() -> void:
 	if anim_player != null:
