@@ -133,9 +133,9 @@ func _load_doc(path: String) -> Variant:
 	var json := JSON.new()
 	var err := json.parse(txt)
 	if err != OK:
-		push_error("Error parsing JSON: %s" % err)
+		push_error("JSON parse error line %s: %s" % [json.get_error_line(), json.get_error_message()])
 		return {}
-		
+
 	return json.data
 
 #animation constructor
@@ -220,15 +220,17 @@ func _set_state(action: Dictionary, t: float, anim: Animation) -> void:
 	var sx: float = sxy.x
 	var sy: float = sxy.y
 
+	var rotation_deg: float = _resolve_rotation(state, ent)
+
 	_visibility(state, ent, t, anim)
 	_opacity(state, ent, t, anim)
 	_flip_h(state, ent, t, anim)
 
 	var movement := str(action.movement) if action.has("movement") else ""
 	if movement == "walk":
-		_walk(action, state, ent, t, anim, sx, sy)
+		_walk(action, state, ent, t, anim, sx, sy, rotation_deg)
 	else:
-		_default_transform(action, state, ent, t, anim, px, py, sx, sy)
+		_default_transform(action, state, ent, t, anim, px, py, sx, sy, rotation_deg)
 
 
 func _named_animation(action: Dictionary, ent: String, t: float, anim: Animation) -> void:
@@ -271,6 +273,13 @@ func _resolve_scale(state: Dictionary, _ent: String) -> Vector2:
 	return Vector2(sx, sy)
 
 
+func _resolve_rotation(state: Dictionary, _ent: String) -> float:
+	var rotation_deg: float = 0.0
+	if state.has("rotation"):
+		rotation_deg = float(state.get("rotation", 0.0))
+	return rotation_deg
+
+
 func _visibility(state: Dictionary, ent: String, t: float, anim: Animation) -> void:
 	if state.has("visible") and tracks.has(ent) and tracks[ent].has("visible"):
 		anim.track_insert_key(tracks[ent]["visible"], t, bool(state.visible))
@@ -289,7 +298,7 @@ func _flip_h(state: Dictionary, ent: String, t: float, anim: Animation) -> void:
 		anim.track_insert_key(tracks[ent]["flip_h"], t, bool(state.flip_h))
 
 
-func _walk(action: Dictionary, state: Dictionary, ent: String, t: float, anim: Animation, sx: float, sy: float) -> void:
+func _walk(action: Dictionary, state: Dictionary, ent: String, t: float, anim: Animation, sx: float, sy: float, rotation_deg: float) -> void:
 	if not state.has("position"):
 		push_warning("Walk action without position for entity: %s" % ent)
 		return
@@ -322,8 +331,13 @@ func _walk(action: Dictionary, state: Dictionary, ent: String, t: float, anim: A
 		var _ease_mapw := easing_to_curve(str(state.get("easing", "linear")))
 		anim.track_set_key_transition(tracks[ent]["scale"], scw_idx, _ease_mapw)
 
+	if tracks.has(ent) and tracks[ent].has("rotation"):
+		var rotw_idx := anim.track_insert_key(tracks[ent]["rotation"], t, rotation_deg)
+		var _ease_maprw := easing_to_curve(str(state.get("easing", "linear")))
+		anim.track_set_key_transition(tracks[ent]["rotation"], rotw_idx, _ease_maprw)
 
-func _default_transform(action: Dictionary, state: Dictionary, ent: String, t: float, anim: Animation, px: float, py: float, sx: float, sy: float) -> void:
+
+func _default_transform(action: Dictionary, state: Dictionary, ent: String, t: float, anim: Animation, px: float, py: float, sx: float, sy: float, rotation_deg: float) -> void:
 	if tracks.has(ent) and tracks[ent].has("pos"):
 		var viewport := get_viewport_rect().size
 		var pos_px := Vector2(px * viewport.x, py * viewport.y)
@@ -336,6 +350,11 @@ func _default_transform(action: Dictionary, state: Dictionary, ent: String, t: f
 		var sc_idx := anim.track_insert_key(tracks[ent]["scale"], t, scale_v)
 		var ease_map2 := easing_to_curve(str(state.get("easing", action.get("easing", "linear"))))
 		anim.track_set_key_transition(tracks[ent]["scale"], sc_idx, ease_map2)
+
+	if tracks.has(ent) and tracks[ent].has("rotation"):
+		var rot_idx := anim.track_insert_key(tracks[ent]["rotation"], t, rotation_deg)
+		var ease_map3 := easing_to_curve(str(state.get("easing", action.get("easing", "linear"))))
+		anim.track_set_key_transition(tracks[ent]["rotation"], rot_idx, ease_map3)
 
 	if action.has("animation") and tracks.has(ent) and tracks[ent].has("method"):
 		var anim_name := str(action.get("animation", ""))
@@ -638,6 +657,9 @@ func _initial_to_node(node: Node, init: Dictionary) -> void:
 	if init.has("scale"):
 		_initial_scale(node, init.get("scale"))
 
+	if init.has("rotation"):
+		_initial_rotation(node, init.get("rotation"))
+
 	if init.has("opacity") and node is CanvasItem:
 		_canvasitem_opacity(node as CanvasItem, float(init.get("opacity", 1.0)))
 
@@ -684,6 +706,14 @@ func _initial_scale(node: Node, scale_v: Variant) -> void:
 
 	if node is Node2D:
 		(node as Node2D).scale = Vector2(sx, sy)
+
+
+func _initial_rotation(node: Node, rotation_v: Variant) -> void:
+	var rotation_deg := 0.0
+	rotation_deg = float(rotation_v)
+
+	if node is Node2D:
+		(node as Node2D).rotation_degrees = rotation_deg
 
 #Set designer
 func _asset(sprite: Sprite2D, entity: Dictionary) -> void:
@@ -785,6 +815,7 @@ func _tracks_for_method_entity(entity_id: String, node: Node, anim: Animation, p
 
 	var pos_track := _add_value_track(anim, "%s:position" % path)
 	var scale_track := _add_value_track(anim, "%s:scale" % path)
+	var rotation_track := _add_value_track(anim, "%s:rotation_degrees" % path)
 	var vis_track := _maybe_add_value_track(anim, can_visible, "%s:visible" % path)
 	var op_track := _maybe_add_value_track(anim, can_visible, "%s:modulate:a" % path)
 	var flip_track := _maybe_add_value_track(anim, flip_path != "", flip_path)
@@ -792,12 +823,13 @@ func _tracks_for_method_entity(entity_id: String, node: Node, anim: Animation, p
 	if node is Node2D:
 		anim.track_insert_key(pos_track, 0.0, (node as Node2D).position)
 		anim.track_insert_key(scale_track, 0.0, (node as Node2D).scale)
+		anim.track_insert_key(rotation_track, 0.0, (node as Node2D).rotation_degrees)
 	if can_visible:
 		anim.track_insert_key(vis_track, 0.0, (node as CanvasItem).visible)
 		anim.track_insert_key(op_track, 0.0, (node as CanvasItem).modulate.a)
 	_maybe_insert_flip_key(node, anim, flip_track)
 
-	var d := {"method": method_track, "pos": pos_track, "scale": scale_track}
+	var d := {"method": method_track, "pos": pos_track, "scale": scale_track, "rotation": rotation_track}
 	if can_visible:
 		d["visible"] = vis_track
 		d["opacity"] = op_track
@@ -809,21 +841,24 @@ func _tracks_for_method_entity(entity_id: String, node: Node, anim: Animation, p
 func _tracks_for_value_entity(entity_id: String, node: Node, anim: Animation, path: NodePath, can_visible: bool, flip_path: String) -> void:
 	var pos_track := _add_value_track(anim, "%s:position" % path)
 	var scale_track := _add_value_track(anim, "%s:scale" % path)
+	var rotation_track := _add_value_track(anim, "%s:rotation_degrees" % path)
 	var vis_track := _maybe_add_value_track(anim, can_visible, "%s:visible" % path)
 	var op_track := _maybe_add_value_track(anim, can_visible, "%s:modulate:a" % path)
 	var flip_track := _maybe_add_value_track(anim, flip_path != "", flip_path)
 
 	var pos0: Vector2 = (node as Node2D).position if node is Node2D else Vector2.ZERO
 	var sc0: Vector2 = (node as Node2D).scale if node is Node2D else Vector2.ONE
+	var rot0: float = (node as Node2D).rotation_degrees if node is Node2D else 0.0
 	anim.track_insert_key(pos_track, 0.0, pos0)
 	anim.track_insert_key(scale_track, 0.0, sc0)
+	anim.track_insert_key(rotation_track, 0.0, rot0)
 
 	if can_visible:
 		anim.track_insert_key(vis_track, 0.0, (node as CanvasItem).visible)
 		anim.track_insert_key(op_track, 0.0, (node as CanvasItem).modulate.a)
 	_maybe_insert_flip_key(node, anim, flip_track)
 
-	var d := {"pos": pos_track, "scale": scale_track}
+	var d := {"pos": pos_track, "scale": scale_track, "rotation": rotation_track}
 	if can_visible:
 		d["visible"] = vis_track
 		d["opacity"] = op_track
