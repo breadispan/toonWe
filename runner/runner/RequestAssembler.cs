@@ -12,8 +12,8 @@ internal class RequestAssembler
     private string StoryToScenesFilePath => Path.Join(_config.ProjectPath, "LLM_rules/story_to_scenes.md");
     private string SceneToScriptFilePath => Path.Join(_config.ProjectPath, "LLM_rules/scene_to_script.md");
     private string SchemaFilePath => Path.Join(_config.ProjectPath, "LLM_rules/schema.json");
-    private string AssetsFilePath => Path.Join(_config.ProjectPath, "LLM_rules/available_assets.md");
     private string BackgroundsFilePath => Path.Join(_config.ProjectPath, "LLM_rules/backgrounds.json");
+    private List<string> _availableAssets;
 
     public RequestAssembler(Configuration config)
     {
@@ -25,7 +25,15 @@ internal class RequestAssembler
     private string BuildSystem1Prompt()
     {
         var rules = File.ReadAllText(StoryToScenesFilePath);
-        var assets = File.ReadAllText(AssetsFilePath);
+
+        _availableAssets = GetAvailableAssets();
+
+        if (_availableAssets.Count == 0)
+        {
+            throw new Exception("No assets found in the assets directory");
+        }
+
+        var assets = string.Join("\n", _availableAssets);
         var backgrounds = File.ReadAllText(BackgroundsFilePath);
 
         return @$"{rules}
@@ -41,7 +49,6 @@ This is the assets list, use as much as you need:
     {
         var rules = File.ReadAllText(SceneToScriptFilePath);
         var schema = File.ReadAllText(SchemaFilePath);
-        var assets = File.ReadAllText(AssetsFilePath);
 
         return @$"{rules}
 
@@ -65,6 +72,27 @@ JSON schema:
         
         yield return new SystemChatMessage(developerPrompt);
         yield return new UserChatMessage(userPrompt);
+    }
+
+    private List<string> GetAvailableAssets()
+    {
+        var filesList = Directory.EnumerateFiles("../../assets", "*.png", SearchOption.AllDirectories);
+
+        var assetsList = filesList.
+            Where(path => !path.Contains("assets/backgrounds")).
+            Select(path => Path.GetFileNameWithoutExtension(path)).
+            ToList();
+
+        var assetsPath = filesList.Select(path => 
+        {
+            var fileName = Path.GetFileNameWithoutExtension(path);
+            var relativePath = Path.GetRelativePath(_config.ProjectPath, path);
+            return $"{fileName}:{relativePath}";
+        });
+
+        File.WriteAllLines(Path.Join(_config.ProjectPath, "LLM_rules/assets_path.txt"), assetsPath);
+
+        return assetsList;
     }
 
 }
