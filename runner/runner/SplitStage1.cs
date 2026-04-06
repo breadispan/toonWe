@@ -32,7 +32,10 @@ internal class SplitStage1
 
         foreach (var s in split)
         {
-            state = ChangeState(state, s);
+            var oldState = state;
+            state = ChangeState(oldState, s);
+            if (state != oldState)
+                continue;
             switch (state)
             {
                 case State.Initial:
@@ -42,13 +45,9 @@ internal class SplitStage1
                     state = State.Initial;
                     continue;
                 case State.ReadScenes:
-                    if (s.Contains("Scenes:"))
-                        break;
                     _sentences.Add(s);
                     break;
                 case State.ReadAssets:
-                    if (s.Contains("Assets:"))
-                        break;
                     _assets.Add(s);
                     break;
                 default:
