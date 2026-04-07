@@ -31,30 +31,48 @@ internal class LLMBuilder
      */
     private FullGenerationResult FullStoryLoop(string story)
     {
-        var result = _chatClient.CompleteChat(_requestAssembler.GetStory2SentencesBody(story));
-        var content = result.Value.Content;
-        if (content.Count == 0)
-            throw new Exception($"Unexpected OpenAI response format: No content");
-        var split = new SplitStage1(content);
-        var sentences = split.Sentences.ToList();
-        var assetsList = split.Assets.ToList();
-        
-        var ret = new FullGenerationResult(story, split.Title, sentences, assetsList, result.Value);
-        if (sentences.Count != assetsList.Count)
-            throw new Exception("Sentences and assets count mismatch");
+        string outputPath = Path.Combine(_config.OutputPath, "debug");
+        ChatCompletion? lastResult = null;
+        FullGenerationResult? ret = null;
+       
+       try {
+            var result = _chatClient.CompleteChat(_requestAssembler.GetStory2SentencesBody(story));
+            lastResult = result.Value;
 
-        for (int i = 0; i < sentences.Count; i++)
-        {
-            var sentence = sentences[i];
-            var assets = assetsList[i];
+            var content = result.Value.Content;
+            if (content.Count == 0)
+                throw new Exception($"Unexpected OpenAI response format: No content");
+            var split = new SplitStage1(content);
+            var sentences = split.Sentences.ToList();
+            var assetsList = split.Assets.ToList();
 
-            result = _chatClient.CompleteChat(
-                _requestAssembler.GetSentence2JsonBody(sentence, sentences, assets)
-            );
+            ret = new FullGenerationResult(story, split.Title, sentences, assetsList, result.Value);
+            if (sentences.Count != assetsList.Count)
+                throw new Exception("Sentences and assets count mismatch");
 
-            ret.Add(ParseResponse(result.Value));
+            for (int i = 0; i < sentences.Count; i++)
+            {
+                var sentence = sentences[i];
+                var assets = assetsList[i];
+
+                result = _chatClient.CompleteChat(
+                    _requestAssembler.GetSentence2JsonBody(sentence, sentences, assets)
+                );
+                lastResult = result.Value;
+                if (i == 1){
+                    throw new Exception("Error para jugar");
+                }
+
+
+                ret.Add(ParseResponse(result.Value));
+            }
+            return ret;
         }
-        return ret;
+        catch (Exception ex)
+        {
+            SaveState(outputPath, ret, lastResult, ex);
+            throw new Exception("Error in FullGenerationLoop. For more details, check the error.txt file in the output/debug/ folder");
+        }
     }
 
     private ParsedResponse ParseResponse(ChatCompletion response)
@@ -103,5 +121,34 @@ internal class LLMBuilder
         Console.WriteLine($"Generation finished. Files written to: {outputDirectory}");
 
         return Path.GetFullPath(ret);
+    }
+    
+    private void SaveState(string outputPath, FullGenerationResult? ret, ChatCompletion? current, Exception ex)
+    {
+        Directory.CreateDirectory(outputPath);
+
+        var sb = new StringBuilder();
+
+        sb.AppendLine("=== ERROR ===");
+        sb.AppendLine(ex.Message);
+        sb.AppendLine(ex.StackTrace);
+        sb.AppendLine();
+
+        sb.AppendLine("=== LAST LLM RESPONSE ===");
+        sb.AppendLine(current?.Content[0].Text ?? "null");
+        sb.AppendLine();
+
+        sb.AppendLine("=== COMPLETED RESPONSES ===");
+
+        if (ret != null)
+        {
+            foreach (var r in ret.Responses)
+            {
+                sb.AppendLine(r.Content);
+                sb.AppendLine("---");
+            }
+        }
+
+        File.WriteAllText(Path.Combine(outputPath, "error.txt"), sb.ToString());
     }
 }
