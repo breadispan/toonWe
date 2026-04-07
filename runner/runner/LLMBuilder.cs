@@ -31,11 +31,12 @@ internal class LLMBuilder
      */
     private FullGenerationResult FullStoryLoop(string story)
     {
-        string outputPath = Path.Combine(_config.OutputPath, "debug");
+        var outputPath = Path.Combine(_config.OutputPath, "debug");
         ChatCompletion? lastResult = null;
         FullGenerationResult? ret = null;
        
-       try {
+        try
+        {
             var result = _chatClient.CompleteChat(_requestAssembler.GetStory2SentencesBody(story));
             lastResult = result.Value;
 
@@ -50,19 +51,12 @@ internal class LLMBuilder
             if (sentences.Count != assetsList.Count)
                 throw new Exception("Sentences and assets count mismatch");
 
-            for (int i = 0; i < sentences.Count; i++)
+            foreach (var (sentence, assets) in sentences.Zip(assetsList))
             {
-                var sentence = sentences[i];
-                var assets = assetsList[i];
-
                 result = _chatClient.CompleteChat(
                     _requestAssembler.GetSentence2JsonBody(sentence, sentences, assets)
                 );
                 lastResult = result.Value;
-                if (i == 1){
-                    throw new Exception("Error para jugar");
-                }
-
 
                 ret.Add(ParseResponse(result.Value));
             }
