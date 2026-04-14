@@ -44,17 +44,18 @@ internal class LLMBuilder
             if (content.Count == 0)
                 throw new Exception($"Unexpected OpenAI response format: No content");
             var split = new SplitStage1(content);
-            var sentences = split.Sentences.ToList();
-            var assetsList = split.Assets.ToList();
+            var scenes = split.Scenes.ToList();
+            var assetsList = split.AssetsNames.ToList();
+            var assetsDescription = split.AssetsDescription.ToList();
 
-            ret = new FullGenerationResult(story, split.Title, sentences, assetsList, result.Value);
-            if (sentences.Count != assetsList.Count)
+            ret = new FullGenerationResult(story, split.Title, scenes, assetsList, result.Value);
+            if (scenes.Count != assetsList.Count)
                 throw new Exception("Sentences and assets count mismatch");
 
-            foreach (var (sentence, assets) in sentences.Zip(assetsList))
+            foreach (var (sentence, assets) in scenes.Zip(assetsList))
             {
                 result = _chatClient.CompleteChat(
-                    _requestAssembler.GetSentence2JsonBody(sentence, sentences, assets)
+                    _requestAssembler.GetSentence2JsonBody(sentence, scenes, assets)
                 );
                 lastResult = result.Value;
 
