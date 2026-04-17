@@ -50,7 +50,7 @@ internal class SplitStage1
         
         _assetsnames = jsonResponse["scenes"]
             ?.Children<JObject>()
-            .SelectMany(scene => scene["assets"]?.Values<string>() ?? Enumerable.Empty<string>())
+            .Select(scene => string.Join(", ", scene["assets"]?.Values<string>() ?? Enumerable.Empty<string>()))
             .ToList()!;
         
         if (_assetsnames == null)

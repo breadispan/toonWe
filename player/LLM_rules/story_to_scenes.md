@@ -22,19 +22,20 @@ Your task has four steps:
    - Make each scene self-contained enough to be understood and animated independently, while still fitting smoothly into the full story.
 
 3. Assign all assets needed for each scene.
-   - For each scene, list every asset required to represent it visually, including characters, props, and the background asset.
+   - For each scene, list every asset required to represent it visually, including characters actions, props, and the background asset.
    - Use only the asset names; do not add descriptions in this step.
-   - Backgrounds must be included in the scene asset list, but use only the existing background assets currently available.
+   - Backgrounds must be included in the scene asset list, use only the existing background assets currently available.
    - Include every asset that appears visually in the scene, even if it remains present from a previous scene.
    - Keep asset naming consistent across scenes so the same entity always uses the same asset name.
    - Do not include assets that are not visible or not needed in the scene.
    - If a scene is simple, it may use only a few assets; if it is complex, include all relevant assets required for a coherent animation.
+   - When naming assets for character use the following nomenclature: "{character}\_{action}", and you must indicate all actions and emotions needed for the scene, even if it is for the same or different characters. For example:"fox_jump", "pig_sad", "kid_walk_loop"
 
 4. Describe every asset named across all scenes.
    - For each unique asset mentioned in Step 3, provide a detailed 2D-oriented description so another LLM can generate it accurately.
-   - For characters, describe a 2D atlas layout, starting with a 2x4 frame sheet, and specify the exact frames needed for the story, including movement animations, expressions, actions, and any special poses required.
+   - For characters actions that includes loop frames, describe a 2D atlas layout, starting with a 1x4 frame sheet, detailing the action that the LLM must generate in different frames
    - For non-character assets, describe the object, prop, tree, house, or other relevant asset in enough detail to be generated correctly in 2D.
-   - Background assets doesnt need to be described, because they will not be generated
+   - Background assets doesnt need to be described, because they will not be generated, so don't mention them in this list.
    - Focus on visual features, proportions, colors, style, and any details needed for consistency across scenes.
    - Only describe assets that are actually used in the story, and ensure that all the assets named in the step 3 are described in this list
 

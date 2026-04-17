@@ -6,6 +6,8 @@ internal class Configuration
 {
     [JsonProperty(PropertyName = "api_key", Required = Required.Always)]
     public string ApiKey;
+    [JsonProperty(PropertyName = "gemini_api_key", Required = Required.Always)]
+    public string GeminiApiKey;
     [JsonProperty(PropertyName = "project_path")]
     private string? _projectPath;
     [JsonProperty(PropertyName = "output_path")]
