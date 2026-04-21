@@ -9,12 +9,14 @@ internal class Metadata
     public string Prompt;
     [JsonProperty(PropertyName = "title")]
     public string? Title;
-    [JsonProperty(PropertyName = "sentences")]
-    public List<string> Sentences;
+    [JsonProperty(PropertyName = "scenes")]
+    public List<string> Scenes;
     [JsonProperty(PropertyName = "assets")]
     public readonly List<string> Assets;
-    [JsonProperty(PropertyName = "scenes")]
-    public List<JObject> Scenes;
+    [JsonProperty(PropertyName = "assetsDescription")]
+    public readonly List<string> AssetsDescription;
+    [JsonProperty(PropertyName = "animation")]
+    public List<JObject> Animation;
     [JsonProperty(PropertyName = "usage")]
     public LlmUsageStats Usage;
 
@@ -26,9 +28,10 @@ internal class Metadata
     {
         Prompt = result.Prompt;
         Title = result.Title;
-        Sentences = result.Sentences;
+        Scenes = result.Scenes;
         Assets = result.Assets;
-        Scenes = result.Responses.Select(x => x.Animation).ToList();
+        AssetsDescription = result.AssetsDescription;
+        Animation = result.Responses.Select(x => x.Animation).ToList();
         Usage = result.Usage;
     }
 }

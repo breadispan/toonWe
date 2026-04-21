@@ -6,18 +6,20 @@ internal class FullGenerationResult
 {
     public readonly string Prompt;
     public readonly string Title;
-    public readonly List<string> Sentences;
+    public readonly List<string> Scenes;
     public readonly List<string> Assets;
+    public readonly List<string> AssetsDescription;
     private readonly List<ParsedResponse> _responses = new();
     public readonly LlmUsageStats Usage;
     public IEnumerable<ParsedResponse> Responses => _responses;
 
-    public FullGenerationResult(string prompt, string title, List<string> sentences, List<string> assets, ChatCompletion firstCompletion)
+    public FullGenerationResult(string prompt, string title, List<string> scenes, List<string> assets, ChatCompletion firstCompletion, List<string> assetsDescription)
     {
         Prompt = prompt;
         Title = title;
-        Sentences = sentences;
+        Scenes = scenes;
         Assets = assets;
+        AssetsDescription = assetsDescription;
         Usage = new LlmUsageStats(firstCompletion.Usage);
     }
 

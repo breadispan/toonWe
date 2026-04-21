@@ -14,6 +14,7 @@ internal class LLMBuilder
     private Configuration _config;
     private ChatClient _chatClient;
     private RequestAssembler _requestAssembler;
+    private int _runIndex;
 
     public LLMBuilder(Configuration config)
     {
@@ -44,17 +45,24 @@ internal class LLMBuilder
             if (content.Count == 0)
                 throw new Exception($"Unexpected OpenAI response format: No content");
             var split = new SplitStage1(content);
-            var sentences = split.Sentences.ToList();
-            var assetsList = split.Assets.ToList();
+            var scenes = split.Scenes.ToList();
+            var assetsList = split.AssetsNames.ToList();
+            var assetsDescription = split.AssetsDescription.ToList();
 
-            ret = new FullGenerationResult(story, split.Title, sentences, assetsList, result.Value);
-            if (sentences.Count != assetsList.Count)
-                throw new Exception("Sentences and assets count mismatch");
+            ret = new FullGenerationResult(story, split.Title, scenes, assetsList, result.Value, assetsDescription);
+            
+            var scenestext = string.Join(";;", scenes);
+            var assetstext = string.Join(";;", assetsList); 
+            
+            if (scenes.Count != assetsList.Count)
+                throw new Exception($"Sentences and assets count mismatch {scenestext} != {assetstext}");
 
-            foreach (var (sentence, assets) in sentences.Zip(assetsList))
+            var assetGenerator = new AssetGenerator(assetsDescription, _config);
+            assetGenerator.Generate(_runIndex);
+            foreach (var (sentence, assets) in scenes.Zip(assetsList))
             {
                 result = _chatClient.CompleteChat(
-                    _requestAssembler.GetSentence2JsonBody(sentence, sentences, assets)
+                    _requestAssembler.GetSentence2JsonBody(sentence, scenes, assets)
                 );
                 lastResult = result.Value;
 
@@ -93,18 +101,17 @@ internal class LLMBuilder
 
     public string Generate(string story)
     {
-        var result = FullStoryLoop(story);
-
         string baseDir = Path.Combine(_config.OutputPath, "runs");
         Directory.CreateDirectory(baseDir);
 
-        int runIndex = 1;
-        while (Directory.Exists(Path.Combine(baseDir, $"run_{runIndex}")))
-            runIndex++;
+        while (Directory.Exists(Path.Combine(baseDir, $"run_{_runIndex}")))
+            _runIndex++;
 
-        var outputDirectory = Path.Combine(baseDir, $"run_{runIndex}");
+        var outputDirectory = Path.Combine(baseDir, $"run_{_runIndex}");
         Directory.CreateDirectory(outputDirectory);
 
+        var result = FullStoryLoop(story);
+        
         var ret = Path.Combine(outputDirectory, "story.json");
 
         var array = new JArray(result.Responses.Select(x => x.Animation));

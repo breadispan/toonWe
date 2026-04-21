@@ -76,7 +76,7 @@ JSON schema:
 
     private List<string> GetAvailableAssets()
     {
-        var filesList = Directory.EnumerateFiles("../../assets", "*.png", SearchOption.AllDirectories);
+        var filesList = Directory.EnumerateFiles(Path.Join(_config.ProjectPath, "assets"), "*.png", SearchOption.AllDirectories);
 
         var assetsList = filesList.
             Where(path => !path.Contains("assets/backgrounds")).

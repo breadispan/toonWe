@@ -16,9 +16,10 @@ var idx := 0
 var _full_animation: Array = []
 var _current_doc: Dictionary = {}
 var _current_animations: Array = []
+var _run_idx: String
 
 #fixed paths
-const ASSETS_DIR := "res://assets/"
+#const ASSETS_DIR := "res://../runner/runner/output/assets/"
 const PROMPT_DIR := "res://scripts/llm_builder.gd"
 const Actor = preload("res://scripts/character.gd")
 
@@ -83,6 +84,13 @@ func _choose_player_mode() -> void:
 
 func _play_json(json_path: String) -> void:
 	print("Processing JSON:", json_path)
+	var asset_dir = json_path.get_base_dir()
+	var parts = asset_dir.split("/")
+
+	for p in parts:
+		if p.begins_with("run_"):
+			_run_idx = p
+			break
 	
 	var json = _load_doc(json_path) as Array
 	if json == null:
@@ -564,7 +572,7 @@ func get_atlas_path(asset: String) -> String:
 			return direct_png
 
 	# no debería ser siempre asi
-	var atlas_png := "res://assets/atlas/%s.png" % clean_asset
+	var atlas_png := "res://assets/atlas/%s.jpg" % clean_asset
 	if ResourceLoader.exists(atlas_png):
 		return atlas_png
 
@@ -622,6 +630,7 @@ func _build_frames_from_doc(_entity: Dictionary) -> SpriteFrames:
 			if tex_path == "" or not ResourceLoader.exists(tex_path):
 				push_warning("Animation frame not found: %s" % frame_name)
 				continue
+			
 			var tex := load(tex_path)
 			if tex != null:
 				frames.add_frame(anim_name, tex, 1.0)
@@ -752,12 +761,10 @@ func get_asset_path(asset: String) -> String:
 				break
 		f.close()
 
+
 	if path == "":
-		var direct_res := "res://%s" % asset
-		if ResourceLoader.exists(direct_res):
-			return direct_res
-		if ResourceLoader.exists(asset):
-			return asset
+		var project_path = ProjectSettings.globalize_path("res://")
+		path = project_path + "runs/" + _run_idx + "/assets/" + asset + ".jpg"
 
 	return path
 

@@ -1,4 +1,6 @@
 using OpenAI.Chat;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace runner;
 
@@ -9,10 +11,12 @@ internal class SplitStage1
         get;
         private set;
     }
-    private List<string> _sentences = new();
-    private List<string> _assets = new();
-    public IEnumerable<string> Sentences => _sentences;
-    public IEnumerable<string> Assets => _assets;
+    private List<string> _scenes = new();
+    private List<string> _assetsnames = new();
+    private List<string> _assetsdescription = new();
+    public IEnumerable<string> Scenes => _scenes;
+    public IEnumerable<string> AssetsNames => _assetsnames;
+    public IEnumerable<string> AssetsDescription => _assetsdescription;
     private static readonly char[] _newlines = new[] { '\n', '\r' };
 
     private enum State
@@ -28,32 +32,42 @@ internal class SplitStage1
         var split = content[0].Text
             .Split(_newlines, StringSplitOptions.RemoveEmptyEntries)
             .Select(x => x.Trim());
-        var state = State.Initial;
 
-        foreach (var s in split)
+        var jsonResponse = JsonConvert.DeserializeObject<JObject>(content[0].Text);
+        
+        Title = jsonResponse["title"]?.ToString();
+        
+        _scenes = jsonResponse["scenes"]
+            ?.Children<JObject>()
+            .Select(scene => scene["text"]?.ToString())
+            .Where(text => text != null)
+            .ToList()!;
+        
+        if (_scenes == null)
         {
-            var oldState = state;
-            state = ChangeState(oldState, s);
-            if (state != oldState)
-                continue;
-            switch (state)
-            {
-                case State.Initial:
-                    break;
-                case State.ReadTitle:
-                    Title = s;
-                    state = State.Initial;
-                    continue;
-                case State.ReadScenes:
-                    _sentences.Add(s);
-                    break;
-                case State.ReadAssets:
-                    _assets.Add(s);
-                    break;
-                default:
-                    throw new ArgumentOutOfRangeException();
-            }
+            throw new Exception($"Obtained Json does not contain any scenes\nJSON:\n{jsonResponse}");
         }
+        
+        _assetsnames = jsonResponse["scenes"]
+            ?.Children<JObject>()
+            .Select(scene => string.Join(", ", scene["assets"]?.Values<string>() ?? Enumerable.Empty<string>()))
+            .ToList()!;
+        
+        if (_assetsnames == null)
+        {
+            throw new Exception($"Obtained Json does not contain any assets in the scenes\nJSON:\n{jsonResponse}");
+        }
+        
+        _assetsdescription = jsonResponse["assets"]
+            ?.Children<JObject>()
+            .Select(asset => $"{asset["name"]}::{asset["description"]}")
+            .ToList()!;
+        
+        if (_assetsdescription == null)
+        {
+            throw new Exception($"Obtained Json does not contain any assets \nJSON:\n{jsonResponse}");
+        }
+        
     }
 
     private static State ChangeState(State state, string s)

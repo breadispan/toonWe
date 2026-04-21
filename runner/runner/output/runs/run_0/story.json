@@ -1,0 +1,481 @@
+[
+  {
+    "formatVersion": "1.0",
+    "metadata": {
+      "title": "Fox walking in forest",
+      "description": "A clever fox walks through a lush forest on a warm sunny day and notices grapevine with ripe grapes.",
+      "duration": 10,
+      "coordinateSystem": "normalized"
+    },
+    "assets": {
+      "images": [
+        "fox_idle",
+        "forest"
+      ]
+    },
+    "entities": [
+      {
+        "id": "forestBackground",
+        "type": "background",
+        "asset": "forest",
+        "initial": {
+          "position": {
+            "x": 0.5,
+            "y": 0.75
+          },
+          "scale": 1,
+          "visible": true
+        }
+      },
+      {
+        "id": "fox",
+        "type": "character",
+        "asset": "fox_idle",
+        "initial": {
+          "position": {
+            "x": 0.1,
+            "y": 0.85
+          },
+          "scale": 1,
+          "visible": true
+        }
+      }
+    ],
+    "timeline": [
+      {
+        "time": 0,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "fox",
+            "animation": "walk",
+            "state": {
+              "position": {
+                "x": 0.1,
+                "y": 0.85
+              },
+              "scale": 1,
+              "visible": true
+            }
+          },
+          {
+            "kind": "set_state",
+            "entity": "forestBackground",
+            "animation": "idle",
+            "state": {
+              "visible": true
+            }
+          }
+        ]
+      },
+      {
+        "time": 2,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "fox",
+            "animation": "idle",
+            "state": {
+              "position": {
+                "x": 0.3,
+                "y": 0.85
+              }
+            }
+          }
+        ]
+      },
+      {
+        "time": 5,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "fox",
+            "animation": "idle",
+            "state": {
+              "position": {
+                "x": 0.5,
+                "y": 0.85
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "animations": [
+      {
+        "type": "walk",
+        "frames": [
+          "fox_idle"
+        ],
+        "interval": 0.5
+      },
+      {
+        "type": "idle",
+        "frames": [
+          "fox_idle"
+        ],
+        "interval": 1
+      }
+    ]
+  },
+  {
+    "formatVersion": "1.0",
+    "metadata": {
+      "title": "Fox Jumping Attempts",
+      "description": "The fox tries to jump up to grab the grapes but cannot reach them no matter how high it leaps, making several determined jumping attempts.",
+      "duration": 10,
+      "coordinateSystem": "normalized"
+    },
+    "assets": {
+      "images": [
+        "fox_jump",
+        "forest",
+        "grapevine"
+      ]
+    },
+    "entities": [
+      {
+        "id": "forest_bg",
+        "type": "image",
+        "asset": "forest",
+        "initial": {
+          "position": {
+            "x": 0.5,
+            "y": 0.75
+          },
+          "scale": 1.5,
+          "visible": true
+        }
+      },
+      {
+        "id": "grapevine_entity",
+        "type": "image",
+        "asset": "grapevine",
+        "initial": {
+          "position": {
+            "x": 0.75,
+            "y": 0.45
+          },
+          "scale": 1.0,
+          "visible": true
+        }
+      },
+      {
+        "id": "fox",
+        "type": "image",
+        "asset": "fox_jump",
+        "initial": {
+          "position": {
+            "x": 0.5,
+            "y": 0.85
+          },
+          "scale": 1.0,
+          "visible": true
+        }
+      }
+    ],
+    "timeline": [
+      {
+        "time": 0,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "fox",
+            "animation": "idle",
+            "state": {
+              "position": {
+                "x": 0.5,
+                "y": 0.85
+              },
+              "scale": 1.0,
+              "visible": true
+            }
+          }
+        ]
+      },
+      {
+        "time": 1,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "fox",
+            "animation": "walk",
+            "state": {
+              "position": {
+                "x": 0.55,
+                "y": 0.85
+              },
+              "scale": 1.0,
+              "visible": true
+            }
+          }
+        ]
+      },
+      {
+        "time": 2.5,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "fox",
+            "animation": "walk",
+            "state": {
+              "position": {
+                "x": 0.6,
+                "y": 0.85
+              },
+              "scale": 1.0,
+              "visible": true
+            }
+          }
+        ]
+      },
+      {
+        "time": 4,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "fox",
+            "animation": "spin",
+            "state": {
+              "position": {
+                "x": 0.6,
+                "y": 0.85
+              },
+              "scale": 1.0,
+              "visible": true,
+              "rotation": 20
+            }
+          }
+        ]
+      },
+      {
+        "time": 5,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "fox",
+            "animation": "walk",
+            "state": {
+              "position": {
+                "x": 0.62,
+                "y": 0.85
+              },
+              "scale": 1.0,
+              "visible": true,
+              "rotation": 0
+            }
+          }
+        ]
+      },
+      {
+        "time": 6.5,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "fox",
+            "animation": "walk",
+            "state": {
+              "position": {
+                "x": 0.62,
+                "y": 0.85
+              },
+              "scale": 1.0,
+              "visible": true
+            }
+          }
+        ]
+      },
+      {
+        "time": 7.5,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "fox",
+            "animation": "spin",
+            "state": {
+              "position": {
+                "x": 0.62,
+                "y": 0.85
+              },
+              "scale": 1.0,
+              "visible": true,
+              "rotation": -20
+            }
+          }
+        ]
+      },
+      {
+        "time": 9,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "fox",
+            "animation": "idle",
+            "state": {
+              "position": {
+                "x": 0.6,
+                "y": 0.85
+              },
+              "scale": 1.0,
+              "visible": true,
+              "rotation": 0
+            }
+          }
+        ]
+      }
+    ],
+    "animations": [
+      {
+        "type": "walk",
+        "frames": [
+          "fox_jump"
+        ],
+        "interval": 0.3
+      },
+      {
+        "type": "idle",
+        "frames": [
+          "fox_jump"
+        ],
+        "interval": 0.5
+      },
+      {
+        "type": "spin",
+        "frames": [
+          "fox_jump"
+        ],
+        "interval": 0.2
+      }
+    ]
+  },
+  {
+    "formatVersion": "1.0",
+    "metadata": {
+      "title": "Fox Disappointed After Failed Jumps",
+      "description": "The fox sits down, looks up at the grapes with disappointment, then turns away muttering.",
+      "duration": 6.0,
+      "coordinateSystem": "normalized"
+    },
+    "assets": {
+      "images": [
+        "fox_sit_disappointed",
+        "forest",
+        "grapevine"
+      ]
+    },
+    "entities": [
+      {
+        "id": "background_forest",
+        "type": "image",
+        "asset": "forest",
+        "initial": {
+          "position": {
+            "x": 0.5,
+            "y": 0.75
+          },
+          "scale": 1.0,
+          "visible": true
+        }
+      },
+      {
+        "id": "grapevine_entity",
+        "type": "image",
+        "asset": "grapevine",
+        "initial": {
+          "position": {
+            "x": 0.8,
+            "y": 0.55
+          },
+          "scale": 1.0,
+          "visible": true
+        }
+      },
+      {
+        "id": "fox_entity",
+        "type": "image",
+        "asset": "fox_sit_disappointed",
+        "initial": {
+          "position": {
+            "x": 0.4,
+            "y": 0.85
+          },
+          "scale": 1.0,
+          "visible": true
+        }
+      }
+    ],
+    "timeline": [
+      {
+        "time": 0.0,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "fox_entity",
+            "animation": "idle",
+            "state": {
+              "visible": true,
+              "position": {
+                "x": 0.4,
+                "y": 0.85
+              },
+              "scale": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "time": 1.5,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "fox_entity",
+            "animation": "idle",
+            "state": {
+              "rotation": 15.0,
+              "opacity": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "time": 3.0,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "fox_entity",
+            "animation": "idle",
+            "state": {
+              "rotation": 0.0
+            }
+          }
+        ]
+      },
+      {
+        "time": 4.0,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "fox_entity",
+            "animation": "idle",
+            "state": {
+              "position": {
+                "x": 0.3,
+                "y": 0.85
+              },
+              "rotation": 0.0
+            }
+          }
+        ]
+      }
+    ],
+    "animations": [
+      {
+        "type": "idle",
+        "frames": [
+          "fox_sit_disappointed"
+        ],
+        "interval": 1.0
+      }
+    ]
+  }
+]
