@@ -5,37 +5,45 @@ namespace runner;
 
 internal class AssetGenerator
 {
+    private Configuration _config;
     private readonly List<string> _assetDescriptions;
     private readonly string _assetPrompt;
     private readonly Client _geminiClient;
     private const string Model = "gemini-2.5-flash-image";
 
-    public AssetGenerator(List<string> assetDescriptions, string geminiApiKey)
+    public AssetGenerator(List<string> assetDescriptions, Configuration config)
     {
         _assetDescriptions = assetDescriptions;
 
-        _assetPrompt =
-            "You are a Image LLM generator for cartoon assets, you will get a description and must generate the image";
+        _assetPrompt = System.IO.File.ReadAllText(Path.Join(config.ProjectPath, "LLM_rules/asset_generation.md"));
+        
+        _config = config;
 
-        _geminiClient = new Client(apiKey: geminiApiKey);
+        _geminiClient = new Client(apiKey: config.GeminiApiKey);
     }
     
-    public void Generate(string outputPath, int runIndex)
+    public void Generate(int runIndex)
     {
         Console.WriteLine($"Generating assets...");
+
+        string godotPath = _config.ProjectPath;
         
-        string baseDir = Path.Combine(outputPath, "runs");
+        string baseDir = Path.Combine(godotPath, "runs");
         Directory.CreateDirectory(baseDir);
 
         var assetsDirectory = Path.Combine(baseDir, $"run_{runIndex}/assets");
         Directory.CreateDirectory(assetsDirectory);
+        
+        string referenceImageFilePath = Path.Join(_config.ProjectPath, "LLM_rules/atlas_human_ref.png");
+        var referenceImageBytes =  System.IO.File.ReadAllBytes(referenceImageFilePath);
+
         
         foreach (var asset in _assetDescriptions)
         {
             // Generate image using the Imagen model
             var result = _geminiClient.Models.GenerateContentAsync(
                 model: "models/gemini-3.1-flash-image-preview",
-                contents: _assetPrompt + "\nDescription: " + asset,
+                contents: _assetPrompt + referenceImageBytes + "\nDescription: " + asset,
                 config: new GenerateContentConfig
                 {
                     ResponseModalities = ["IMAGE"],

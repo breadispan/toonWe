@@ -33,11 +33,11 @@ Your task has four steps:
 
 4. Describe every asset named across all scenes.
    - For each unique asset mentioned in Step 3, provide a detailed 2D-oriented description so another LLM can generate it accurately.
-   - For characters actions that includes loop frames, describe a 2D atlas layout, starting with a 1x4 frame sheet, detailing the action that the LLM must generate in different frames
+   - For characters actions that includes loop frames, describe a 2D atlas layout, detailing the action that the LLM must generate in different frames
    - For non-character assets, describe the object, prop, tree, house, or other relevant asset in enough detail to be generated correctly in 2D.
-   - Background assets doesnt need to be described, because they will not be generated, so don't mention them in this list.
    - Focus on visual features, proportions, colors, style, and any details needed for consistency across scenes.
    - Only describe assets that are actually used in the story, and ensure that all the assets named in the step 3 are described in this list
+   - CRITICAL: Background assets MUST NOT be described, because they will not be generated, so do not mention them in this list.
 
 Important constraints:
 

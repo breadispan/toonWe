@@ -1,83 +1,62 @@
 {
-  "prompt": "tell me the fable of the frog and the scorpion",
-  "title": "The Frog and the Scorpion",
+  "prompt": "tell me the story of the fox and the grapes",
+  "title": "The Fox and the Grapes",
   "scenes": [
-    "A scorpion stands at the edge of a river, struggling to find a way to cross. The water flows gently, and a green frog sits on a nearby rock, looking curious.",
-    "The scorpion approaches the frog and asks for a ride across the river. The frog looks hesitant and gestures to the flowing water between them.",
-    "The frog agrees cautiously and positions itself in the water, preparing to carry the scorpion on its back to the other side of the river.",
-    "Halfway across, the scorpion stings the frog. The frog cries out in pain as they both begin to sink in the water under the river's surface.",
-    "As they sink, the frog asks the scorpion why it stung him. The scorpion replies that it is in its nature, despite knowing the danger. The scene ends with the river gently flowing over them."
+    "On a warm sunny day, a clever fox walks through a lush forest. The fox strolls along a forest path, its eyes catching sight of a high grapevine laden with ripe, purple grapes hanging just out of reach.",
+    "The fox tries to jump up to grab the grapes but cannot reach them no matter how high it leaps. The fox makes several determined jumping attempts to grab the grapes from the vine, its tail swishing in effort.",
+    "After many unsuccessful jumps, the fox sits down, looks up at the grapes with a disappointed expression, then turns away, muttering that the grapes are probably sour and not worth eating."
   ],
   "assets": [
-    "scorpion_atlas_idle, frog_atlas_idle, river",
-    "scorpion_atlas_talk, frog_atlas_talk, river",
-    "frog_atlas_swim, scorpion_atlas_idle, river",
-    "scorpion_atlas_sting, frog_atlas_pain, river",
-    "scorpion_atlas_talk, frog_atlas_pain, river"
+    "fox_idle, forest",
+    "fox_jump, forest, grapevine",
+    "fox_sit_disappointed, forest, grapevine"
   ],
   "assetsDescription": [
-    "scorpion_atlas_idle::A 2D scorpion with dark brown segmented body, long pincers in front and a curved tail with a stinger poised upwards. The atlas is a 1x4 frame sheet showing the scorpion standing still with subtle leg movements for idle animation.",
-    "scorpion_atlas_talk::A 2D scorpion in a side view with its pincers slightly opening and closing, and antennae moving gently. The 1x4 frame sheet shows a talking motion with small upward tail flicks and pincer gestures.",
-    "scorpion_atlas_sting::A 2D scorpion animation with the tail sharply arched forward to sting. The 1x4 frame sheet captures the tail's swift motion from rest position to forward sting and gradual return.",
-    "frog_atlas_idle::A vibrant green frog with smooth skin and round eyes sitting on a rock. The 1x4 frame sheet shows the frog blinking and slight breathing movements while sitting still.",
-    "frog_atlas_talk::A green frog with expressive eyes and open mouth to simulate talking. The 1x4 frame sheet includes mouth opening and slight head nodding for conversational gestures.",
-    "frog_atlas_swim::A green frog swimming in water, legs moving rhythmically while body stays horizontal. The 1x4 frame sheet animates smooth swimming strokes and slight body undulations.",
-    "frog_atlas_pain::A green frog with eyes wide open and mouth agape in an expression of shock and pain. The 1x4 frame sheet captures the reaction over several frames with body recoiling slightly.",
-    "river::A wide, gently flowing river with clear blue water, some ripples on the surface, and rocky banks on either side. The river stretches across the scene horizontally, providing a natural outdoor water environment."
+    "fox_idle::A red and orange fox standing still in a neutral pose. Its fur is vibrant with a white underbelly and black legs. The fox has alert ears and bright eyes, showing awareness of its surroundings. This asset includes a single frame.",
+    "fox_jump::An animated fox leaping upwards. The 2D atlas contains 6 frames showing the fox crouching, pushing off the ground, mid-air stretch with legs extended, and preparing to land. The fur pattern is consistent with the fox_idle asset, with an energetic and focused expression.",
+    "fox_sit_disappointed::A red and orange fox sitting on its haunches with its head tilted slightly downward. The fox's eyes appear half-closed or looking up with a disappointed, resigned expression. The tail wraps around the body. This asset includes a single frame.",
+    "forest::A dense forest environment with tall green trees, leafy shrubs, and a soft dirt path running through. The scene has rich green foliage with patches of sunlight filtering through the canopy. Various leaves and a few scattered forest flowers are present, creating a natural and vibrant woodland setting.",
+    "grapevine::A tall grapevine climbing up an invisible support, with bunches of ripe, purple grapes hanging in clusters. The vine has broad green leaves with visible veins and curling tendrils. The grapes are glossy, plump, and clustered tightly, positioned visibly above and slightly beyond the fox's jump height."
   ],
   "animation": [
     {
       "formatVersion": "1.0",
       "metadata": {
-        "title": "Scorpion and Frog at River Edge",
-        "description": "A scorpion stands at the edge of a river, struggling to find a way to cross. The water flows gently, and a green frog sits on a nearby rock, looking curious.",
-        "duration": 8,
-        "coordinateSystem": "normalized2D"
+        "title": "Fox walking in forest",
+        "description": "A clever fox walks through a lush forest on a warm sunny day and notices grapevine with ripe grapes.",
+        "duration": 10,
+        "coordinateSystem": "normalized"
       },
       "assets": {
         "images": [
-          "scorpion_atlas_idle",
-          "frog_atlas_idle",
-          "river"
+          "fox_idle",
+          "forest"
         ]
       },
       "entities": [
         {
-          "id": "river",
-          "type": "image",
-          "asset": "river",
+          "id": "forestBackground",
+          "type": "background",
+          "asset": "forest",
           "initial": {
             "position": {
               "x": 0.5,
               "y": 0.75
             },
-            "scale": 1.0,
+            "scale": 1,
             "visible": true
           }
         },
         {
-          "id": "scorpion",
+          "id": "fox",
           "type": "character",
-          "asset": "scorpion_atlas_idle",
+          "asset": "fox_idle",
           "initial": {
             "position": {
-              "x": 0.3,
-              "y": 0.7
+              "x": 0.1,
+              "y": 0.85
             },
-            "scale": 0.8,
-            "visible": true
-          }
-        },
-        {
-          "id": "frog",
-          "type": "character",
-          "asset": "frog_atlas_idle",
-          "initial": {
-            "position": {
-              "x": 0.5,
-              "y": 0.65
-            },
-            "scale": 0.7,
+            "scale": 1,
             "visible": true
           }
         }
@@ -88,41 +67,55 @@
           "actions": [
             {
               "kind": "set_state",
-              "entity": "river",
-              "animation": "idle",
+              "entity": "fox",
+              "animation": "walk",
               "state": {
-                "visible": true,
                 "position": {
-                  "x": 0.5,
-                  "y": 0.75
+                  "x": 0.1,
+                  "y": 0.85
                 },
-                "scale": 1.0
+                "scale": 1,
+                "visible": true
               }
             },
             {
               "kind": "set_state",
-              "entity": "scorpion",
+              "entity": "forestBackground",
               "animation": "idle",
               "state": {
-                "visible": true,
+                "visible": true
+              }
+            }
+          ]
+        },
+        {
+          "time": 2,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "fox",
+              "animation": "idle",
+              "state": {
                 "position": {
                   "x": 0.3,
-                  "y": 0.7
-                },
-                "scale": 0.8
+                  "y": 0.85
+                }
               }
-            },
+            }
+          ]
+        },
+        {
+          "time": 5,
+          "actions": [
             {
               "kind": "set_state",
-              "entity": "frog",
+              "entity": "fox",
               "animation": "idle",
               "state": {
-                "visible": true,
                 "position": {
                   "x": 0.5,
-                  "y": 0.65
-                },
-                "scale": 0.7
+                  "y": 0.85
+                }
               }
             }
           ]
@@ -130,66 +123,301 @@
       ],
       "animations": [
         {
-          "type": "idle",
+          "type": "walk",
           "frames": [
-            "frame1",
-            "frame2",
-            "frame3"
+            "fox_idle"
           ],
           "interval": 0.5
+        },
+        {
+          "type": "idle",
+          "frames": [
+            "fox_idle"
+          ],
+          "interval": 1
         }
       ]
     },
     {
       "formatVersion": "1.0",
       "metadata": {
-        "title": "Scorpion and Frog Interaction",
-        "description": "The scorpion approaches the frog and asks for a ride across the river. The frog looks hesitant and gestures to the flowing water between them.",
-        "duration": 8.0,
+        "title": "Fox Jumping Attempts",
+        "description": "The fox tries to jump up to grab the grapes but cannot reach them no matter how high it leaps, making several determined jumping attempts.",
+        "duration": 10,
         "coordinateSystem": "normalized"
       },
       "assets": {
         "images": [
-          "scorpion_atlas_talk",
-          "frog_atlas_talk",
-          "river"
+          "fox_jump",
+          "forest",
+          "grapevine"
         ]
       },
       "entities": [
         {
-          "id": "river",
-          "type": "object",
-          "asset": "river",
+          "id": "forest_bg",
+          "type": "image",
+          "asset": "forest",
           "initial": {
             "position": {
               "x": 0.5,
-              "y": 0.6
-            },
-            "scale": 1.0,
-            "visible": true
-          }
-        },
-        {
-          "id": "scorpion",
-          "type": "character",
-          "asset": "scorpion_atlas_talk",
-          "initial": {
-            "position": {
-              "x": 0.1,
-              "y": 0.8
-            },
-            "scale": 1.0,
-            "visible": true
-          }
-        },
-        {
-          "id": "frog",
-          "type": "character",
-          "asset": "frog_atlas_talk",
-          "initial": {
-            "position": {
-              "x": 0.6,
               "y": 0.75
+            },
+            "scale": 1.5,
+            "visible": true
+          }
+        },
+        {
+          "id": "grapevine_entity",
+          "type": "image",
+          "asset": "grapevine",
+          "initial": {
+            "position": {
+              "x": 0.75,
+              "y": 0.45
+            },
+            "scale": 1.0,
+            "visible": true
+          }
+        },
+        {
+          "id": "fox",
+          "type": "image",
+          "asset": "fox_jump",
+          "initial": {
+            "position": {
+              "x": 0.5,
+              "y": 0.85
+            },
+            "scale": 1.0,
+            "visible": true
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "time": 0,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "fox",
+              "animation": "idle",
+              "state": {
+                "position": {
+                  "x": 0.5,
+                  "y": 0.85
+                },
+                "scale": 1.0,
+                "visible": true
+              }
+            }
+          ]
+        },
+        {
+          "time": 1,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "fox",
+              "animation": "walk",
+              "state": {
+                "position": {
+                  "x": 0.55,
+                  "y": 0.85
+                },
+                "scale": 1.0,
+                "visible": true
+              }
+            }
+          ]
+        },
+        {
+          "time": 2.5,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "fox",
+              "animation": "walk",
+              "state": {
+                "position": {
+                  "x": 0.6,
+                  "y": 0.85
+                },
+                "scale": 1.0,
+                "visible": true
+              }
+            }
+          ]
+        },
+        {
+          "time": 4,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "fox",
+              "animation": "spin",
+              "state": {
+                "position": {
+                  "x": 0.6,
+                  "y": 0.85
+                },
+                "scale": 1.0,
+                "visible": true,
+                "rotation": 20
+              }
+            }
+          ]
+        },
+        {
+          "time": 5,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "fox",
+              "animation": "walk",
+              "state": {
+                "position": {
+                  "x": 0.62,
+                  "y": 0.85
+                },
+                "scale": 1.0,
+                "visible": true,
+                "rotation": 0
+              }
+            }
+          ]
+        },
+        {
+          "time": 6.5,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "fox",
+              "animation": "walk",
+              "state": {
+                "position": {
+                  "x": 0.62,
+                  "y": 0.85
+                },
+                "scale": 1.0,
+                "visible": true
+              }
+            }
+          ]
+        },
+        {
+          "time": 7.5,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "fox",
+              "animation": "spin",
+              "state": {
+                "position": {
+                  "x": 0.62,
+                  "y": 0.85
+                },
+                "scale": 1.0,
+                "visible": true,
+                "rotation": -20
+              }
+            }
+          ]
+        },
+        {
+          "time": 9,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "fox",
+              "animation": "idle",
+              "state": {
+                "position": {
+                  "x": 0.6,
+                  "y": 0.85
+                },
+                "scale": 1.0,
+                "visible": true,
+                "rotation": 0
+              }
+            }
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "type": "walk",
+          "frames": [
+            "fox_jump"
+          ],
+          "interval": 0.3
+        },
+        {
+          "type": "idle",
+          "frames": [
+            "fox_jump"
+          ],
+          "interval": 0.5
+        },
+        {
+          "type": "spin",
+          "frames": [
+            "fox_jump"
+          ],
+          "interval": 0.2
+        }
+      ]
+    },
+    {
+      "formatVersion": "1.0",
+      "metadata": {
+        "title": "Fox Disappointed After Failed Jumps",
+        "description": "The fox sits down, looks up at the grapes with disappointment, then turns away muttering.",
+        "duration": 6.0,
+        "coordinateSystem": "normalized"
+      },
+      "assets": {
+        "images": [
+          "fox_sit_disappointed",
+          "forest",
+          "grapevine"
+        ]
+      },
+      "entities": [
+        {
+          "id": "background_forest",
+          "type": "image",
+          "asset": "forest",
+          "initial": {
+            "position": {
+              "x": 0.5,
+              "y": 0.75
+            },
+            "scale": 1.0,
+            "visible": true
+          }
+        },
+        {
+          "id": "grapevine_entity",
+          "type": "image",
+          "asset": "grapevine",
+          "initial": {
+            "position": {
+              "x": 0.8,
+              "y": 0.55
+            },
+            "scale": 1.0,
+            "visible": true
+          }
+        },
+        {
+          "id": "fox_entity",
+          "type": "image",
+          "asset": "fox_sit_disappointed",
+          "initial": {
+            "position": {
+              "x": 0.4,
+              "y": 0.85
             },
             "scale": 1.0,
             "visible": true
@@ -202,40 +430,14 @@
           "actions": [
             {
               "kind": "set_state",
-              "entity": "scorpion",
-              "animation": "walk",
-              "state": {
-                "position": {
-                  "x": 0.1,
-                  "y": 0.8
-                },
-                "visible": true,
-                "scale": 1.0
-              }
-            },
-            {
-              "kind": "set_state",
-              "entity": "frog",
+              "entity": "fox_entity",
               "animation": "idle",
               "state": {
-                "position": {
-                  "x": 0.6,
-                  "y": 0.75
-                },
                 "visible": true,
-                "scale": 1.0
-              }
-            },
-            {
-              "kind": "set_state",
-              "entity": "river",
-              "animation": "idle",
-              "state": {
                 "position": {
-                  "x": 0.5,
-                  "y": 0.6
+                  "x": 0.4,
+                  "y": 0.85
                 },
-                "visible": true,
                 "scale": 1.0
               }
             }
@@ -246,455 +448,41 @@
           "actions": [
             {
               "kind": "set_state",
-              "entity": "scorpion",
-              "animation": "walk",
+              "entity": "fox_entity",
+              "animation": "idle",
               "state": {
-                "position": {
-                  "x": 0.45,
-                  "y": 0.8
-                },
-                "visible": true,
-                "scale": 1.0,
-                "easing": "easeInOut"
+                "rotation": 15.0,
+                "opacity": 1.0
               }
             }
           ]
         },
         {
-          "time": 3.5,
+          "time": 3.0,
           "actions": [
             {
               "kind": "set_state",
-              "entity": "scorpion",
+              "entity": "fox_entity",
               "animation": "idle",
               "state": {
-                "position": {
-                  "x": 0.55,
-                  "y": 0.8
-                },
-                "visible": true,
-                "scale": 1.0
-              }
-            },
-            {
-              "kind": "set_state",
-              "entity": "frog",
-              "animation": "talk",
-              "state": {
-                "position": {
-                  "x": 0.6,
-                  "y": 0.75
-                },
-                "visible": true,
-                "scale": 1.0
+                "rotation": 0.0
               }
             }
           ]
         },
         {
-          "time": 5.0,
+          "time": 4.0,
           "actions": [
             {
               "kind": "set_state",
-              "entity": "frog",
+              "entity": "fox_entity",
               "animation": "idle",
               "state": {
                 "position": {
-                  "x": 0.6,
-                  "y": 0.75
-                },
-                "visible": true,
-                "scale": 1.0
-              }
-            }
-          ]
-        }
-      ],
-      "animations": [
-        {
-          "type": "walk",
-          "frames": [
-            "walk_1",
-            "walk_2",
-            "walk_3",
-            "walk_4"
-          ],
-          "interval": 0.2
-        },
-        {
-          "type": "idle",
-          "frames": [
-            "idle_1",
-            "idle_2"
-          ],
-          "interval": 0.5
-        },
-        {
-          "type": "talk",
-          "frames": [
-            "talk_1",
-            "talk_2",
-            "talk_3",
-            "talk_4"
-          ],
-          "interval": 0.3
-        }
-      ]
-    },
-    {
-      "formatVersion": "1.0",
-      "metadata": {
-        "title": "Frog preps to carry Scorpion across river",
-        "duration": 8,
-        "coordinateSystem": "normalized"
-      },
-      "assets": {
-        "images": [
-          "frog_atlas_swim",
-          "scorpion_atlas_idle",
-          "river"
-        ]
-      },
-      "entities": [
-        {
-          "id": "frog",
-          "type": "sprite",
-          "asset": "frog_atlas_swim",
-          "initial": {
-            "position": {
-              "x": 0.4,
-              "y": 0.35
-            },
-            "scale": 0.5,
-            "visible": true
-          }
-        },
-        {
-          "id": "scorpion",
-          "type": "sprite",
-          "asset": "scorpion_atlas_idle",
-          "initial": {
-            "position": {
-              "x": 0.5,
-              "y": 0.6
-            },
-            "scale": 0.6,
-            "visible": true
-          }
-        },
-        {
-          "id": "river",
-          "type": "sprite",
-          "asset": "river",
-          "initial": {
-            "position": {
-              "x": 0.5,
-              "y": 0.5
-            },
-            "scale": 1.0,
-            "visible": true
-          }
-        }
-      ],
-      "timeline": [
-        {
-          "time": 0,
-          "actions": [
-            {
-              "kind": "set_state",
-              "entity": "frog",
-              "animation": "idle",
-              "state": {
-                "position": {
-                  "x": 0.4,
-                  "y": 0.35
-                },
-                "scale": 0.5,
-                "visible": true
-              }
-            },
-            {
-              "kind": "set_state",
-              "entity": "scorpion",
-              "animation": "idle",
-              "state": {
-                "position": {
-                  "x": 0.5,
-                  "y": 0.6
-                },
-                "scale": 0.6,
-                "visible": true
-              }
-            },
-            {
-              "kind": "set_state",
-              "entity": "river",
-              "animation": "idle",
-              "state": {
-                "position": {
-                  "x": 0.5,
-                  "y": 0.5
-                },
-                "scale": 1.0,
-                "visible": true
-              }
-            }
-          ]
-        },
-        {
-          "time": 1,
-          "actions": [
-            {
-              "kind": "set_state",
-              "entity": "frog",
-              "animation": "walk",
-              "duration": 5.0,
-              "state": {
-                "position": {
-                  "x": 0.45,
-                  "y": 0.4
-                },
-                "scale": 0.5,
-                "visible": true,
-                "easing": "easeInOut"
-              }
-            }
-          ]
-        },
-        {
-          "time": 6,
-          "actions": [
-            {
-              "kind": "set_state",
-              "entity": "frog",
-              "animation": "idle",
-              "state": {
-                "position": {
-                  "x": 0.45,
-                  "y": 0.4
-                },
-                "scale": 0.5,
-                "visible": true
-              }
-            }
-          ]
-        }
-      ],
-      "animations": [
-        {
-          "type": "walk",
-          "frames": [
-            "frog_walk1",
-            "frog_walk2",
-            "frog_walk3"
-          ],
-          "interval": 0.3
-        },
-        {
-          "type": "idle",
-          "frames": [
-            "frog_idle1",
-            "frog_idle2"
-          ],
-          "interval": 0.5
-        }
-      ]
-    },
-    {
-      "formatVersion": "1.0",
-      "metadata": {
-        "title": "Scorpion stings frog and they sink",
-        "duration": 6,
-        "coordinateSystem": "normalized"
-      },
-      "assets": {
-        "images": [
-          "scorpion_atlas_sting",
-          "frog_atlas_pain",
-          "river"
-        ]
-      },
-      "entities": [
-        {
-          "id": "river",
-          "type": "environment",
-          "asset": "river",
-          "initial": {
-            "position": {
-              "x": 0.0,
-              "y": 0.6
-            },
-            "scale": 1.0,
-            "visible": true
-          }
-        },
-        {
-          "id": "scorpion",
-          "type": "character",
-          "asset": "scorpion_atlas_sting",
-          "initial": {
-            "position": {
-              "x": 0.5,
-              "y": 0.75
-            },
-            "scale": 1.0,
-            "visible": true
-          }
-        },
-        {
-          "id": "frog",
-          "type": "character",
-          "asset": "frog_atlas_pain",
-          "initial": {
-            "position": {
-              "x": 0.52,
-              "y": 0.8
-            },
-            "scale": 1.0,
-            "visible": true
-          }
-        }
-      ],
-      "timeline": [
-        {
-          "time": 0,
-          "actions": [
-            {
-              "kind": "set_state",
-              "entity": "scorpion",
-              "animation": "spin",
-              "state": {
-                "position": {
-                  "x": 0.5,
-                  "y": 0.75
-                }
-              }
-            },
-            {
-              "kind": "set_state",
-              "entity": "frog",
-              "animation": "idle",
-              "state": {
-                "position": {
-                  "x": 0.52,
-                  "y": 0.8
-                }
-              }
-            }
-          ]
-        },
-        {
-          "time": 1,
-          "actions": [
-            {
-              "kind": "set_state",
-              "entity": "scorpion",
-              "animation": "sting",
-              "state": {
-                "position": {
-                  "x": 0.5,
-                  "y": 0.75
-                }
-              }
-            },
-            {
-              "kind": "set_state",
-              "entity": "frog",
-              "animation": "pain",
-              "state": {
-                "position": {
-                  "x": 0.52,
-                  "y": 0.8
-                }
-              }
-            }
-          ]
-        },
-        {
-          "time": 2,
-          "actions": [
-            {
-              "kind": "set_state",
-              "entity": "scorpion",
-              "animation": "idle",
-              "state": {
-                "position": {
-                  "x": 0.51,
-                  "y": 0.82
-                },
-                "opacity": 0.7
-              }
-            },
-            {
-              "kind": "set_state",
-              "entity": "frog",
-              "animation": "pain",
-              "state": {
-                "position": {
-                  "x": 0.53,
+                  "x": 0.3,
                   "y": 0.85
                 },
-                "opacity": 0.7
-              }
-            }
-          ]
-        },
-        {
-          "time": 3.5,
-          "actions": [
-            {
-              "kind": "set_state",
-              "entity": "scorpion",
-              "animation": "idle",
-              "state": {
-                "position": {
-                  "x": 0.52,
-                  "y": 0.88
-                },
-                "opacity": 0.4
-              }
-            },
-            {
-              "kind": "set_state",
-              "entity": "frog",
-              "animation": "pain",
-              "state": {
-                "position": {
-                  "x": 0.54,
-                  "y": 0.91
-                },
-                "opacity": 0.4
-              }
-            }
-          ]
-        },
-        {
-          "time": 5,
-          "actions": [
-            {
-              "kind": "set_state",
-              "entity": "scorpion",
-              "animation": "idle",
-              "state": {
-                "position": {
-                  "x": 0.53,
-                  "y": 0.94
-                },
-                "opacity": 0.1,
-                "visible": false
-              }
-            },
-            {
-              "kind": "set_state",
-              "entity": "frog",
-              "animation": "pain",
-              "state": {
-                "position": {
-                  "x": 0.55,
-                  "y": 0.97
-                },
-                "opacity": 0.1,
-                "visible": false
+                "rotation": 0.0
               }
             }
           ]
@@ -702,314 +490,18 @@
       ],
       "animations": [
         {
-          "type": "spin",
-          "frames": [
-            "scorpion_atlas_sting_1",
-            "scorpion_atlas_sting_2",
-            "scorpion_atlas_sting_3"
-          ],
-          "interval": 0.5
-        },
-        {
-          "type": "sting",
-          "frames": [
-            "scorpion_atlas_sting_4",
-            "scorpion_atlas_sting_5"
-          ],
-          "interval": 0.5
-        },
-        {
-          "type": "pain",
-          "frames": [
-            "frog_atlas_pain_1",
-            "frog_atlas_pain_2"
-          ],
-          "interval": 0.5
-        },
-        {
           "type": "idle",
           "frames": [
-            "scorpion_atlas_sting_1"
+            "fox_sit_disappointed"
           ],
-          "interval": 1
-        }
-      ]
-    },
-    {
-      "formatVersion": "1.0",
-      "metadata": {
-        "title": "Scorpion and Frog - Final Scene",
-        "description": "The frog asks the scorpion why it stung him as they sink, the scorpion replies it is in its nature. The river flows gently over them.",
-        "duration": 7,
-        "coordinateSystem": "normalized"
-      },
-      "assets": {
-        "images": [
-          "scorpion_atlas_talk",
-          "frog_atlas_pain",
-          "river"
-        ]
-      },
-      "entities": [
-        {
-          "id": "river",
-          "type": "image",
-          "asset": "river",
-          "initial": {
-            "position": {
-              "x": 0,
-              "y": 0.55
-            },
-            "scale": 1,
-            "visible": true
-          }
-        },
-        {
-          "id": "frog",
-          "type": "sprite",
-          "asset": "frog_atlas_pain",
-          "initial": {
-            "position": {
-              "x": 0.5,
-              "y": 0.75
-            },
-            "scale": 0.9,
-            "visible": true
-          }
-        },
-        {
-          "id": "scorpion",
-          "type": "sprite",
-          "asset": "scorpion_atlas_talk",
-          "initial": {
-            "position": {
-              "x": 0.54,
-              "y": 0.7
-            },
-            "scale": 0.8,
-            "visible": true
-          }
-        }
-      ],
-      "timeline": [
-        {
-          "time": 0,
-          "actions": [
-            {
-              "kind": "set_state",
-              "entity": "frog",
-              "animation": "idle",
-              "state": {
-                "visible": true,
-                "position": {
-                  "x": 0.5,
-                  "y": 0.75
-                },
-                "scale": 0.9,
-                "opacity": 1
-              }
-            },
-            {
-              "kind": "set_state",
-              "entity": "scorpion",
-              "animation": "talk",
-              "state": {
-                "visible": true,
-                "position": {
-                  "x": 0.54,
-                  "y": 0.7
-                },
-                "scale": 0.8,
-                "opacity": 1
-              }
-            },
-            {
-              "kind": "set_state",
-              "entity": "river",
-              "animation": "idle",
-              "state": {
-                "visible": true,
-                "position": {
-                  "x": 0,
-                  "y": 0.55
-                },
-                "scale": 1,
-                "opacity": 1
-              }
-            }
-          ]
-        },
-        {
-          "time": 1,
-          "actions": [
-            {
-              "kind": "set_state",
-              "entity": "frog",
-              "animation": "pain",
-              "state": {
-                "visible": true,
-                "position": {
-                  "x": 0.5,
-                  "y": 0.78
-                },
-                "scale": 0.9,
-                "opacity": 0.8,
-                "easing": "linear"
-              }
-            },
-            {
-              "kind": "set_state",
-              "entity": "scorpion",
-              "animation": "talk",
-              "state": {
-                "visible": true,
-                "position": {
-                  "x": 0.54,
-                  "y": 0.73
-                },
-                "scale": 0.8,
-                "opacity": 0.8,
-                "easing": "linear"
-              }
-            }
-          ]
-        },
-        {
-          "time": 3,
-          "actions": [
-            {
-              "kind": "set_state",
-              "entity": "frog",
-              "animation": "pain",
-              "state": {
-                "visible": true,
-                "position": {
-                  "x": 0.52,
-                  "y": 0.81
-                },
-                "scale": 0.9,
-                "opacity": 0.5,
-                "easing": "linear"
-              }
-            },
-            {
-              "kind": "set_state",
-              "entity": "scorpion",
-              "animation": "talk",
-              "state": {
-                "visible": true,
-                "position": {
-                  "x": 0.56,
-                  "y": 0.76
-                },
-                "scale": 0.8,
-                "opacity": 0.5,
-                "easing": "linear"
-              }
-            }
-          ]
-        },
-        {
-          "time": 5,
-          "actions": [
-            {
-              "kind": "set_state",
-              "entity": "frog",
-              "animation": "pain",
-              "state": {
-                "visible": true,
-                "position": {
-                  "x": 0.54,
-                  "y": 0.83
-                },
-                "scale": 0.9,
-                "opacity": 0.3,
-                "easing": "linear"
-              }
-            },
-            {
-              "kind": "set_state",
-              "entity": "scorpion",
-              "animation": "talk",
-              "state": {
-                "visible": true,
-                "position": {
-                  "x": 0.58,
-                  "y": 0.78
-                },
-                "scale": 0.8,
-                "opacity": 0.3,
-                "easing": "linear"
-              }
-            }
-          ]
-        },
-        {
-          "time": 6.5,
-          "actions": [
-            {
-              "kind": "set_state",
-              "entity": "frog",
-              "animation": "pain",
-              "state": {
-                "visible": false,
-                "opacity": 0,
-                "position": {
-                  "x": 0.54,
-                  "y": 0.85
-                },
-                "scale": 0.9
-              }
-            },
-            {
-              "kind": "set_state",
-              "entity": "scorpion",
-              "animation": "talk",
-              "state": {
-                "visible": false,
-                "opacity": 0,
-                "position": {
-                  "x": 0.58,
-                  "y": 0.8
-                },
-                "scale": 0.8
-              }
-            }
-          ]
-        }
-      ],
-      "animations": [
-        {
-          "type": "talk",
-          "frames": [
-            "scorpion_atlas_talk_1",
-            "scorpion_atlas_talk_2",
-            "scorpion_atlas_talk_3"
-          ],
-          "interval": 0.4
-        },
-        {
-          "type": "pain",
-          "frames": [
-            "frog_atlas_pain_1",
-            "frog_atlas_pain_2",
-            "frog_atlas_pain_3"
-          ],
-          "interval": 0.4
-        },
-        {
-          "type": "idle",
-          "frames": [
-            "river"
-          ],
-          "interval": 1
+          "interval": 1.0
         }
       ]
     }
   ],
   "usage": {
-    "input_token_count": 17842,
-    "output_token_count": 5985,
-    "total_token_count": 23827
+    "input_token_count": 13349,
+    "output_token_count": 2982,
+    "total_token_count": 16331
   }
 }

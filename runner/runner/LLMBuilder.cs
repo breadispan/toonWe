@@ -57,8 +57,8 @@ internal class LLMBuilder
             if (scenes.Count != assetsList.Count)
                 throw new Exception($"Sentences and assets count mismatch {scenestext} != {assetstext}");
 
-            var assetGenerator = new AssetGenerator(assetsDescription, _config.GeminiApiKey);
-            assetGenerator.Generate(_config.OutputPath, _runIndex);
+            var assetGenerator = new AssetGenerator(assetsDescription, _config);
+            assetGenerator.Generate(_runIndex);
             foreach (var (sentence, assets) in scenes.Zip(assetsList))
             {
                 result = _chatClient.CompleteChat(
