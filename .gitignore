@@ -10,3 +10,9 @@ bin
 launchSettings.json
 config.json
 .idea/
+
+/tmp/
+/player/local/
+/player/scratch/
+/player/tmp/
+

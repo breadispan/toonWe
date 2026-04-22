@@ -1,5 +1,5 @@
 extends Node2D
-
+# Declarar todos los tiposTODOS
 @onready var anim_player := $AnimationPlayer
 
 var tracks := {}
@@ -16,10 +16,9 @@ var idx := 0
 var _full_animation: Array = []
 var _current_doc: Dictionary = {}
 var _current_animations: Array = []
-var _run_idx: String
 
 #fixed paths
-#const ASSETS_DIR := "res://../runner/runner/output/assets/"
+const ASSETS_DIR := "res://assets/"
 const PROMPT_DIR := "res://scripts/llm_builder.gd"
 const Actor = preload("res://scripts/character.gd")
 
@@ -84,13 +83,6 @@ func _choose_player_mode() -> void:
 
 func _play_json(json_path: String) -> void:
 	print("Processing JSON:", json_path)
-	var asset_dir = json_path.get_base_dir()
-	var parts = asset_dir.split("/")
-
-	for p in parts:
-		if p.begins_with("run_"):
-			_run_idx = p
-			break
 	
 	var json = _load_doc(json_path) as Array
 	if json == null:
@@ -217,8 +209,18 @@ func create_animation(doc: Dictionary) -> void:
 func _set_state(action: Dictionary, t: float, anim: Animation) -> void:
 	var state: Dictionary = action.state if action.has("state") else {}
 	var ent := str(action.entity)
+	var background_meta_key := "is_fixed_background"
+	var node := get_node_or_null(ent)
+	var is_background := _is_fixed_background_node(node, background_meta_key)
 
 	_named_animation(action, ent, t, anim)
+
+	_visibility(state, ent, t, anim)
+	_opacity(state, ent, t, anim)
+	_flip_h(state, ent, t, anim)
+
+	if is_background:
+		return
 
 	var pxpy := _resolve_position_norm(state)
 	var px: float = pxpy.x
@@ -229,10 +231,6 @@ func _set_state(action: Dictionary, t: float, anim: Animation) -> void:
 	var sy: float = sxy.y
 
 	var rotation_deg: float = _resolve_rotation(state, ent)
-
-	_visibility(state, ent, t, anim)
-	_opacity(state, ent, t, anim)
-	_flip_h(state, ent, t, anim)
 
 	var movement := str(action.movement) if action.has("movement") else ""
 	if movement == "walk":
@@ -279,8 +277,6 @@ func _resolve_scale(state: Dictionary, _ent: String) -> Vector2:
 		if sd.has("y"):
 			sy = float(sd["y"])
 	return Vector2(sx, sy)
-
-
 func _resolve_rotation(state: Dictionary, _ent: String) -> float:
 	var rotation_deg: float = 0.0
 	if state.has("rotation"):
@@ -418,6 +414,8 @@ func _instantiate_entity_node(entity: Dictionary) -> void:
 
 	var init: Dictionary = entity.get("initial", {}) as Dictionary
 	var is_background := str(entity.get("type", "")) == "background"
+	var background_meta_key := "is_fixed_background"
+	var background_z_index := -100
 
 	# No reutilizar nodos entre clips.
 	# Si quedó alguno con el mismo nombre, lo eliminamos antes de crear el nuevo.
@@ -429,25 +427,30 @@ func _instantiate_entity_node(entity: Dictionary) -> void:
 	var runtime_entity := _build_runtime_entity(entity)
 	if runtime_entity != null:
 		runtime_entity.name = eid
+		runtime_entity.set_meta(background_meta_key, is_background)
 		add_child(runtime_entity)
-		_initial_to_node(runtime_entity, init)
+		_initial_to_node(runtime_entity, init, is_background)
 		if runtime_entity is CanvasItem:
-			(runtime_entity as CanvasItem).z_index = -100 if is_background else 0
+			(runtime_entity as CanvasItem).z_index = background_z_index if is_background else 0
+		if is_background:
+			_apply_fixed_background_layout(runtime_entity)
 		spawned.append(runtime_entity)
 		return
 
 	var sprite := Sprite2D.new()
 	sprite.name = eid
+	sprite.set_meta(background_meta_key, is_background)
 	_asset(sprite, entity)
-	_init_sprite(sprite, init, is_background)
+	_init_sprite(sprite, init, is_background, background_z_index)
 
 #animation by sprites support
-func _init_sprite(sprite: Sprite2D, init: Dictionary, is_background: bool) -> void:
+func _init_sprite(sprite: Sprite2D, init: Dictionary, is_background: bool, background_z_index: int) -> void:
 	add_child(sprite)
-	_initial_to_node(sprite, init)
-	sprite.z_index = -100 if is_background else 0
+	_initial_to_node(sprite, init, is_background)
+	sprite.z_index = background_z_index if is_background else 0
+	if is_background:
+		_apply_fixed_background_layout(sprite)
 	spawned.append(sprite)
-
 #<-- this _@Ï 
 func _build_runtime_entity(entity: Dictionary) -> Node:
 	var script_dict: Dictionary = entity.get("script", {}) as Dictionary
@@ -572,7 +575,7 @@ func get_atlas_path(asset: String) -> String:
 			return direct_png
 
 	# no debería ser siempre asi
-	var atlas_png := "res://assets/atlas/%s.jpg" % clean_asset
+	var atlas_png := "res://assets/atlas/%s.png" % clean_asset
 	if ResourceLoader.exists(atlas_png):
 		return atlas_png
 
@@ -630,7 +633,6 @@ func _build_frames_from_doc(_entity: Dictionary) -> SpriteFrames:
 			if tex_path == "" or not ResourceLoader.exists(tex_path):
 				push_warning("Animation frame not found: %s" % frame_name)
 				continue
-			
 			var tex := load(tex_path)
 			if tex != null:
 				frames.add_frame(anim_name, tex, 1.0)
@@ -654,19 +656,17 @@ func _resolve_initial_animation_name(entity: Dictionary, frames: SpriteFrames) -
 
 	var names := frames.get_animation_names()
 	return str(names[0]) if names.size() > 0 else "walk"
-
-
-func _initial_to_node(node: Node, init: Dictionary) -> void:
+func _initial_to_node(node: Node, init: Dictionary, is_background: bool = false) -> void:
 	if node is CanvasItem:
 		(node as CanvasItem).visible = bool(init.get("visible", true))
 
-	if init.has("position"):
+	if not is_background and init.has("position"):
 		_initial_position(node, init.get("position"))
 
-	if init.has("scale"):
+	if not is_background and init.has("scale"):
 		_initial_scale(node, init.get("scale"))
 
-	if init.has("rotation"):
+	if not is_background and init.has("rotation"):
 		_initial_rotation(node, init.get("rotation"))
 
 	if init.has("opacity") and node is CanvasItem:
@@ -674,6 +674,9 @@ func _initial_to_node(node: Node, init: Dictionary) -> void:
 
 	if init.has("flip_h"):
 		_flip_h_to_node(node, bool(init.get("flip_h", false)))
+
+	if is_background:
+		_apply_fixed_background_layout(node)
 
 
 func _initial_position(node: Node, pos_v: Variant) -> void:
@@ -761,10 +764,12 @@ func get_asset_path(asset: String) -> String:
 				break
 		f.close()
 
-
 	if path == "":
-		var project_path = ProjectSettings.globalize_path("res://")
-		path = project_path + "runs/" + _run_idx + "/assets/" + asset + ".jpg"
+		var direct_res := "res://%s" % asset
+		if ResourceLoader.exists(direct_res):
+			return direct_res
+		if ResourceLoader.exists(asset):
+			return asset
 
 	return path
 
@@ -785,6 +790,43 @@ func _maybe_send_to_back(node: Node, entity: Dictionary) -> void:
 		move_child(node, 0)
 
 
+func _is_fixed_background_node(node: Node, background_meta_key: String) -> bool:
+	return node != null and node.has_meta(background_meta_key) and bool(node.get_meta(background_meta_key))
+
+
+func _apply_fixed_background_layout(node: Node) -> void:
+	if not (node is Node2D):
+		return
+
+	var n := node as Node2D
+	var viewport := get_viewport_rect().size
+	n.position = viewport * 0.5
+	n.rotation_degrees = 0.0
+
+	var tex: Texture2D = null
+
+	if n is Sprite2D:
+		tex = (n as Sprite2D).texture
+	else:
+		var animated := node.get_node_or_null("AnimatedSprite2D")
+		if animated != null and animated is AnimatedSprite2D:
+			var aspr := animated as AnimatedSprite2D
+			if aspr.sprite_frames != null:
+				var anim_name := aspr.animation
+				if anim_name != "" and aspr.sprite_frames.has_animation(anim_name) and aspr.sprite_frames.get_frame_count(anim_name) > 0:
+					tex = aspr.sprite_frames.get_frame_texture(anim_name, 0)
+				elif aspr.sprite_frames.has_animation("idle") and aspr.sprite_frames.get_frame_count("idle") > 0:
+					tex = aspr.sprite_frames.get_frame_texture("idle", 0)
+
+	if tex == null:
+		return
+
+	var size := tex.get_size()
+	if size.x <= 0.0 or size.y <= 0.0:
+		return
+
+	var scale_factor : float = max(viewport.x / size.x, viewport.y / size.y)#last fix
+	n.scale = Vector2.ONE * scale_factor#last fix
 #Timeline constructor
 func ensure_entity_tracks(entity_id: String, anim: Animation) -> void:
 	if tracks.has(entity_id):
@@ -817,60 +859,78 @@ func _maybe_add_value_track(anim: Animation, enabled: bool, track_path: String) 
 
 
 func _tracks_for_method_entity(entity_id: String, node: Node, anim: Animation, path: NodePath, can_visible: bool, flip_path: String) -> void:
-	var method_track := anim.add_track(Animation.TYPE_METHOD)
+	var background_meta_key: String = "is_fixed_background"
+	var is_background: bool = _is_fixed_background_node(node, background_meta_key)
+	var method_track: int = anim.add_track(Animation.TYPE_METHOD)
 	anim.track_set_path(method_track, path)
 
-	var pos_track := _add_value_track(anim, "%s:position" % path)
-	var scale_track := _add_value_track(anim, "%s:scale" % path)
-	var rotation_track := _add_value_track(anim, "%s:rotation_degrees" % path)
-	var vis_track := _maybe_add_value_track(anim, can_visible, "%s:visible" % path)
-	var op_track := _maybe_add_value_track(anim, can_visible, "%s:modulate:a" % path)
-	var flip_track := _maybe_add_value_track(anim, flip_path != "", flip_path)
+	var pos_track: int = _maybe_add_value_track(anim, not is_background, "%s:position" % path)
+	var scale_track: int = _maybe_add_value_track(anim, not is_background, "%s:scale" % path)
+	var rotation_track: int = _maybe_add_value_track(anim, not is_background, "%s:rotation_degrees" % path)
+	var vis_track: int = _maybe_add_value_track(anim, can_visible, "%s:visible" % path)
+	var op_track: int = _maybe_add_value_track(anim, can_visible, "%s:modulate:a" % path)
+	var flip_track: int = _maybe_add_value_track(anim, flip_path != "", flip_path)
 
-	if node is Node2D:
+	if not is_background and node is Node2D:
 		anim.track_insert_key(pos_track, 0.0, (node as Node2D).position)
 		anim.track_insert_key(scale_track, 0.0, (node as Node2D).scale)
 		anim.track_insert_key(rotation_track, 0.0, (node as Node2D).rotation_degrees)
+
 	if can_visible:
 		anim.track_insert_key(vis_track, 0.0, (node as CanvasItem).visible)
 		anim.track_insert_key(op_track, 0.0, (node as CanvasItem).modulate.a)
+
 	_maybe_insert_flip_key(node, anim, flip_track)
 
-	var d := {"method": method_track, "pos": pos_track, "scale": scale_track, "rotation": rotation_track}
+	var d: Dictionary = {"method": method_track}
+	if not is_background:
+		d["pos"] = pos_track
+		d["scale"] = scale_track
+		d["rotation"] = rotation_track
 	if can_visible:
 		d["visible"] = vis_track
 		d["opacity"] = op_track
 	if flip_track != -1:
 		d["flip_h"] = flip_track
+
 	tracks[entity_id] = d
 
-
 func _tracks_for_value_entity(entity_id: String, node: Node, anim: Animation, path: NodePath, can_visible: bool, flip_path: String) -> void:
-	var pos_track := _add_value_track(anim, "%s:position" % path)
-	var scale_track := _add_value_track(anim, "%s:scale" % path)
-	var rotation_track := _add_value_track(anim, "%s:rotation_degrees" % path)
-	var vis_track := _maybe_add_value_track(anim, can_visible, "%s:visible" % path)
-	var op_track := _maybe_add_value_track(anim, can_visible, "%s:modulate:a" % path)
-	var flip_track := _maybe_add_value_track(anim, flip_path != "", flip_path)
+	var background_meta_key: String = "is_fixed_background"
+	var is_background: bool = _is_fixed_background_node(node, background_meta_key)
 
-	var pos0: Vector2 = (node as Node2D).position if node is Node2D else Vector2.ZERO
-	var sc0: Vector2 = (node as Node2D).scale if node is Node2D else Vector2.ONE
-	var rot0: float = (node as Node2D).rotation_degrees if node is Node2D else 0.0
-	anim.track_insert_key(pos_track, 0.0, pos0)
-	anim.track_insert_key(scale_track, 0.0, sc0)
-	anim.track_insert_key(rotation_track, 0.0, rot0)
+	var pos_track: int = _maybe_add_value_track(anim, not is_background, "%s:position" % path)
+	var scale_track: int = _maybe_add_value_track(anim, not is_background, "%s:scale" % path)
+	var rotation_track: int = _maybe_add_value_track(anim, not is_background, "%s:rotation_degrees" % path)
+	var vis_track: int = _maybe_add_value_track(anim, can_visible, "%s:visible" % path)
+	var op_track: int = _maybe_add_value_track(anim, can_visible, "%s:modulate:a" % path)
+	var flip_track: int = _maybe_add_value_track(anim, flip_path != "", flip_path)
+
+	if not is_background:
+		var pos0: Vector2 = (node as Node2D).position if node is Node2D else Vector2.ZERO
+		var sc0: Vector2 = (node as Node2D).scale if node is Node2D else Vector2.ONE
+		var rot0: float = (node as Node2D).rotation_degrees if node is Node2D else 0.0
+		anim.track_insert_key(pos_track, 0.0, pos0)
+		anim.track_insert_key(scale_track, 0.0, sc0)
+		anim.track_insert_key(rotation_track, 0.0, rot0)
 
 	if can_visible:
 		anim.track_insert_key(vis_track, 0.0, (node as CanvasItem).visible)
 		anim.track_insert_key(op_track, 0.0, (node as CanvasItem).modulate.a)
+
 	_maybe_insert_flip_key(node, anim, flip_track)
 
-	var d := {"pos": pos_track, "scale": scale_track, "rotation": rotation_track}
+	var d: Dictionary = {}
+	if not is_background:
+		d["pos"] = pos_track
+		d["scale"] = scale_track
+		d["rotation"] = rotation_track
 	if can_visible:
 		d["visible"] = vis_track
 		d["opacity"] = op_track
 	if flip_track != -1:
 		d["flip_h"] = flip_track
+
 	tracks[entity_id] = d
 
 #flip proposal

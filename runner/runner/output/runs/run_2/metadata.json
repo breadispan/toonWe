@@ -1,0 +1,114 @@
+{
+  "prompt": "the car runs on the street",
+  "title": "Car Running on the Street",
+  "scenes": [
+    "A car drives along a simple street with a road and sidewalk, flanked by trees and light urban-suburban buildings in the background. The car moves smoothly from the left side of the screen to the right, following the paved street."
+  ],
+  "assets": [
+    "automobile_drive, street"
+  ],
+  "assetsDescription": [
+    "automobile_drive::A 2D side-view of a typical sedan car driving. The car is medium-sized with a glossy red body, black tinted windows, and visible wheels showing rotation animation in a loop. The car's shape is streamlined with simple details such as door lines, headlights, and bumpers. Multiple frames show the wheels turning and slight bobbing to simulate movement."
+  ],
+  "animation": [
+    {
+      "formatVersion": "1.0",
+      "metadata": {
+        "title": "Car driving along street",
+        "description": "A car drives smoothly from left to right along a paved street flanked by trees and urban-suburban buildings.",
+        "duration": 8,
+        "coordinateSystem": "normalized"
+      },
+      "assets": {
+        "images": [
+          "automobile_drive",
+          "street"
+        ]
+      },
+      "entities": [
+        {
+          "id": "background_street",
+          "type": "image",
+          "asset": "street",
+          "initial": {
+            "position": {
+              "x": 0.5,
+              "y": 0.75
+            },
+            "scale": 1.0,
+            "visible": true,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "car",
+          "type": "image",
+          "asset": "automobile_drive",
+          "initial": {
+            "position": {
+              "x": 0.0,
+              "y": 0.85
+            },
+            "scale": 1.0,
+            "visible": true,
+            "rotation": 0
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "time": 0,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "car",
+              "animation": "walk",
+              "state": {
+                "position": {
+                  "x": 0.0,
+                  "y": 0.85
+                },
+                "scale": 1.0,
+                "visible": true
+              }
+            }
+          ]
+        },
+        {
+          "time": 0.1,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "car",
+              "animation": "walk",
+              "duration": 7.9,
+              "state": {
+                "position": {
+                  "x": 1.0,
+                  "y": 0.85
+                },
+                "scale": 1.0,
+                "visible": true,
+                "easing": "linear"
+              }
+            }
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "type": "walk",
+          "frames": [
+            "automobile_drive"
+          ],
+          "interval": 0.2
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "input_token_count": 9073,
+    "output_token_count": 682,
+    "total_token_count": 9755
+  }
+}

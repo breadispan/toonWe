@@ -1,3 +1,16 @@
+
+## [0.3.8] - 2026-04-22
+
+### Changed
+
+- Updated background layout handling so background entities now use a fixed full-viewport cover layout instead of JSON-driven position and scale.
+- Background initialization recenters the image, resets rotation, and computes scale based on viewport size.
+
+### Fixed
+
+- Improved consistency of background rendering by enforcing fullscreen coverage.
+- Prevented timeline transformations from affecting background position, scale, and rotation after initialization.
+
 ## [0.3.7] - 2026-03-25
 
 ### Changed

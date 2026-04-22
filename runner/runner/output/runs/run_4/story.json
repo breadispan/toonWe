@@ -1,0 +1,76 @@
+[
+  {
+    "formatVersion": "1.0",
+    "metadata": {
+      "title": "Kid Walking through Mountain Valley",
+      "description": "A kid walks steadily along a green grassy path in a mountain valley with rocky peaks and forest edges in the background under bright daylight.",
+      "duration": 6,
+      "coordinateSystem": "normalized"
+    },
+    "assets": {
+      "images": [
+        "kid_1_walk1",
+        "mount"
+      ]
+    },
+    "entities": [
+      {
+        "id": "mountains",
+        "type": "background",
+        "asset": "mount",
+        "initial": {
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "scale": 1,
+          "visible": true
+        }
+      },
+      {
+        "id": "kid",
+        "type": "character",
+        "asset": "kid_1_walk1",
+        "initial": {
+          "position": {
+            "x": 0.1,
+            "y": 0.8
+          },
+          "scale": 1,
+          "visible": true
+        }
+      }
+    ],
+    "timeline": [
+      {
+        "time": 0,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "kid",
+            "animation": "walk",
+            "duration": 6,
+            "state": {
+              "position": {
+                "x": 0.9,
+                "y": 0.8
+              },
+              "scale": 1,
+              "visible": true,
+              "easing": "linear"
+            }
+          }
+        ]
+      }
+    ],
+    "animations": [
+      {
+        "type": "walk",
+        "frames": [
+          "kid_1_walk1"
+        ],
+        "interval": 0.3
+      }
+    ]
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "prompt": "the kid walk in the mountain",
+  "title": "The Kid Walks in the Mountain",
+  "scenes": [
+    "A kid walks through a mountain valley with tall rocky peaks and forest edges in the background. The kid moves steadily along a green grassy path surrounded by open nature and bright daylight."
+  ],
+  "assets": [
+    "kid_1_walk1, mount"
+  ],
+  "assetsDescription": [
+    "kid_1_walk1::A 2D atlas of a young child walking. The child wears casual clothes and sneakers. The walking animation includes 8 frames showing the kid swinging arms and legs naturally while moving forward. The child has short hair and a cheerful expression.",
+    "mount::A 2D background depicting a mountain valley landscape during daytime. It features tall rocky peaks with craggy textures in the distance, dense forest edges along the valley sides, and an open green grassy foreground with subtle shadows indicating bright sunlight from the clear sky."
+  ],
+  "animation": [
+    {
+      "formatVersion": "1.0",
+      "metadata": {
+        "title": "Kid Walking through Mountain Valley",
+        "description": "A kid walks steadily along a green grassy path in a mountain valley with rocky peaks and forest edges in the background under bright daylight.",
+        "duration": 6,
+        "coordinateSystem": "normalized"
+      },
+      "assets": {
+        "images": [
+          "kid_1_walk1",
+          "mount"
+        ]
+      },
+      "entities": [
+        {
+          "id": "mountains",
+          "type": "background",
+          "asset": "mount",
+          "initial": {
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": 1,
+            "visible": true
+          }
+        },
+        {
+          "id": "kid",
+          "type": "character",
+          "asset": "kid_1_walk1",
+          "initial": {
+            "position": {
+              "x": 0.1,
+              "y": 0.8
+            },
+            "scale": 1,
+            "visible": true
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "time": 0,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "kid",
+              "animation": "walk",
+              "duration": 6,
+              "state": {
+                "position": {
+                  "x": 0.9,
+                  "y": 0.8
+                },
+                "scale": 1,
+                "visible": true,
+                "easing": "linear"
+              }
+            }
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "type": "walk",
+          "frames": [
+            "kid_1_walk1"
+          ],
+          "interval": 0.3
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "input_token_count": 9052,
+    "output_token_count": 632,
+    "total_token_count": 9684
+  }
+}

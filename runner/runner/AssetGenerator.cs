@@ -64,7 +64,7 @@ internal class AssetGenerator
                         byte[] imageBytes = part.InlineData.Data!;
                         var assetName = asset.Split("::")[0];
                         
-                        System.IO.File.WriteAllBytes(Path.Combine(assetsDirectory, $"{assetName}.jpg"), imageBytes);
+                        System.IO.File.WriteAllBytes(Path.Combine(assetsDirectory, $"{assetName}.png"), imageBytes);
                     }
                 } 
             }

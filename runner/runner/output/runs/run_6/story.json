@@ -1,0 +1,414 @@
+[
+  {
+    "formatVersion": "1.0",
+    "metadata": {
+      "title": "Kid Walking in City Park",
+      "description": "A bright daytime city park with paved walkways, benches, lamps, and trees. A young kid walks happily along the path, smiling and looking around.",
+      "duration": 10,
+      "coordinateSystem": "normalized"
+    },
+    "assets": {
+      "images": [
+        "park",
+        "kid_1_walk1"
+      ]
+    },
+    "entities": [
+      {
+        "id": "park_background",
+        "type": "image",
+        "asset": "park",
+        "initial": {
+          "position": {
+            "x": 0.5,
+            "y": 0.75
+          },
+          "scale": 1.0,
+          "visible": true
+        }
+      },
+      {
+        "id": "kid",
+        "type": "image",
+        "asset": "kid_1_walk1",
+        "initial": {
+          "position": {
+            "x": 0.1,
+            "y": 0.85
+          },
+          "scale": 0.6,
+          "visible": true
+        }
+      }
+    ],
+    "timeline": [
+      {
+        "time": 0,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "kid",
+            "animation": "walk",
+            "duration": 10,
+            "state": {
+              "position": {
+                "x": 0.1,
+                "y": 0.85
+              },
+              "scale": 0.6,
+              "visible": true,
+              "easing": "linear"
+            }
+          }
+        ]
+      },
+      {
+        "time": 0,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "kid",
+            "animation": "walk",
+            "duration": 10,
+            "state": {
+              "position": {
+                "x": 0.7,
+                "y": 0.85
+              },
+              "scale": 0.6,
+              "visible": true,
+              "easing": "linear"
+            }
+          }
+        ]
+      }
+    ],
+    "animations": [
+      {
+        "type": "walk",
+        "frames": [
+          "kid_1_walk1"
+        ],
+        "interval": 0.3
+      }
+    ]
+  },
+  {
+    "formatVersion": "1.0",
+    "metadata": {
+      "title": "Kid Meets Woman in Park",
+      "description": "The kid meets a friendly woman in the park. They greet each other warmly as they prepare to play together. The woman stands nearby, smiling and waving.",
+      "duration": 6,
+      "coordinateSystem": "normalized"
+    },
+    "assets": {
+      "images": [
+        "park",
+        "kid_1_idle",
+        "female_1_idle"
+      ]
+    },
+    "entities": [
+      {
+        "id": "background",
+        "type": "environment",
+        "asset": "park",
+        "initial": {
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "scale": 1,
+          "visible": true
+        }
+      },
+      {
+        "id": "kid",
+        "type": "character",
+        "asset": "kid_1_idle",
+        "initial": {
+          "position": {
+            "x": 0.3,
+            "y": 0.8
+          },
+          "scale": 1,
+          "visible": true
+        }
+      },
+      {
+        "id": "woman",
+        "type": "character",
+        "asset": "female_1_idle",
+        "initial": {
+          "position": {
+            "x": 0.5,
+            "y": 0.75
+          },
+          "scale": 1,
+          "visible": true
+        }
+      }
+    ],
+    "timeline": [
+      {
+        "time": 0,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "kid",
+            "animation": "idle",
+            "state": {
+              "position": {
+                "x": 0.3,
+                "y": 0.8
+              },
+              "scale": 1
+            }
+          },
+          {
+            "kind": "set_state",
+            "entity": "woman",
+            "animation": "idle",
+            "state": {
+              "position": {
+                "x": 0.5,
+                "y": 0.75
+              },
+              "scale": 1,
+              "opacity": 1
+            }
+          }
+        ]
+      },
+      {
+        "time": 1,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "woman",
+            "animation": "spin",
+            "state": {
+              "position": {
+                "x": 0.5,
+                "y": 0.75
+              },
+              "scale": 1,
+              "rotation": 15,
+              "opacity": 1,
+              "easing": "ease-in-out"
+            }
+          }
+        ]
+      },
+      {
+        "time": 2,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "woman",
+            "animation": "spin",
+            "state": {
+              "position": {
+                "x": 0.5,
+                "y": 0.75
+              },
+              "scale": 1,
+              "rotation": -15,
+              "opacity": 1,
+              "easing": "ease-in-out"
+            }
+          }
+        ]
+      },
+      {
+        "time": 3,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "woman",
+            "animation": "idle",
+            "state": {
+              "position": {
+                "x": 0.5,
+                "y": 0.75
+              },
+              "scale": 1,
+              "rotation": 0,
+              "opacity": 1
+            }
+          }
+        ]
+      },
+      {
+        "time": 3,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "kid",
+            "animation": "idle",
+            "state": {
+              "position": {
+                "x": 0.3,
+                "y": 0.8
+              },
+              "scale": 1
+            }
+          }
+        ]
+      }
+    ],
+    "animations": [
+      {
+        "type": "idle",
+        "frames": [
+          "kid_1_idle"
+        ],
+        "interval": 1
+      },
+      {
+        "type": "idle",
+        "frames": [
+          "female_1_idle"
+        ],
+        "interval": 1
+      },
+      {
+        "type": "spin",
+        "frames": [
+          "female_1_idle"
+        ],
+        "interval": 0.5
+      }
+    ]
+  },
+  {
+    "formatVersion": "1.0",
+    "metadata": {
+      "title": "Kid and Woman Playing in the Park",
+      "duration": 10,
+      "coordinateSystem": "normalized"
+    },
+    "assets": {
+      "images": [
+        "park",
+        "kid_1_walk2",
+        "female_1_walk3"
+      ]
+    },
+    "entities": [
+      {
+        "id": "park_background",
+        "type": "image",
+        "asset": "park",
+        "initial": {
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "scale": 1,
+          "visible": true
+        }
+      },
+      {
+        "id": "kid",
+        "type": "image",
+        "asset": "kid_1_walk2",
+        "initial": {
+          "position": {
+            "x": 0.2,
+            "y": 0.8
+          },
+          "scale": 1,
+          "visible": true
+        }
+      },
+      {
+        "id": "woman",
+        "type": "image",
+        "asset": "female_1_walk3",
+        "initial": {
+          "position": {
+            "x": 0.1,
+            "y": 0.75
+          },
+          "scale": 1,
+          "visible": true
+        }
+      }
+    ],
+    "timeline": [
+      {
+        "time": 0,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "kid",
+            "animation": "walk",
+            "duration": 9,
+            "state": {
+              "position": {
+                "x": 0.2,
+                "y": 0.8
+              },
+              "scale": 1
+            }
+          },
+          {
+            "kind": "set_state",
+            "entity": "woman",
+            "animation": "walk",
+            "duration": 9,
+            "state": {
+              "position": {
+                "x": 0.1,
+                "y": 0.75
+              },
+              "scale": 1
+            }
+          }
+        ]
+      },
+      {
+        "time": 0,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "kid",
+            "animation": "walk",
+            "duration": 9,
+            "state": {
+              "position": {
+                "x": 0.8,
+                "y": 0.8
+              }
+            }
+          },
+          {
+            "kind": "set_state",
+            "entity": "woman",
+            "animation": "walk",
+            "duration": 9,
+            "state": {
+              "position": {
+                "x": 0.7,
+                "y": 0.75
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "animations": [
+      {
+        "type": "walk",
+        "frames": [
+          "frame1",
+          "frame2",
+          "frame3",
+          "frame4"
+        ],
+        "interval": 0.2
+      }
+    ]
+  }
+]

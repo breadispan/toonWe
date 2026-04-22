@@ -1,0 +1,153 @@
+{
+  "prompt": "the sun shin in the park",
+  "title": "The Sun Shines in the Park",
+  "scenes": [
+    "A bright sunny day in the park with a clear blue sky and soft clouds. Sunlight filters through the trees, casting dappled light on the green grass and the paved walkway. The gentle breeze stirs the leaves on the scattered trees as birds flutter around. The peaceful atmosphere captures a perfect daytime moment in nature."
+  ],
+  "assets": [
+    "background_park, sun"
+  ],
+  "assetsDescription": [
+    "sun::A bright yellow sun with soft glowing rays extending outward symmetrically. The shape is circular with a smooth gradient from a deep yellow center to lighter yellow edges, symbolizing warmth and daylight."
+  ],
+  "animation": [
+    {
+      "formatVersion": "1.0",
+      "metadata": {
+        "title": "Sunny Day at the Park",
+        "description": "A bright sunny day in the park with clear blue sky and soft clouds. Sunlight filters through trees, casting dappled light on grass and walkway.",
+        "duration": 10,
+        "coordinateSystem": "normalized"
+      },
+      "assets": {
+        "images": [
+          "background_park",
+          "sun"
+        ]
+      },
+      "entities": [
+        {
+          "id": "parkBackground",
+          "type": "image",
+          "asset": "background_park",
+          "initial": {
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": 1,
+            "visible": true,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "sunEntity",
+          "type": "image",
+          "asset": "sun",
+          "initial": {
+            "position": {
+              "x": 0.85,
+              "y": 0.15
+            },
+            "scale": 0.15,
+            "visible": true,
+            "rotation": 0
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "time": 0,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "parkBackground",
+              "animation": "idle",
+              "state": {
+                "visible": true,
+                "position": {
+                  "x": 0,
+                  "y": 0
+                },
+                "scale": 1,
+                "rotation": 0,
+                "opacity": 1
+              }
+            },
+            {
+              "kind": "set_state",
+              "entity": "sunEntity",
+              "animation": "idle",
+              "state": {
+                "visible": true,
+                "position": {
+                  "x": 0.85,
+                  "y": 0.15
+                },
+                "scale": 0.15,
+                "rotation": 0,
+                "opacity": 1
+              }
+            }
+          ]
+        },
+        {
+          "time": 2,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "sunEntity",
+              "animation": "idle",
+              "state": {
+                "position": {
+                  "x": 0.86,
+                  "y": 0.14
+                },
+                "opacity": 1,
+                "scale": 0.15,
+                "rotation": 0,
+                "visible": true,
+                "easing": "ease-in-out"
+              }
+            }
+          ]
+        },
+        {
+          "time": 4,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "sunEntity",
+              "animation": "idle",
+              "state": {
+                "position": {
+                  "x": 0.84,
+                  "y": 0.16
+                },
+                "opacity": 1,
+                "scale": 0.15,
+                "rotation": 0,
+                "visible": true,
+                "easing": "ease-in-out"
+              }
+            }
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "type": "idle",
+          "frames": [
+            "frame_1"
+          ],
+          "interval": 1
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "input_token_count": 9108,
+    "output_token_count": 878,
+    "total_token_count": 9986
+  }
+}

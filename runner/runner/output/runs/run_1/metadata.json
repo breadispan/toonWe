@@ -1,0 +1,151 @@
+{
+  "prompt": "kid play on forest",
+  "title": "Kid Playing in the Forest",
+  "scenes": [
+    "A young kid is playing joyfully in a green forest clearing surrounded by dense trees. The kid is running around, exploring the grass and flowers in the natural woodland path-like opening."
+  ],
+  "assets": [
+    "kid_1_walk2, forest"
+  ],
+  "assetsDescription": [
+    "kid_1_walk2::A young kid character shown running with a joyful expression. The kid wears casual play clothes suitable for outdoor activity. The walking animation includes a loop of frames showing legs moving alternately forward and backward, arms swinging naturally, and the character's hair gently bouncing. The character's face shows excitement and curiosity."
+  ],
+  "animation": [
+    {
+      "formatVersion": "1.0",
+      "metadata": {
+        "title": "Kid Playing in Forest Clearing",
+        "description": "A young kid joyfully running around in a green forest clearing surrounded by dense trees.",
+        "duration": 10,
+        "coordinateSystem": "normalized"
+      },
+      "assets": {
+        "images": [
+          "kid_1_walk2",
+          "forest"
+        ]
+      },
+      "entities": [
+        {
+          "id": "forest_background",
+          "type": "background",
+          "asset": "forest",
+          "initial": {
+            "position": {
+              "x": 0,
+              "y": 0.5
+            },
+            "scale": 1,
+            "visible": true
+          }
+        },
+        {
+          "id": "kid",
+          "type": "character",
+          "asset": "kid_1_walk2",
+          "initial": {
+            "position": {
+              "x": 0.2,
+              "y": 0.85
+            },
+            "scale": 1,
+            "visible": true
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "time": 0,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "kid",
+              "animation": "walk",
+              "duration": 10,
+              "state": {
+                "position": {
+                  "x": 0.2,
+                  "y": 0.85
+                }
+              }
+            }
+          ]
+        },
+        {
+          "time": 0,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "forest_background",
+              "animation": "idle",
+              "duration": 10,
+              "state": {
+                "position": {
+                  "x": 0,
+                  "y": 0.5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "time": 1,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "kid",
+              "animation": "walk",
+              "duration": 9,
+              "state": {
+                "position": {
+                  "x": 0.7,
+                  "y": 0.83
+                },
+                "easing": "linear"
+              }
+            }
+          ]
+        },
+        {
+          "time": 5,
+          "actions": [
+            {
+              "kind": "set_state",
+              "entity": "kid",
+              "animation": "walk",
+              "duration": 5,
+              "state": {
+                "position": {
+                  "x": 0.5,
+                  "y": 0.87
+                },
+                "easing": "linear"
+              }
+            }
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "type": "walk",
+          "frames": [
+            "kid_1_walk2"
+          ],
+          "interval": 0.1
+        },
+        {
+          "type": "idle",
+          "frames": [
+            "forest"
+          ],
+          "interval": 0.1
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "input_token_count": 9052,
+    "output_token_count": 829,
+    "total_token_count": 9881
+  }
+}

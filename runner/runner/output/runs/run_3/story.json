@@ -1,0 +1,184 @@
+[
+  {
+    "formatVersion": "1.0",
+    "metadata": {
+      "title": "Red Ball Rolling in Park",
+      "description": "A red ball rolls smoothly over the green grass in a park with scattered trees and blue sky.",
+      "duration": 8,
+      "coordinateSystem": "normalized"
+    },
+    "assets": {
+      "images": [
+        "ball",
+        "park",
+        "tree"
+      ]
+    },
+    "entities": [
+      {
+        "id": "park",
+        "type": "background",
+        "asset": "park",
+        "initial": {
+          "position": {
+            "x": 0,
+            "y": 0.5
+          },
+          "scale": 1,
+          "visible": true
+        }
+      },
+      {
+        "id": "tree1",
+        "type": "foreground",
+        "asset": "tree",
+        "initial": {
+          "position": {
+            "x": 0.3,
+            "y": 0.75
+          },
+          "scale": 0.7,
+          "visible": true
+        }
+      },
+      {
+        "id": "tree2",
+        "type": "foreground",
+        "asset": "tree",
+        "initial": {
+          "position": {
+            "x": 0.6,
+            "y": 0.74
+          },
+          "scale": 0.7,
+          "visible": true
+        }
+      },
+      {
+        "id": "ball",
+        "type": "character",
+        "asset": "ball",
+        "initial": {
+          "position": {
+            "x": 0.0,
+            "y": 0.8
+          },
+          "scale": 0.3,
+          "visible": true
+        }
+      }
+    ],
+    "timeline": [
+      {
+        "time": 0,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "ball",
+            "animation": "walk",
+            "state": {
+              "position": {
+                "x": 0.0,
+                "y": 0.8
+              },
+              "scale": 0.3,
+              "visible": true
+            }
+          }
+        ]
+      },
+      {
+        "time": 0,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "park",
+            "animation": "idle",
+            "state": {
+              "position": {
+                "x": 0,
+                "y": 0.5
+              },
+              "scale": 1,
+              "visible": true
+            }
+          }
+        ]
+      },
+      {
+        "time": 0,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "tree1",
+            "animation": "idle",
+            "state": {
+              "position": {
+                "x": 0.3,
+                "y": 0.75
+              },
+              "scale": 0.7,
+              "visible": true
+            }
+          }
+        ]
+      },
+      {
+        "time": 0,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "tree2",
+            "animation": "idle",
+            "state": {
+              "position": {
+                "x": 0.6,
+                "y": 0.74
+              },
+              "scale": 0.7,
+              "visible": true
+            }
+          }
+        ]
+      },
+      {
+        "time": 0.1,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "ball",
+            "animation": "walk",
+            "duration": 7.9,
+            "state": {
+              "position": {
+                "x": 0.9,
+                "y": 0.78
+              },
+              "scale": 0.3,
+              "visible": true,
+              "easing": "linear"
+            }
+          }
+        ]
+      }
+    ],
+    "animations": [
+      {
+        "type": "walk",
+        "frames": [
+          "ball_frame_1",
+          "ball_frame_2",
+          "ball_frame_3"
+        ],
+        "interval": 0.2
+      },
+      {
+        "type": "idle",
+        "frames": [
+          "park_frame"
+        ],
+        "interval": 1.0
+      }
+    ]
+  }
+]

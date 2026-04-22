@@ -1,0 +1,96 @@
+[
+  {
+    "formatVersion": "1.0",
+    "metadata": {
+      "title": "Car driving along street",
+      "description": "A car drives smoothly from left to right along a paved street flanked by trees and urban-suburban buildings.",
+      "duration": 8,
+      "coordinateSystem": "normalized"
+    },
+    "assets": {
+      "images": [
+        "automobile_drive",
+        "street"
+      ]
+    },
+    "entities": [
+      {
+        "id": "background_street",
+        "type": "image",
+        "asset": "street",
+        "initial": {
+          "position": {
+            "x": 0.5,
+            "y": 0.75
+          },
+          "scale": 1.0,
+          "visible": true,
+          "rotation": 0
+        }
+      },
+      {
+        "id": "car",
+        "type": "image",
+        "asset": "automobile_drive",
+        "initial": {
+          "position": {
+            "x": 0.0,
+            "y": 0.85
+          },
+          "scale": 1.0,
+          "visible": true,
+          "rotation": 0
+        }
+      }
+    ],
+    "timeline": [
+      {
+        "time": 0,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "car",
+            "animation": "walk",
+            "state": {
+              "position": {
+                "x": 0.0,
+                "y": 0.85
+              },
+              "scale": 1.0,
+              "visible": true
+            }
+          }
+        ]
+      },
+      {
+        "time": 0.1,
+        "actions": [
+          {
+            "kind": "set_state",
+            "entity": "car",
+            "animation": "walk",
+            "duration": 7.9,
+            "state": {
+              "position": {
+                "x": 1.0,
+                "y": 0.85
+              },
+              "scale": 1.0,
+              "visible": true,
+              "easing": "linear"
+            }
+          }
+        ]
+      }
+    ],
+    "animations": [
+      {
+        "type": "walk",
+        "frames": [
+          "automobile_drive"
+        ],
+        "interval": 0.2
+      }
+    ]
+  }
+]
