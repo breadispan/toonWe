@@ -16,9 +16,10 @@ var idx := 0
 var _full_animation: Array = []
 var _current_doc: Dictionary = {}
 var _current_animations: Array = []
+var _run_idx: String
 
 #fixed paths
-const ASSETS_DIR := "res://assets/"
+const ASSETS_DIR := "res://../runner/runner/output/assets/"
 const PROMPT_DIR := "res://scripts/llm_builder.gd"
 const Actor = preload("res://scripts/character.gd")
 
@@ -83,10 +84,20 @@ func _choose_player_mode() -> void:
 
 func _play_json(json_path: String) -> void:
 	print("Processing JSON:", json_path)
-	
+	var asset_dir = json_path.get_base_dir()
+	asset_dir = asset_dir.replace("\\", "/")
+	var parts = asset_dir.split("/")
+
+
+	for p in parts:
+		if p.begins_with("run_"):
+			_run_idx = p
+			break
+			
 	var json = _load_doc(json_path) as Array
 	if json == null:
 		return
+		
 	idx = 0
 	_full_animation = json
 	create_animation(json[idx])
@@ -136,6 +147,7 @@ func _load_doc(path: String) -> Variant:
 		push_error("JSON parse error line %s: %s" % [json.get_error_line(), json.get_error_message()])
 		return {}
 
+	#return null 
 	return json.data
 
 #animation constructor
@@ -543,7 +555,7 @@ func _build_walk_frames(tex_path: String) -> SpriteFrames:
 
 		for idx_frame in indices:
 			var i := int(idx_frame)
-			var col : int = i % ATLAS_COLS
+			var col : int = i / ATLAS_COLS
 			var row : int = i / ATLAS_COLS #no decimal
 
 			if row >= ATLAS_ROWS:
@@ -630,9 +642,11 @@ func _build_frames_from_doc(_entity: Dictionary) -> SpriteFrames:
 		for frame_name_v in frame_names:
 			var frame_name := str(frame_name_v)
 			var tex_path := get_asset_path(frame_name)
+			print(tex_path)
 			if tex_path == "" or not ResourceLoader.exists(tex_path):
 				push_warning("Animation frame not found: %s" % frame_name)
 				continue
+			
 			var tex := load(tex_path)
 			if tex != null:
 				frames.add_frame(anim_name, tex, 1.0)
@@ -765,11 +779,8 @@ func get_asset_path(asset: String) -> String:
 		f.close()
 
 	if path == "":
-		var direct_res := "res://%s" % asset
-		if ResourceLoader.exists(direct_res):
-			return direct_res
-		if ResourceLoader.exists(asset):
-			return asset
+		var project_path = ProjectSettings.globalize_path("res://")
+		path = project_path + "runs/" + _run_idx + "/assets/" + asset + ".jpg"
 
 	return path
 
@@ -825,7 +836,7 @@ func _apply_fixed_background_layout(node: Node) -> void:
 	if size.x <= 0.0 or size.y <= 0.0:
 		return
 
-	var scale_factor : float = max(viewport.x / size.x, viewport.y / size.y)#last fix
+	var scale_factor :float= max(viewport.x / size.x, viewport.y / size.y)#last fix
 	n.scale = Vector2.ONE * scale_factor#last fix
 #Timeline constructor
 func ensure_entity_tracks(entity_id: String, anim: Animation) -> void:
