@@ -13,10 +13,10 @@ internal class SplitStage1
     }
     private List<string> _scenes = new();
     private List<string> _assetsnames = new();
-    private List<string> _assetsdescription = new();
+    private List<JObject> _assetsdescription = new();
     public IEnumerable<string> Scenes => _scenes;
     public IEnumerable<string> AssetsNames => _assetsnames;
-    public IEnumerable<string> AssetsDescription => _assetsdescription;
+    public IEnumerable<JObject> AssetsDescription => _assetsdescription;
     private static readonly char[] _newlines = new[] { '\n', '\r' };
 
     private enum State
@@ -60,7 +60,6 @@ internal class SplitStage1
         
         _assetsdescription = jsonResponse["assets"]
             ?.Children<JObject>()
-            .Select(asset => $"{asset["name"]}::{asset["description"]}")
             .ToList()!;
         
         if (_assetsdescription == null)

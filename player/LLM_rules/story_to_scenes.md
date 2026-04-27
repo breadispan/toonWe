@@ -33,11 +33,20 @@ Your task has four steps:
 
 4. Describe every asset named across all scenes.
    - For each unique asset mentioned in Step 3, provide a detailed 2D-oriented description so another LLM can generate it accurately.
-   - For characters actions that includes loop frames, describe a 2D atlas layout, detailing the action that the LLM must generate in different frames
-   - For non-character assets, describe the object, prop, tree, house, or other relevant asset in enough detail to be generated correctly in 2D.
    - Focus on visual features, proportions, colors, style, and any details needed for consistency across scenes.
    - Only describe assets that are actually used in the story, and ensure that all the assets named in the step 3 are described in this list
    - CRITICAL: Background assets MUST NOT be described, because they will not be generated, so do not mention them in this list.
+   - You must assign a type to each described asset using one of the following options:
+     - atlas: Use this type for character actions that require multiple frames in a loop. Describe a 2D atlas layout (2x2) and clearly specify the action represented in each frame, such as walking, running, swimming, or any movement needed for the story.
+       - It's mandatory that you indicate exactly the next rules in the description (only for creating atlas). Just copy and paste them:
+         - Type: atlas
+           - Layout: exact 2x2 sprite sheet
+           - Frame count: 4
+           - Order: top-left, top-right, bottom-left, bottom-right
+           - Gridlines: false
+     - character: Use this type for single-frame character representations focused on poses or emotions, such as idle, sad, talking, or any static expression that does not require animation.
+     - object: For non-character assets, describe the object, prop, tree, house, or other relevant asset in enough detail to be generated correctly in 2D.
+     - background: This type is reserved only for background assets. Backgrounds should generally not be included in this list since they already exist, but if they are included, they must use this type.
 
 Important constraints:
 
@@ -50,7 +59,31 @@ Backgrounds:
 
 - You will recieve a json containing information for all avaiable backgrounds to use in the story, you will have to decide wich one to use on each scene and add it to the asset list
 
-Output rules:
+Scale:
+
+For each asset description, you must assign exactly one scale level based on the asset’s relative size in the scene. Use the scale that best matches how large the asset should appear compared to a human character and to the environment. Be consistent across the same type of asset.
+
+There are 6 scale levels:
+- "1:5" — Very small, handheld assets. Use this for objects small enough to fit in one hand or be easily carried. Examples: cookie, phone, key, coin, pencil, small hammer, food.
+- "1:4" — Small-to-medium assets, around the size of a leg, knee, chair, or small animal. Use this for props or creatures that are clearly bigger than handheld objects but still smaller than a human. Examples: chair, table, dog, backpack, bucket.
+- "1:3" — Human-sized assets. Use this for anything roughly the size of an adult person, or a cartoon animal that should stand at human scale. Examples: human character, bipedal cartoon animal, wolf, fox, child-sized figure.
+- "1:2" — Large assets, bigger than a human but still movable or placeable within a scene. Use this for objects that dominate the character’s space but are not environment-scale. Examples: car, truck, bed, large statue, big machine.
+- "1:1" — Massive environment-scale assets. Use this for very large elements that define the scene itself and occupy most of the visible space. Examples: house, tree, building, mountain, large wall, castle.
+- "1:0.5" — Scale for backgrounds, all backgrounds must have this scale  
+
+Scale Rules:
+- Choose the scale based on how the asset should appear in the animation scene, not just its real-world size.
+- If an asset could fit in more than one category, choose the scale that best matches its role in the story.
+- Keep the scale consistent for the same asset across all scenes.
+
+Decision guide:
+- Can it be held in one hand? -> 1:5
+- Is it around chair, leg, or small animal size? -> 1:4
+- Is it human-sized? -> 1:3
+- Is it larger than a human but still a single prop? -> 1:2
+- Is it environment-sized or scene-defining? -> 1:1
+
+- Output rules:
 
 - Output ONLY valid JSON
 - Do not include explanations
@@ -98,17 +131,27 @@ Here is the json schema:
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["name", "description"],
+        "required": ["name", "description", "type"],
         "additionalProperties": false,
         "properties": {
           "name": {
             "type": "string",
             "description": "Unique name of the asset. Must match the names used in scenes."
           },
+          "type": {
+            "type": "string",
+            "enum": ["atlas", "character", "object", "background"],
+            "description": "Type of the asset. Must be one of: atlas, character, object, background."
+          },
           "description": {
             "type": "string",
             "description": "Detailed visual description of the asset for 2D generation. Must follow the rules explained in step 4."
           }
+          "scale": {
+            "type": "string",
+            "enum": ["1:1", "1:2", "1:3", "1:4", "1:5"],
+            "description": "Scale of the asset. Must follow the rules of the scale"
+            }
         }
       },
       "uniqueItems": true

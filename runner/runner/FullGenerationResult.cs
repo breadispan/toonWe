@@ -1,3 +1,4 @@
+using Newtonsoft.Json.Linq;
 using OpenAI.Chat;
 
 namespace runner;
@@ -13,13 +14,13 @@ internal class FullGenerationResult
     public readonly LlmUsageStats Usage;
     public IEnumerable<ParsedResponse> Responses => _responses;
 
-    public FullGenerationResult(string prompt, string title, List<string> scenes, List<string> assets, ChatCompletion firstCompletion, List<string> assetsDescription)
+    public FullGenerationResult(string prompt, string title, List<string> scenes, List<string> assets, ChatCompletion firstCompletion, List<JObject> assetsDescription)
     {
         Prompt = prompt;
         Title = title;
         Scenes = scenes;
         Assets = assets;
-        AssetsDescription = assetsDescription;
+        AssetsDescription = assetsDescription.Select(x => x.ToString()).ToList();
         Usage = new LlmUsageStats(firstCompletion.Usage);
     }
 

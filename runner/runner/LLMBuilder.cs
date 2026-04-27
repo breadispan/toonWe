@@ -50,12 +50,8 @@ internal class LLMBuilder
             var assetsDescription = split.AssetsDescription.ToList();
 
             ret = new FullGenerationResult(story, split.Title, scenes, assetsList, result.Value, assetsDescription);
-            
-            var scenestext = string.Join(";;", scenes);
-            var assetstext = string.Join(";;", assetsList); 
-            
             if (scenes.Count != assetsList.Count)
-                throw new Exception($"Sentences and assets count mismatch {scenestext} != {assetstext}");
+                throw new Exception($"Sentences and assets count mismatch ");
 
             var assetGenerator = new AssetGenerator(assetsDescription, _config);
             assetGenerator.Generate(_runIndex);
